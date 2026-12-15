@@ -7,7 +7,7 @@ import pandas as pd
 # =========================
 ANNOTATIONS_CSV = "binders_annotations_merged.csv"
 GENE_MAPPING_CSV = "binders_mapping_gene_name.csv"
-GO_MAPPING_CSV = "binders_mapping_go_annotations.csv"
+FALLBACK_MAPPING_CSV = "binders_mapping_fallback.csv"
 
 # =========================
 # OUTPUT FILES
@@ -20,13 +20,13 @@ OUTPUT_DROPPED_CSV = "binders_filter_dropped.csv"
 # =========================
 df_annotations = pd.read_csv(ANNOTATIONS_CSV)
 df_gene_map = pd.read_csv(GENE_MAPPING_CSV)
-df_go_map = pd.read_csv(GO_MAPPING_CSV)
+df_fallback_map = pd.read_csv(FALLBACK_MAPPING_CSV)
 
 # =========================
 # Prepare mapping dictionaries
 # =========================
 gene_map_dict = df_gene_map.set_index("original_gene").to_dict("index")
-go_map_dict = df_go_map.set_index("binder_name_raw").to_dict("index")
+fallback_map_dict = df_fallback_map.set_index("binder_name_raw").to_dict("index")
 
 # =========================
 # Process rows
@@ -82,18 +82,18 @@ for idx, row in df_annotations.iterrows():
     # -------------------------
     else:
 
-        if classification in go_map_dict:
-            regex_mapping = go_map_dict[classification]["regex_mapping"]
-            manual_mapping = go_map_dict[classification]["manual_mapping"]
+        if classification in fallback_map_dict:
+            regex_mapping = fallback_map_dict[classification]["regex_mapping"]
+            manual_mapping = fallback_map_dict[classification]["manual_mapping"]
 
             if str(regex_mapping).lower() != "unknown":
                 mapped_class = regex_mapping
             else:
                 mapped_class = manual_mapping
 
-            mapped_superclass = go_map_dict[classification]["mapped_superclass"]
+            mapped_superclass = fallback_map_dict[classification]["mapped_superclass"]
         else:
-            msg = f"No GO mapping found for classification '{classification}'"
+            msg = f"No fallback mapping found for classification '{classification}'"
             print(f"WARNING: {msg} (PDB: {row['pdb_id']}, chain: {row['new_chain']})")
             dropped_rows.append({
                 "pdb_id": row["pdb_id"],
