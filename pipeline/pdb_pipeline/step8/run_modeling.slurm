@@ -16,8 +16,8 @@
 
 
 i=$SLURM_ARRAY_TASK_ID
-var=$(awk -v a="$i" -F, 'NR==a {print$1}' pdbs_w_gaps_chainsInfo.csv)
-c=$(awk -v a="$i" -F, 'NR==a {print$2}' pdbs_w_gaps_chainsInfo.csv)
+var=$(awk -v a="$i" -F, 'NR==a {print$1}' pdbs_with_gaps_chain_info.csv)
+c=$(awk -v a="$i" -F, 'NR==a {print$2}' pdbs_with_gaps_chain_info.csv)
 p=${var,,}
 cd $p
 sh run_modeling.sh $p

@@ -13,12 +13,12 @@ Rosetta runs inside a **Singularity container**. No Rosetta Conda environment is
 
 ## Input files
 
-- `pdbs_w_gaps_chainsInfo.csv`: one entry per structure, with three comma-separated columns:
+- `pdbs_with_gaps_chain_info.csv`: one entry per structure, with three comma-separated columns:
   1. PDB ID
   2. Chain ID in the RCSB reference structure
   3. Additional chain field (currently not used by `run_aln.slurm`)
 - `1_filtered_structures/<pdbid>_mhc_complex.pdb`: filtered input complex for each PDB ID.
-- `templates/`: scripts copied to each structure-specific working directory.
+- `job_scripts/`: scripts copied to each structure-specific working directory.
 
 The local chain used for alignment is currently hard-coded as **chain A**.
 
@@ -83,7 +83,7 @@ Required tools:
 - `pdb-tools` (`pdb_tidy`, `pdb_selchain`, `pdb_delchain`, `pdb_occ`)
 - `wget`
 
-The Rosetta version is rosetta.source.release-371 r371 2024.09+release.06b3cf8container and configured into a singularity file as it is used in `templates/run_modeling.sh`:
+The Rosetta version is rosetta.source.release-371 r371 2024.09+release.06b3cf8container and configured into a singularity file as it is used in `job_scripts/run_modeling.sh`:
 
 ```text
 rosetta-3.14-r371-mpi-tflow.sif
