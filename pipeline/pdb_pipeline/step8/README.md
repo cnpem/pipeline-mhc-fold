@@ -17,7 +17,7 @@ Rosetta runs inside a **Singularity container**. No Rosetta Conda environment is
   1. PDB ID
   2. Chain ID in the RCSB reference structure
   3. Additional chain field (currently not used by `run_aln.slurm`)
-- `1_filtered_structures/<pdbid>_mhc_complex.pdb`: filtered input complex for each PDB ID.
+- `1_filtered_structures/<pdbid>_mhc_complex.pdb`: filtered input complex for each PDB ID (not included in this repository -- these are the step7-filtered structures for the PDB IDs listed in `pdbs_with_gaps_chain_info.csv`).
 - `job_scripts/`: scripts copied to each structure-specific working directory.
 
 The local chain used for alignment is currently hard-coded as **chain A**.
@@ -32,7 +32,7 @@ Run commands from the `step8/` directory.
 sbatch run_aln.slurm
 ```
 
-Each array task creates a lowercase PDB-ID directory (for example, `6zkx/`), copies the template scripts, prepares `input_files/<pdbid>_A.pdb`, downloads the reference structure, and runs `scripts/make_aln.py`.
+Each array task creates a lowercase PDB-ID directory (for example, `6zkx/`), copies the job scripts, prepares `input_files/<pdbid>_A.pdb`, downloads the reference structure, and runs `scripts/make_aln.py`.
 
 Sequence source:
 - PDB file: Biopython reads the chain's `SEQRES` sequence.
