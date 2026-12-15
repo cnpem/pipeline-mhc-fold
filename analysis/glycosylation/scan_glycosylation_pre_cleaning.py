@@ -14,8 +14,7 @@ to each other, not to the protein -- which is why they end up with no
 
 Does manual fixed-column parsing (not Biopython) because ~14 structures
 in the dataset have a 5-letter CCD code (e.g.: A1CDL) that breaks
-Biopython's fixed parser on HETATM lines unrelated to the glycan -- see
-the corresponding gotcha in the project's CLAUDE.md.
+Biopython's fixed parser on HETATM lines unrelated to the glycan.
 
 Outputs (in this folder):
   glyco_groove_results_full.csv   -- 1 row per glycan residue (root

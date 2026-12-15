@@ -42,7 +42,7 @@ warnings.filterwarnings("ignore")
 
 
 # ╔══════════════════════════════════════════════════════════════════════════════╗
-# ║   Project visual convention (see CLAUDE.md, "Single visual convention")      ║
+# ║   Project visual convention (single style shared across scatter plots)       ║
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 BASE_FONTSIZE = 14  # NEW: increased from 9 (user decision, 2026-09-09, consistent with the violin plots)
@@ -72,7 +72,7 @@ COLOR_CLASS = {
 }
 FALLBACK_COLOR = "#888888"
 
-# Canonical family order (see CLAUDE.md).
+# Canonical family order.
 CLASS_ORDER_CANONICAL = [
     "HLA Class Ia", "HLA Class Ia SC",
     "HLA Class Ib",

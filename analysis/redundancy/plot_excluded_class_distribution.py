@@ -3,7 +3,7 @@
 Source of the excluded ones: redundancy/removal_index.csv (PDB_ID, redundancy_group) —
 contains only the discarded members of each redundant group (the representative chosen
 for each group, listed in representatives.csv, does NOT appear here).
-mapped_class comes from step9_annotations.csv (PIPELINE_DIR from CLAUDE.md).
+mapped_class comes from step9_annotations.csv.
 """
 
 import argparse

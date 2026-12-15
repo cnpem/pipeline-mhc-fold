@@ -76,7 +76,7 @@ DSSP_TO_CATEGORY = {
     "-": "Loop",
 }
 
-# NEW: canonical family order (see CLAUDE.md, "Single visual convention ...").
+# NEW: canonical family order (project-wide convention).
 FAMILY_ORDER_CANONICAL = [
     "HLA Class Ia", "HLA Class Ia SC",
     "HLA Class Ib",

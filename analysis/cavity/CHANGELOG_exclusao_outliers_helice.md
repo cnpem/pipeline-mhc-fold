@@ -9,7 +9,7 @@ The "Update 2026-09-02" section below (kept for history) was run with
 the old DSSP-method list with `9LLU`). **User clarification: wrong.**
 
 With `alignment_based` adopted as the single reference helix method
-(user decision, 2026-09-02, see `CLAUDE.md`), the 7 outliers from the old
+(user decision, 2026-09-02), the 7 outliers from the old
 DSSP method (`6ILM,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH`) are no longer outliers —
 they were an artifact of the old per-structure DSSP method, not a real
 biological signal — and go back to being **included** in all analyses, both
@@ -81,7 +81,7 @@ Regenerated outputs (same paths as always, overwritten again):
 ## Update 2026-09-02: added `9LLU` to the exclusion (along with `9C96`, already present) — SUPERSEDED, see correction above
 
 User decision: `9C96` and `9LLU`, excluded from the `helices/alignment_based/`
-plots (see `CLAUDE.md`, gotcha on the structural-alignment-based helix detection method),
+plots (known issue with the structural-alignment-based helix detection method),
 must also be excluded from the cavity analyses (pykvfinder). `9C96` was already covered
 (it was part of the old list of 8 DSSP outliers); `9LLU` is new — there is no
 automatic signal justifying the exclusion (high TM-score, normal `helix_pct_total`, no
@@ -152,8 +152,7 @@ Regenerated outputs (same paths as always, overwritten):
 Context: a manual curation fix in `step2-1` (v6) made `HLA Class Ia SC`
 (17 structures) and `MR1 SC` (1 structure) actually exist in
 `step9_annotations.csv` — previously they were misclassified as plain `HLA Class Ia`/
-`MR1` (see `CLAUDE.md`, section "`mapped_class` SC/chimera divergence
-between v3 and v6"). Supervisor decision: these two classes join the same
+`MR1`. Supervisor decision: these two classes join the same
 exclusion that already applied to `CD SC`/`CD chimera` in the cavity plots, for
 consistency with the helix violin plots (`helices/plots/violin.py`, same
 decision applied there).
@@ -222,8 +221,7 @@ Added `--exclude_class` (same pattern as `helices/plots/violin.py`) to
 `mhc_groove_cavity_characterization.py` and `pykvfinder-ligands/mhc_groove_fill_ratio.py`,
 filtering by `mapped_class` before the plots/statistics. Applied
 `--exclude_class "CD SC,CD chimera"` together with the existing `--exclude_ids`
-list, for consistency with the helix violin plots (see
-CLAUDE.md, section "Classes excluded from the helix violin plots").
+list, for consistency with the helix violin plots.
 
 Regenerated outputs with both filters combined:
 - `version6/analysis/pykvfinder/output/mhc_groove_cavity_*.{png,html,csv,txt}`

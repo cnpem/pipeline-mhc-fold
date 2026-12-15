@@ -147,8 +147,7 @@ GENE_ORDER = [
 
 # NEW: canonical MHC class/family order (aggregated, not by individual
 # gene -- see GENE_ORDER above for that) for legend and z-order.
-# See CLAUDE.md, "Code conventions" -> "Canonical MHC class/family
-# order in plots". Used by --class-order family_order (typically combined
+# Used by --class-order family_order (typically combined
 # with --label-column mapped_class, the default).
 FAMILY_ORDER = [
     "HLA Class Ia", "HLA Class Ia SC",

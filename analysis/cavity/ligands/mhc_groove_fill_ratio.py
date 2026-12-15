@@ -55,8 +55,8 @@ BASE_FONT_SIZE = 14  # NEW: increased from 9 -> 12 -> 14 (user decision, 2026-09
 
 
 def apply_nature_style(base_font_size=BASE_FONT_SIZE):
-    # NEW: rcParams aligned with plot_scatter_universal.py (see CLAUDE.md,
-    # "Single visual convention for every plot...").
+    # NEW: rcParams aligned with plot_scatter_universal.py (project's single
+    # shared visual convention for every plot).
     plt.rcParams.update({
         "figure.dpi": 120,
         "savefig.dpi": 300,
@@ -158,7 +158,7 @@ def parse_args():
 # ── Palettes (same as the scatter script, for visual consistency) ──────────
 
 # NEW: palette aligned with plot_scatter_universal.py::COLOR_CLASS (the key is
-# "OMCP", not "CD chimera" -- see CLAUDE.md).
+# "OMCP", not "CD chimera").
 COLOR_CLASS = {
     "HLA Class Ia":     "#2878C8",
     "HLA Class Ib":     "#6BAEE0",
@@ -180,8 +180,8 @@ COLOR_CLASS = {
 }
 FALLBACK_COLOR = "#888888"
 
-# NEW: canonical MHC class/family order (see CLAUDE.md, "Single visual
-# convention for every plot..."). Replaces the old ORDERED_CLASSES
+# NEW: canonical MHC class/family order (project's single visual
+# convention for every plot). Replaces the old ORDERED_CLASSES
 # (same list but with MR1/MR1 SC swapped in position).
 CLASS_ORDER_CANONICAL = [
     "HLA Class Ia", "HLA Class Ia SC",
@@ -220,9 +220,9 @@ SOURCE_STYLE = {
 }
 
 # NEW: derived from CLASS_ORDER_CANONICAL (reversed -- horizontal violin
-# draws from bottom to top, see CLAUDE.md). Fill is the solid opaque color
+# draws from bottom to top). Fill is the solid opaque color
 # of the class (COLOR_CLASS) with a black border, matching the reference
-# PNG in helices/legacy_dssp/plots/output/ (see CLAUDE.md, "Violin plot style").
+# PNG in helices/legacy_dssp/plots/output/.
 ORDERED_CLASSES = list(reversed(CLASS_ORDER_CANONICAL))
 
 
@@ -843,7 +843,7 @@ def main():
     df = compute_fill_metrics(merged_all)
 
     # NEW: exclusion of manually confirmed outliers (see
-    # helices/helix_outlier_excluded_pdbs.csv in CLAUDE.md)
+    # helices/helix_outlier_excluded_pdbs.csv)
     if args.exclude_ids:
         ids_to_drop = {i.strip().upper() for i in args.exclude_ids.split(",")}
         mask = df["pdb_id"].isin(ids_to_drop)
@@ -851,7 +851,7 @@ def main():
             print(f"Excluding {mask.sum()} row(s) matching --exclude_ids: {sorted(ids_to_drop & set(df.loc[mask, 'pdb_id']))}")
         df = df[~mask]
 
-    # NEW: exclusion of entire classes (supervisor decision, see CLAUDE.md)
+    # NEW: exclusion of entire classes (supervisor decision)
     if args.exclude_class:
         classes_to_drop = {c.strip() for c in args.exclude_class.split(",")}
         mask = df["mapped_class"].isin(classes_to_drop)

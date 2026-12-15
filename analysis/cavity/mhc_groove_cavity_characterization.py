@@ -122,8 +122,7 @@ def parse_args():
 
 
 # NEW: canonical MHC class/family order for the legend and z-order of the
-# scatters (see CLAUDE.md, "Code conventions" -> "Canonical
-# MHC class/family order in plots"). Classes present in the CSV that are not
+# scatters (project-wide convention). Classes present in the CSV that are not
 # in this list are appended in alphabetical order at the end (same fallback
 # pattern used in plot_scatter_universal.py::order_classes).
 CLASS_ORDER_CANONICAL = [
@@ -784,7 +783,7 @@ def main():
         df["gene_name"] = df["gene_name"].fillna("unknown")
 
     # NEW: exclusion of manually confirmed outliers (see
-    # helices/helix_outlier_excluded_pdbs.csv in CLAUDE.md)
+    # helices/helix_outlier_excluded_pdbs.csv)
     if args.exclude_ids:
         ids_to_drop = {i.strip().upper() for i in args.exclude_ids.split(",")}
         mask = df["pdb_id"].isin(ids_to_drop)
@@ -792,7 +791,7 @@ def main():
             print(f"Excluding {mask.sum()} row(s) matching --exclude_ids: {sorted(ids_to_drop & set(df.loc[mask, 'pdb_id']))}")
         df = df[~mask]
 
-    # NEW: exclusion of entire classes (supervisor decision, see CLAUDE.md)
+    # NEW: exclusion of entire classes (supervisor decision)
     if args.exclude_class:
         classes_to_drop = {c.strip() for c in args.exclude_class.split(",")}
         mask = df["mapped_class"].isin(classes_to_drop)
