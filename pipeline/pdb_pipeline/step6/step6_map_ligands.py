@@ -38,7 +38,7 @@ STEP1_CSV = PIPELINE_DIR / "step1" / "pdb" / "pdb_assemblies.csv"
 
 # Residue names to ignore when classifying possible ligands/problematic MHC contacts.
 # Expected CSV structure: one column named "resname".
-BLACKLIST_CSV = PIPELINE_DIR / "step6" / "residue_removal_list.csv"
+EXCLUDED_RESNAMES_CSV = PIPELINE_DIR / "step6" / "residue_removal_list.csv"
 
 FILTERED_CAVITY_DIR = PIPELINE_DIR / "step4" / "pdb" / "3_filtered_cavities"
 
@@ -83,7 +83,7 @@ def validate_inputs() -> None:
     log(f"STEP5_CHAIN_MAPPING_CSV:  {STEP5_CHAIN_MAPPING_CSV} | exists={STEP5_CHAIN_MAPPING_CSV.is_file()}")
     log(f"STEP5_REMAP_CSV:          {STEP5_REMAP_CSV} | exists={STEP5_REMAP_CSV.is_file()}")
     log(f"STEP1_CSV:                {STEP1_CSV} | exists={STEP1_CSV.is_file()}")
-    log(f"BLACKLIST_CSV:            {BLACKLIST_CSV} | exists={BLACKLIST_CSV.is_file()}")
+    log(f"EXCLUDED_RESNAMES_CSV:    {EXCLUDED_RESNAMES_CSV} | exists={EXCLUDED_RESNAMES_CSV.is_file()}")
     log(f"FILTERED_CAVITY_DIR:      {FILTERED_CAVITY_DIR} | exists={FILTERED_CAVITY_DIR.is_dir()}")
     log("")
 
@@ -96,8 +96,8 @@ def validate_inputs() -> None:
     if not STEP1_CSV.is_file():
         raise SystemExit(f"ERROR: STEP1_CSV does not exist: {STEP1_CSV}")
 
-    if not BLACKLIST_CSV.is_file():
-        raise SystemExit(f"ERROR: BLACKLIST_CSV does not exist: {BLACKLIST_CSV}")
+    if not EXCLUDED_RESNAMES_CSV.is_file():
+        raise SystemExit(f"ERROR: EXCLUDED_RESNAMES_CSV does not exist: {EXCLUDED_RESNAMES_CSV}")
 
     if not STEP5_CHAIN_MAPPING_CSV.is_file():
         raise SystemExit(f"ERROR: STEP5_CHAIN_MAPPING_CSV does not exist: {STEP5_CHAIN_MAPPING_CSV}")
@@ -431,26 +431,26 @@ def load_remapped_rows(remap_csv: Path) -> pd.DataFrame:
     return df
 
 
-def load_blacklist_resnames(blacklist_csv: Path) -> Set[str]:
+def load_excluded_resnames(excluded_resnames_csv: Path) -> Set[str]:
     """
     Load residue names ignored during contact classification.
 
     keep_default_na=False is required because residue name "NA" is a valid
     PDB residue code for sodium, but pandas otherwise converts it to NaN.
     """
-    df = pd.read_csv(blacklist_csv, keep_default_na=False)
+    df = pd.read_csv(excluded_resnames_csv, keep_default_na=False)
 
     if "resname" not in df.columns:
-        raise SystemExit("ERROR: blacklist.csv must contain a 'resname' column")
+        raise SystemExit("ERROR: excluded_resnames.csv must contain a 'resname' column")
 
-    blacklist = {
+    excluded_resnames = {
         str(value).strip().upper()
         for value in df["resname"]
         if str(value).strip()
     }
 
-    log(f"[BLACKLIST] resnames= {len(blacklist)}")
-    return blacklist
+    log(f"[EXCLUDED_RESNAMES] resnames= {len(excluded_resnames)}")
+    return excluded_resnames
 
 
 def load_duplicate_old_chains(step1_csv: Path) -> Dict[str, Set[str]]:
@@ -571,11 +571,11 @@ def is_polymer_residue(residue) -> bool:
     return residue.id[0].strip() == ""
 
 
-def count_chain_residues(chain, blacklist_resnames) -> int:
+def count_chain_residues(chain, excluded_resnames) -> int:
     residues = [
         residue
         for residue in chain.get_residues()
-        if residue.get_resname().strip().upper() not in blacklist_resnames
+        if residue.get_resname().strip().upper() not in excluded_resnames
     ]
     return len(residues)
 
@@ -760,7 +760,7 @@ def classify_contacts(
     contacts: Dict[Tuple[str, str, str, str], Dict[str, object]],
     tstart: int,
     tend: int,
-    blacklist_resnames: Set[str],
+    excluded_resnames: Set[str],
 ) -> Tuple[List[dict], List[dict], List[dict], bool, Set[str]]:
     """
     Returns:
@@ -773,7 +773,7 @@ def classify_contacts(
     model = structure[0]
 
     chain_residue_counts = {
-        chain.id: count_chain_residues(chain, blacklist_resnames)
+        chain.id: count_chain_residues(chain, excluded_resnames)
         for chain in model.get_chains()
     }
 
@@ -793,9 +793,9 @@ def classify_contacts(
         resseq_int = residue_resseq_int(residue)
         resname = residue.get_resname().strip().upper()
 
-        # Blacklisted residue names are ignored for both possible-ligand
+        # Excluded residue names are ignored for both possible-ligand
         # classification and problematic-MHC-contact recognition.
-        if resname in blacklist_resnames:
+        if resname in excluded_resnames:
             continue
 
         if chain_id != MHC_CHAIN_ID:
@@ -956,7 +956,7 @@ def process_one(
     tstart: int,
     tend: int,
     duplicate_new_chains: Set[str],
-    blacklist_resnames: Set[str],
+    excluded_resnames: Set[str],
 ) -> Optional[dict]:
     system_pdb = find_step5_pdb(pdb_id)
     if system_pdb is None:
@@ -1020,7 +1020,7 @@ def process_one(
         contacts=contacts,
         tstart=tstart,
         tend=tend,
-        blacklist_resnames=blacklist_resnames,
+        excluded_resnames=excluded_resnames,
     )
 
     log(
@@ -1133,7 +1133,7 @@ def main() -> None:
     validate_inputs()
 
     remapped_df = load_remapped_rows(STEP5_REMAP_CSV)
-    blacklist_resnames = load_blacklist_resnames(BLACKLIST_CSV)
+    excluded_resnames = load_excluded_resnames(EXCLUDED_RESNAMES_CSV)
 
     duplicate_old_chains = load_duplicate_old_chains(STEP1_CSV)
     old_to_new_chain_map = load_old_to_new_chain_map(STEP5_CHAIN_MAPPING_CSV)
@@ -1164,7 +1164,7 @@ def main() -> None:
                 tstart=tstart,
                 tend=tend,
                 duplicate_new_chains=duplicate_new_chains,
-                blacklist_resnames=blacklist_resnames,
+                excluded_resnames=excluded_resnames,
             )
         except Exception as exc:
             missing_or_failed += 1

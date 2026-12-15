@@ -161,11 +161,11 @@ def load_step7_chains(csv_path: Optional[Path], chain_type: str) -> Set[Tuple[st
     return chains
 
 
-def load_blacklist_resnames(folder: Path) -> Set[str]:
+def load_excluded_resnames(folder: Path) -> Set[str]:
     candidates = [
-        folder / "blacklist.csv",
-        folder.parent / "blacklist.csv",
-        folder.parent.parent / "blacklist.csv",
+        folder / "excluded_resnames.csv",
+        folder.parent / "excluded_resnames.csv",
+        folder.parent.parent / "excluded_resnames.csv",
     ]
 
     for path in candidates:
@@ -189,7 +189,7 @@ def load_blacklist_resnames(folder: Path) -> Set[str]:
 def infer_binder_chains(
     pdb_file: Path,
     residues_by_chain: Dict[str, List[dict]],
-    blacklist_resnames: Set[str],
+    excluded_resnames: Set[str],
 ) -> Set[Tuple[str, str, str]]:
     pdb_id = normalize_pdb_id(pdb_file.name)
     binders = set()
@@ -201,7 +201,7 @@ def infer_binder_chains(
         count = sum(
             1
             for residue in residues
-            if residue["resname"].upper() not in blacklist_resnames
+            if residue["resname"].upper() not in excluded_resnames
         )
 
         if count >= BINDER_MIN_RESIDUES_INCLUSIVE:
@@ -220,7 +220,7 @@ def analyze_folder(
     requested_chains |= load_step7_chains(ligands_csv, "ligand")
 
     use_fallback_inference = not requested_chains
-    blacklist_resnames = load_blacklist_resnames(pdb_folder) if use_fallback_inference else set()
+    excluded_resnames = load_excluded_resnames(pdb_folder) if use_fallback_inference else set()
 
     details = []
     structures_with_ptm = defaultdict(set)
@@ -235,7 +235,7 @@ def analyze_folder(
             chains_to_check = infer_binder_chains(
                 pdb_file=pdb_file,
                 residues_by_chain=residues_by_chain,
-                blacklist_resnames=blacklist_resnames,
+                excluded_resnames=excluded_resnames,
             )
         else:
             chains_to_check = {

@@ -19,9 +19,9 @@ divergences is an intentional manual removal):
     a registered ligand/binder. The step8 file introduced a new chain B
     with ligand R16.
 
-R16 is on the step6 blacklist (step6/residue_removal_list.csv) --
+R16 is on the step6 exclusion list (step6/residue_removal_list.csv) --
 crystallization additive, not a real ligand. Since step8 runs outside the
-pipeline (after the point where the blacklist filter acts), those R16
+pipeline (after the point where the exclusion-list filter acts), those R16
 atoms were never filtered. EKG is a real ligand, correctly classified
 by step7 -- it was only lost because step8 did not preserve that chain
 while remodeling.
@@ -30,7 +30,7 @@ Fix: for each of the 3, rebuilds a "modified_pdbs/<pdb>_mhc_complex.pdb"
 = step8's chain A (remodeled MHC) + step7's non-A chains that were
 registered in step7_binders.csv/step7_ligands.csv (never the new/
 unregistered chains from step8, e.g.: R16). This restores the lost
-binder/ligand and guarantees that no blacklisted residue introduced by
+binder/ligand and guarantees that no excluded residue introduced by
 step8 survives in the final complex. step7_binders.csv/step7_ligands.csv/
 step9_annotations.csv were already correct (based on step7); none of
 those CSVs need a patch, only the physical content of the final PDB.
@@ -59,13 +59,13 @@ FILTER_DIR = Path(os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().pa
 # binder/ligand chain that step8 lost entirely from step7 into the step8
 # file - a merge of biological content across pipeline stages, which the
 # user does not want done automatically). 7OKV (pure removal of an
-# unregistered blacklisted chain) and 9OHZ (same chain/coords, only
+# unregistered excluded chain) and 9OHZ (same chain/coords, only
 # resname+occupancy corrected) were confirmed OK to keep applied. Do not
 # reintroduce 7Q15/9OHX here without explicit user confirmation.
 CASES = {
     "7OKV": {
         "keep_from_step7": [],
-        "reason": "step8_modeled_loop introduced an unregistered chain B with blacklisted residue R16 (never present in step5-step7); dropped, matches step7 (chain A only)",
+        "reason": "step8_modeled_loop introduced an unregistered chain B with excluded residue R16 (never present in step5-step7); dropped, matches step7 (chain A only)",
     },
     "9OHZ": {
         "keep_from_step7": ["C"],

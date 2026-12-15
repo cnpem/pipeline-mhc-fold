@@ -39,7 +39,7 @@ INPUT_PDB_DIR = PIPELINE_DIR / "step6" / "pdb" / "2_trimmed_mhc"
 
 POSSIBLE_LIGANDS_CSV = PIPELINE_DIR / "step6" / "pdb" / "summaries" / "possible_ligands.csv"
 
-BLACKLIST_CSV = PIPELINE_DIR / "step6" / "residue_removal_list.csv"
+EXCLUDED_RESNAMES_CSV = PIPELINE_DIR / "step6" / "residue_removal_list.csv"
 
 STEP7_DIR = PIPELINE_DIR / "step7" / "pdb"
 FILTERED_PDB_DIR = STEP7_DIR / "1_filtered_structures"
@@ -80,7 +80,7 @@ def validate_inputs() -> None:
     log("=== STEP7 configuration ===")
     log(f"INPUT_PDB_DIR:         {INPUT_PDB_DIR} | exists={INPUT_PDB_DIR.is_dir()}")
     log(f"POSSIBLE_LIGANDS_CSV:  {POSSIBLE_LIGANDS_CSV} | exists={POSSIBLE_LIGANDS_CSV.is_file()}")
-    log(f"BLACKLIST_CSV:         {BLACKLIST_CSV} | exists={BLACKLIST_CSV.is_file()}")
+    log(f"EXCLUDED_RESNAMES_CSV: {EXCLUDED_RESNAMES_CSV} | exists={EXCLUDED_RESNAMES_CSV.is_file()}")
     log(f"FILTERED_PDB_DIR:      {FILTERED_PDB_DIR}")
     log(f"DSSP_EXE:              {DSSP_EXE}")
     log("")
@@ -91,8 +91,8 @@ def validate_inputs() -> None:
     if not POSSIBLE_LIGANDS_CSV.is_file():
         raise SystemExit(f"ERROR: POSSIBLE_LIGANDS_CSV does not exist: {POSSIBLE_LIGANDS_CSV}")
 
-    if not BLACKLIST_CSV.is_file():
-        raise SystemExit(f"ERROR: BLACKLIST_CSV does not exist: {BLACKLIST_CSV}")
+    if not EXCLUDED_RESNAMES_CSV.is_file():
+        raise SystemExit(f"ERROR: EXCLUDED_RESNAMES_CSV does not exist: {EXCLUDED_RESNAMES_CSV}")
 
 
 # =========================================================
@@ -143,27 +143,27 @@ def load_possible_ligands(possible_ligands_csv: Path) -> Set[Tuple[str, str]]:
     return possible
 
 
-def load_blacklist_resnames(blacklist_csv: Path) -> Set[str]:
+def load_excluded_resnames(excluded_resnames_csv: Path) -> Set[str]:
     """
     Load residue names removed before step7 classification.
 
     keep_default_na=False is required because residue name "NA" is a valid
     PDB residue code for sodium, but pandas otherwise converts it to NaN.
     """
-    df = pd.read_csv(blacklist_csv, keep_default_na=False)
+    df = pd.read_csv(excluded_resnames_csv, keep_default_na=False)
 
     if df.empty:
         return set()
 
     column = "resname" if "resname" in df.columns else df.columns[0]
 
-    blacklist = {
+    excluded_resnames = {
         str(value).strip().upper()
         for value in df[column]
         if str(value).strip()
     }
 
-    return blacklist
+    return excluded_resnames
 
 
 # =========================================================
@@ -178,7 +178,7 @@ def count_chain_residues(chain) -> int:
     """
     Count remaining PDB residues in a chain.
 
-    Blacklisted residues are removed before this function is called.
+    Excluded residues are removed before this function is called.
     """
     return len(list(chain.get_residues()))
 
@@ -187,11 +187,11 @@ def get_chain_atoms(chain) -> List:
     return list(chain.get_atoms())
 
 
-def remove_blacklisted_residues(model, blacklist_resnames: Set[str]) -> List[dict]:
+def remove_excluded_residues(model, excluded_resnames: Set[str]) -> List[dict]:
     """
-    Physically remove blacklisted residues before step7 analysis.
+    Physically remove excluded residues before step7 analysis.
 
-    Empty non-MHC chains are removed after their blacklisted residues are
+    Empty non-MHC chains are removed after their excluded residues are
     detached. MHC chain A is not removed even if it became empty, so the
     existing MHC-chain validation behavior remains controlled elsewhere.
     """
@@ -203,7 +203,7 @@ def remove_blacklisted_residues(model, blacklist_resnames: Set[str]) -> List[dic
         for residue in list(chain.get_residues()):
             resname = residue.get_resname().strip().upper()
 
-            if resname not in blacklist_resnames:
+            if resname not in excluded_resnames:
                 continue
 
             hetflag, resseq, icode = residue.id
@@ -561,7 +561,7 @@ def save_structure(structure, out_pdb: Path, remark_lines: Optional[List[str]] =
 def process_one(
     pdb_path: Path,
     possible_ligands: Set[Tuple[str, str]],
-    blacklist_resnames: Set[str],
+    excluded_resnames: Set[str],
 ) -> Optional[dict]:
     pdb_id = pdb_id_from_path(pdb_path)
 
@@ -573,13 +573,13 @@ def process_one(
         log(f"[ERROR] {pdb_id}: MHC chain {MHC_CHAIN_ID} not found")
         return None
 
-    removed_blacklist_rows = remove_blacklisted_residues(
+    removed_excluded_rows = remove_excluded_residues(
         model=model,
-        blacklist_resnames=blacklist_resnames,
+        excluded_resnames=excluded_resnames,
     )
 
-    if removed_blacklist_rows:
-        log(f"[BLACKLIST] {pdb_id}: removed_residues={len(removed_blacklist_rows)}")
+    if removed_excluded_rows:
+        log(f"[EXCLUDED_RESNAMES] {pdb_id}: removed_residues={len(removed_excluded_rows)}")
 
     try:
         helix_residues = identify_mhc_helix_residues_with_dssp(
@@ -604,7 +604,7 @@ def process_one(
                 "chain_residue_count": "",
                 "min_distance_to_mhc_helix": "",
             }],
-            "blacklist_rows": [],
+            "excluded_rows": [],
             "helix_residue_count": 0,
         }
 
@@ -625,7 +625,7 @@ def process_one(
                 "chain_residue_count": "",
                 "min_distance_to_mhc_helix": "",
             }],
-            "blacklist_rows": [],
+            "excluded_rows": [],
             "helix_residue_count": 0,
         }
 
@@ -648,7 +648,7 @@ def process_one(
                 "chain_residue_count": "",
                 "min_distance_to_mhc_helix": "",
             }],
-            "blacklist_rows": [],
+            "excluded_rows": [],
             "helix_residue_count": len(helix_residues),
         }
 
@@ -682,7 +682,7 @@ def process_one(
             f"MHC HELIX RESIDUES FOUND BY DSSP: {len(helix_residues)}",
             f"KEPT CHAINS: {','.join(sorted(keep_chains))}",
             f"REMOVED CHAINS: {','.join(sorted(removed_chains))}",
-            f"BLACKLIST RESIDUES REMOVED: {len(removed_blacklist_rows)}",
+            f"EXCLUDED RESIDUES REMOVED: {len(removed_excluded_rows)}",
             f"BINDERS CONTACTING ACCEPTED LIGANDS: {ligand_mediated_binders}",
         ],
     )
@@ -702,9 +702,9 @@ def process_one(
         "binder_rows": binder_rows,
         "ligand_rows": ligand_rows,
         "warning_rows": warning_rows,
-        "blacklist_rows": [
+        "excluded_rows": [
             {"pdb": pdb_id, **row}
-            for row in removed_blacklist_rows
+            for row in removed_excluded_rows
         ],
         "helix_residue_count": len(helix_residues),
     }
@@ -718,13 +718,13 @@ def write_summaries(results: List[dict]) -> None:
     binder_rows = []
     ligand_rows = []
     warning_rows = []
-    blacklist_rows = []
+    excluded_rows = []
 
     for result in results:
         binder_rows.extend(result["binder_rows"])
         ligand_rows.extend(result["ligand_rows"])
         warning_rows.extend(result["warning_rows"])
-        blacklist_rows.extend(result.get("blacklist_rows", []))
+        excluded_rows.extend(result.get("excluded_rows", []))
 
     pd.DataFrame(binder_rows).to_csv(
         SUMMARY_DIR / "step7_binders.csv",
@@ -741,8 +741,8 @@ def write_summaries(results: List[dict]) -> None:
         index=False,
     )
 
-    pd.DataFrame(blacklist_rows).to_csv(
-        SUMMARY_DIR / "step7_removed_blacklist_residues.csv",
+    pd.DataFrame(excluded_rows).to_csv(
+        SUMMARY_DIR / "step7_removed_excluded_residues.csv",
         index=False,
     )
 
@@ -757,7 +757,7 @@ def main() -> None:
     validate_inputs()
 
     possible_ligands = load_possible_ligands(POSSIBLE_LIGANDS_CSV)
-    blacklist_resnames = load_blacklist_resnames(BLACKLIST_CSV)
+    excluded_resnames = load_excluded_resnames(EXCLUDED_RESNAMES_CSV)
 
     pdb_files = sorted(INPUT_PDB_DIR.glob(INPUT_PDB_PATTERN))
 
@@ -766,7 +766,7 @@ def main() -> None:
 
     log(f"[INPUT] PDB files:           {len(pdb_files)}")
     log(f"[INPUT] possible ligands:     {len(possible_ligands)}")
-    log(f"[INPUT] blacklisted resnames: {len(blacklist_resnames)}")
+    log(f"[INPUT] excluded resnames:  {len(excluded_resnames)}")
     log("")
     log("=== STEP7 processing ===")
 
@@ -778,7 +778,7 @@ def main() -> None:
             result = process_one(
                 pdb_path=pdb_path,
                 possible_ligands=possible_ligands,
-                blacklist_resnames=blacklist_resnames,
+                excluded_resnames=excluded_resnames,
             )
         except Exception as exc:
             failed += 1
@@ -799,7 +799,7 @@ def main() -> None:
                     "chain_residue_count": "",
                     "min_distance_to_mhc_helix": "",
                 }],
-                "blacklist_rows": [],
+                "excluded_rows": [],
                 "helix_residue_count": 0,
             })
             continue

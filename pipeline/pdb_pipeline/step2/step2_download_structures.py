@@ -34,7 +34,7 @@ AFDB_MODEL_DIR = OUT_DIR / "1_models"
 THREADS = 8
 REQUEST_TIMEOUT = 60
 
-# Manual download blacklist.
+# Manual download exclusion list.
 # For PDB, use the four-character PDB ID, e.g. {"7B5F"}.
 # For AFDB, use the model ID exactly as it appears in the input CSV.
 DOWNLOAD_REMOVAL_LIST = {
@@ -124,9 +124,9 @@ def parse_pdb_and_assembly(value: str) -> tuple[str, str]:
     return pdb_id, assembly_number
 
 
-def is_blacklisted_structure(structure_id: str) -> bool:
-    blacklist = {str(value).strip().upper() for value in DOWNLOAD_REMOVAL_LIST}
-    return str(structure_id).strip().upper() in blacklist
+def is_excluded_structure(structure_id: str) -> bool:
+    excluded_ids = {str(value).strip().upper() for value in DOWNLOAD_REMOVAL_LIST}
+    return str(structure_id).strip().upper() in excluded_ids
 
 
 # =========================
@@ -150,8 +150,8 @@ def main() -> None:
             for _, row in primary_df.iterrows():
                 pdb_id, assembly_number = parse_pdb_and_assembly(row["pdb"])
 
-                if is_blacklisted_structure(pdb_id):
-                    print(f"[SKIPPED] {pdb_id.upper()}: manual blacklist")
+                if is_excluded_structure(pdb_id):
+                    print(f"[SKIPPED] {pdb_id.upper()}: manual exclusion list")
                     continue
 
                 futures.append(
@@ -164,8 +164,8 @@ def main() -> None:
             for _, row in primary_df.iterrows():
                 model_id = str(row["pdb"])
 
-                if is_blacklisted_structure(model_id):
-                    print(f"[SKIPPED] {model_id}: manual blacklist")
+                if is_excluded_structure(model_id):
+                    print(f"[SKIPPED] {model_id}: manual exclusion list")
                     continue
 
                 futures.append(

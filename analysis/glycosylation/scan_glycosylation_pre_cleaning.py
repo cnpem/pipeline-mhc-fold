@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-PRE-CLEANING glycosylation scan (before step6 removes the sugar
-blacklist) across all 1269 structures of step5/pdb/1_mhc_configured/.
+PRE-CLEANING glycosylation scan (before step6 removes the excluded
+sugars) across all 1269 structures of step5/pdb/1_mhc_configured/.
 
 For each glycan residue (NAG, NDG, MAN, BMA, GLC, BGC, FUC), finds the
 real covalent N-glycosidic bond: glycan atom at <=2.0A from the ND2 of

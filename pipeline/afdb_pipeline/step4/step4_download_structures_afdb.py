@@ -39,7 +39,7 @@ REQUEST_TIMEOUT = 60
 # AFDB model IDs to skip, exactly as they appear in the "pdb" column
 # (e.g. "AF-P01911-F1-model_v4").
 DOWNLOAD_REMOVAL_LIST: set = set()
-_BLACKLIST_UPPER = {str(v).strip().upper() for v in DOWNLOAD_REMOVAL_LIST}
+_EXCLUDED_UPPER = {str(v).strip().upper() for v in DOWNLOAD_REMOVAL_LIST}
 
 
 # =========================
@@ -70,8 +70,8 @@ def download_afdb_model(model_id: str) -> None:
         print(f"[FAILED] {model_id}")
 
 
-def is_blacklisted_structure(structure_id: str) -> bool:
-    return str(structure_id).strip().upper() in _BLACKLIST_UPPER
+def is_excluded_structure(structure_id: str) -> bool:
+    return str(structure_id).strip().upper() in _EXCLUDED_UPPER
 
 
 # =========================
@@ -100,8 +100,8 @@ def main() -> None:
         for _, row in primary_df.iterrows():
             model_id = str(row["pdb"])
 
-            if is_blacklisted_structure(model_id):
-                print(f"[SKIPPED] {model_id}: manual blacklist")
+            if is_excluded_structure(model_id):
+                print(f"[SKIPPED] {model_id}: manual exclusion list")
                 continue
 
             futures.append(executor.submit(download_afdb_model, model_id))
