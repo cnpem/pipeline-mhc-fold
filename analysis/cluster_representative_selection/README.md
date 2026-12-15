@@ -1,21 +1,19 @@
-# Pipeline de heatmaps MHC
+# MHC heatmap pipeline
 
-Os pipelines `rmsd` e `tm-score` usam os mesmos dados TM-align, mas selecionam os representantes com criterios opostos:
+The `rmsd` and `tm-score` pipelines use the same TM-align data, but select representatives with opposite criteria:
 
-- RMSD: menor media.
-- TM-score: maior media.
+- RMSD: lowest mean.
+- TM-score: highest mean.
 
-As classes `HLA Class Ia`, `HLA Class Ib`, `CD1` e `MIC` sao subdivididas por `gene_name`. Grupos com uma unica estrutura PDB recebem essa propria estrutura como representante (RMSD 0 ou TM-score 1, sem pares).
+The `HLA Class Ia`, `HLA Class Ib`, `CD1`, and `MIC` classes are subdivided by `gene_name`. Groups with a single PDB structure receive that structure itself as the representative (RMSD 0 or TM-score 1, no pairs).
 
-Estruturas AFDB participam do UMAP e dos calculos medios, mas nao podem ser
-selecionadas como representantes. Estruturas anotadas como `SC` ou `chimera`
-tambem sao inelegiveis. Grupos sem candidato valido sao registrados em
-`groups_without_representative_rmsd.csv` ou
+AFDB structures participate in the UMAP and in the mean calculations, but cannot be selected as representatives. Structures annotated as `SC` or `chimera` are also ineligible. Groups with no valid candidate are recorded in
+`groups_without_representative_rmsd.csv` or
 `groups_without_representative_tm_score.csv`.
 
-## Ordem de execucao
+## Execution order
 
-Para cada metrica:
+For each metric:
 
 1. `python separate_in_mapped_class.py`
 2. `python <classes>/mean_rmsd_by_class.py`
@@ -23,22 +21,22 @@ Para cada metrica:
 4. `python <classes>/heatmap_w_clustering.py`
 5. `python <classes>/plot_pca_w_representatives.py`
 
-Os scripts podem ser chamados de qualquer diretorio. Novos arquivos sao organizados em:
+The scripts can be called from any directory. New files are organized into:
 
-- `<classes>/pairs/`: pares intragrupo e `class_members.csv`.
-- `<classes>/results/`: representantes, tabelas, correlacoes e figuras.
+- `<classes>/pairs/`: intragroup pairs and `class_members.csv`.
+- `<classes>/results/`: representatives, tables, correlations, and figures.
 
-Os arquivos consolidados de representantes sao distintos por metrica:
+The consolidated representative files are distinct per metric:
 
 - RMSD: `top1_representatives_rmsd.csv`.
 - TM-score: `top1_representatives_tm_score.csv`.
 
-Figuras e tabelas destinadas a compartilhamento tambem incluem a metrica no
-nome. Por exemplo: `umap_representatives_rmsd.png` e
+Figures and tables intended for sharing also include the metric in the
+name. For example: `umap_representatives_rmsd.png` and
 `umap_representatives_tm_score.png`.
 
-`pipeline_common.py` concentra validacao, nomes de grupos e logica compartilhada pelas duas metricas.
+`pipeline_common.py` concentrates validation, group names, and logic shared by both metrics.
 
-Os resultados da versao anterior foram preservados em
-`<classes>/legacy_outputs_pre_gene_split/`. Os scripts duplicados antigos foram
-preservados em `legacy_scripts/`.
+The results of the previous version were preserved in
+`<classes>/legacy_outputs_pre_gene_split/`. The old duplicated scripts were
+preserved in `legacy_scripts/`.
