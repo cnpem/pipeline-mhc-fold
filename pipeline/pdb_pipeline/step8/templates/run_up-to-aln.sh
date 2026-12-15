@@ -25,6 +25,6 @@ elif wget --spider -q "https://files.rcsb.org/download/${PDBID}.cif"; then
     python scripts/make_aln.py input_files/${PDBID}_A.pdb  ${PDBID}.cif alignment.fasta ${CHAIN} A
 
 else
-    echo "Estrutura ${PDBID} não encontrada"
+    echo "Structure ${PDBID} not found"
 fi
 

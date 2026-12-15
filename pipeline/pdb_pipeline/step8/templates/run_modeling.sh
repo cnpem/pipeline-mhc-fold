@@ -1,8 +1,8 @@
 #!/bin/bash
 #set -e
 
-# NOVO: paths configuráveis via env var (com o default original do cluster como fallback),
-# em vez de hardcoded -- torna o script portável entre máquinas/usuários.
+# NEW: paths configurable via env var (with the original cluster default as
+# fallback) instead of hardcoded -- makes the script portable across machines/users.
 ROSETTA_SIF="${ROSETTA_SIF:-/shared/groups/proteindesign/singularity_containers/rosetta-3.14-r371-mpi-tflow.sif}"
 ROSETTA_DB="${ROSETTA_DB:-/home/gabriel.jara/Programas/rosetta.source.release-371/main/database}"
 ROSETTA="singularity exec ${ROSETTA_SIF}"

@@ -10,7 +10,7 @@ DIST_BREAK = 2.5  # Å
 
 
 # =========================
-# UTILIDADES
+# UTILITIES
 # =========================
 
 def aa(res):
@@ -171,7 +171,7 @@ def segment_consistency_penalty(struct_str, segments):
 
 
 # =========================
-# NOVAS CORREÇÕES (CRÍTICAS)
+# NEW FIXES (CRITICAL)
 # =========================
 
 def span_penalty(struct_str):
@@ -242,7 +242,7 @@ def score_alignment(aln, breaks, segments):
 
     score -= small_segments * 25
 
-    # 🔥 novos termos que corrigem seus casos
+    # new terms that fix the known edge cases
     score -= segment_consistency_penalty(struct_str, segments)
     score -= span_penalty(struct_str)
     score -= nterm_truncation_penalty(struct_str)
@@ -292,7 +292,7 @@ def main(clean_pdb, full_pdb, fasta_out, chain="A", chain_clean=None):
 
     struct_str, full_str = aln_to_strings(best)
 
-    # ajustar tamanhos
+    # adjust lengths
     if len(struct_str) < len(full_str):
         struct_str += "-" * (len(full_str) - len(struct_str))
     elif len(struct_str) > len(full_str):
@@ -307,7 +307,7 @@ def main(clean_pdb, full_pdb, fasta_out, chain="A", chain_clean=None):
 
 if __name__ == "__main__":
 
-    # uso:
+    # usage:
     # python make_aln.py clean.pdb full.pdb out.fasta A [chain_clean]
 
     clean_pdb = sys.argv[1]

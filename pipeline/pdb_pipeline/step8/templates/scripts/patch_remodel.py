@@ -59,12 +59,12 @@ def find_gaps_with_resnums(struct_seq, full_seq, blueprint):
             continue
 
 
-        # IGNORAR N-terminal gap
+        # IGNORE N-terminal gap
         if struct_res_idx < 0:
             full_pos += gap_len
             continue
 
-        # IGNORAR C-terminal gap
+        # IGNORE C-terminal gap
         if struct_res_idx + 1 >= len(resolved_resnums):
             full_pos += gap_len
             continue
@@ -72,7 +72,7 @@ def find_gaps_with_resnums(struct_seq, full_seq, blueprint):
         resnum_N = resolved_resnums[struct_res_idx]
         resnum_C = resolved_resnums[struct_res_idx + 1]
 
-        # sequência correta baseada no alinhamento
+        # correct sequence based on the alignment
         missing_seq = full_seq[full_pos : full_pos + gap_len]
 
         gaps.append((resnum_N, resnum_C, missing_seq))
@@ -148,12 +148,12 @@ def main(fasta_file, bp_in, bp_out, loops_out):
 
     loop_lines = build_loops_from_blueprint(output_bp)
 
-    # ---- escrever blueprint ----
+    # ---- write blueprint ----
     with open(bp_out, "w") as f:
         for l in output_bp:
             f.write(l + "\n")
 
-    # ---- escrever loops ----
+    # ---- write loops ----
     with open(loops_out, "w") as f:
         for l in loop_lines:
             f.write(l + "\n")
@@ -162,7 +162,7 @@ def main(fasta_file, bp_in, bp_out, loops_out):
 if __name__ == "__main__":
     if len(sys.argv) != 6:
         sys.exit(
-            "Uso:\n"
+            "Usage:\n"
             "  python patch_remodel.py alignment.fasta in.remodel out.remodel loops.txt min_gap"
         )
 
