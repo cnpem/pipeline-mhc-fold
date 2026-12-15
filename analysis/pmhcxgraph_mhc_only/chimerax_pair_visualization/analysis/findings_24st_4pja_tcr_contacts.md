@@ -1,59 +1,59 @@
-# 24ST_HLA-B vs 4PJA_MR1 — resíduos destacados que interagem com o TCR
+# 24ST_HLA-B vs 4PJA_MR1 — highlighted residues that interact with the TCR
 
-Análise: cada "nó" do grafo pairwise (`graph_representatives-pairwise_*.json`,
-dentro de cada `comp`/`frame`) é, na verdade, um **par de resíduos** — um de
-24ST_HLA-B e o seu correspondente alinhado em 4PJA_MR1 (via TMalign). A tabela
-abaixo é por nó (par), não por resíduo isolado, pra deixar essa correspondência
-explícita.
+Analysis: each "node" of the pairwise graph (`graph_representatives-pairwise_*.json`,
+inside each `comp`/`frame`) is actually a **residue pair** — one from
+24ST_HLA-B and its aligned counterpart in 4PJA_MR1 (via TMalign). The table
+below is per node (pair), not per isolated residue, to make this correspondence
+explicit.
 
-Critério de contato: all-atom, cutoff 5 Å (`CUTOFF_A` em `check_tcr_contacts.py`
-/ `view_tcr_contacts.py`) contra o TCR daquela mesma estrutura (14D7 em 24ST;
-MAIT em 4PJA).
+Contact criterion: all-atom, 5 Å cutoff (`CUTOFF_A` in `check_tcr_contacts.py`
+/ `view_tcr_contacts.py`) against the TCR of that same structure (14D7 in 24ST;
+MAIT in 4PJA).
 
-**Pra reproduzir no ChimeraX:** abrir `view_tcr_contacts.py` (mesma pasta).
+**To reproduce in ChimeraX:** open `view_tcr_contacts.py` (same folder).
 
-## Nós (comp>0, frame>0), com contato de cada lado
+## Nodes (comp>0, frame>0), with contact on each side
 
-| Grupo | Nó (24ST ↔ 4PJA) | Contato 24ST (dist.) | Contato 4PJA (dist.) |
+| Group | Node (24ST ↔ 4PJA) | 24ST contact (dist.) | 4PJA contact (dist.) |
 |---|---|---|---|
-| comp1 frame1 | GLU162 ↔ GLU161 | **sim** (3.41 Å) | **sim** (3.02 Å) |
-| comp1 frame1 | ARG169 ↔ ARG168 | não (14.05 Å) | **sim** (4.65 Å) |
-| comp1 frame1 | TRP166 ↔ TRP165 | não (9.01 Å) | **sim** (3.31 Å) |
-| comp1 frame1 | LEU171 ↔ LEU170 | não (19.08 Å) | não (14.23 Å) |
-| comp1 frame1 | GLU160 ↔ GLU159 | não (7.72 Å) | não (5.56 Å) |
-| comp1 frame1 | GLU172 ↔ GLU171 | não (18.90 Å) | não (14.27 Å) |
-| comp1 frame2 | GLU162 ↔ GLU161 | **sim** (3.41 Å) | **sim** (3.02 Å) |
-| comp1 frame2 | ARG168 ↔ ARG168 | não (12.11 Å) | **sim** (4.65 Å) |
-| comp1 frame2 | TRP166 ↔ TRP165 | não (9.01 Å) | **sim** (3.31 Å) |
-| comp1 frame2 | LEU171 ↔ LEU170 | não (19.08 Å) | não (14.23 Å) |
-| comp1 frame2 | GLU172 ↔ GLU171 | não (18.90 Å) | não (14.27 Å) |
-| comp2 frame1 | ARG144 ↔ ARG168 | não (6.84 Å) | **sim** (4.65 Å) |
-| comp2 frame1 | LYS145 ↔ LYS167 | não (5.40 Å) | não (11.80 Å) |
-| comp2 frame1 | LEU146 ↔ LEU170 | não (7.10 Å) | não (14.23 Å) |
-| comp2 frame1 | GLU147 ↔ GLU171 | não (6.17 Å) | não (14.27 Å) |
-| comp3 frame1 | GLU75 ↔ GLU77 | **sim** (2.68 Å) | não (8.36 Å) |
-| comp3 frame1 | ARG78 ↔ ARG80 | não (9.32 Å) | **sim** (4.78 Å) |
-| comp3 frame1 | ARG81 ↔ ARG83 | não (13.57 Å) | não (9.61 Å) |
-| comp3 frame1 | TYR83 ↔ TYR85 | não (8.83 Å) | não (18.54 Å) |
+| comp1 frame1 | GLU162 ↔ GLU161 | **yes** (3.41 Å) | **yes** (3.02 Å) |
+| comp1 frame1 | ARG169 ↔ ARG168 | no (14.05 Å) | **yes** (4.65 Å) |
+| comp1 frame1 | TRP166 ↔ TRP165 | no (9.01 Å) | **yes** (3.31 Å) |
+| comp1 frame1 | LEU171 ↔ LEU170 | no (19.08 Å) | no (14.23 Å) |
+| comp1 frame1 | GLU160 ↔ GLU159 | no (7.72 Å) | no (5.56 Å) |
+| comp1 frame1 | GLU172 ↔ GLU171 | no (18.90 Å) | no (14.27 Å) |
+| comp1 frame2 | GLU162 ↔ GLU161 | **yes** (3.41 Å) | **yes** (3.02 Å) |
+| comp1 frame2 | ARG168 ↔ ARG168 | no (12.11 Å) | **yes** (4.65 Å) |
+| comp1 frame2 | TRP166 ↔ TRP165 | no (9.01 Å) | **yes** (3.31 Å) |
+| comp1 frame2 | LEU171 ↔ LEU170 | no (19.08 Å) | no (14.23 Å) |
+| comp1 frame2 | GLU172 ↔ GLU171 | no (18.90 Å) | no (14.27 Å) |
+| comp2 frame1 | ARG144 ↔ ARG168 | no (6.84 Å) | **yes** (4.65 Å) |
+| comp2 frame1 | LYS145 ↔ LYS167 | no (5.40 Å) | no (11.80 Å) |
+| comp2 frame1 | LEU146 ↔ LEU170 | no (7.10 Å) | no (14.23 Å) |
+| comp2 frame1 | GLU147 ↔ GLU171 | no (6.17 Å) | no (14.27 Å) |
+| comp3 frame1 | GLU75 ↔ GLU77 | **yes** (2.68 Å) | no (8.36 Å) |
+| comp3 frame1 | ARG78 ↔ ARG80 | no (9.32 Å) | **yes** (4.78 Å) |
+| comp3 frame1 | ARG81 ↔ ARG83 | no (13.57 Å) | no (9.61 Å) |
+| comp3 frame1 | TYR83 ↔ TYR85 | no (8.83 Å) | no (18.54 Å) |
 
-## Observações
+## Observations
 
-- **Só 1 nó em todo o par tem contato dos DOIS lados ao mesmo tempo**: `GLU162
-  (24ST) ↔ GLU161 (4PJA)`, presente em comp1 frame1 E frame2 — o único ponto de
-  contato genuinamente conservado entre os dois sistemas MHC+TCR.
-- **Todos os outros nós com algum contato são assimétricos**: o lado 4PJA
-  (TCR MAIT) contata em `ARG169↔ARG168`, `TRP166↔TRP165`, `ARG168↔ARG168`
-  (comp1) e `ARG144↔ARG168` (comp2), mas o resíduo correspondente em 24ST
-  (mesma posição estrutural, TCR 14D7) NÃO contata nessas mesmas posições. O
-  inverso acontece só uma vez: `GLU75(24ST, contato) ↔ GLU77(4PJA, sem
-  contato)`, em comp3.
-- **4PJA (MR1 + TCR MAIT) contata em muito mais nós que 24ST** (7 nós com pelo
-  menos um contato, quase todos do lado 4PJA) **do que 24ST** (2 nós com
-  contato do lado 24ST) — reforça que a conservação estrutural captada pelo
-  grafo pairwise não implica papel equivalente na interface com o TCR em cada
-  sistema.
-- comp2 não introduz nenhum nó com contato NOVO em 24ST, e o unico contato de
-  4PJA em comp2 (`ARG168`) já aparecia em comp1.
-- Pendente de investigar (ver `renders_log.md`): outros frames do grafo além
-  dos aqui destacados, e se esse padrão de contato quase todo unilateral
-  (4PJA) se repete comparando outros pares HLA-B/MR1 do dataset.
+- **Only 1 node in the entire pair has contact on BOTH sides at the same time**: `GLU162
+  (24ST) ↔ GLU161 (4PJA)`, present in comp1 frame1 AND frame2 — the only genuinely
+  conserved point of contact between the two MHC+TCR systems.
+- **All other nodes with any contact are asymmetric**: the 4PJA side
+  (MAIT TCR) contacts at `ARG169↔ARG168`, `TRP166↔TRP165`, `ARG168↔ARG168`
+  (comp1), and `ARG144↔ARG168` (comp2), but the corresponding residue in 24ST
+  (same structural position, 14D7 TCR) does NOT contact at these same positions. The
+  reverse happens only once: `GLU75(24ST, contact) ↔ GLU77(4PJA, no
+  contact)`, in comp3.
+- **4PJA (MR1 + MAIT TCR) contacts at many more nodes than 24ST** (7 nodes with at
+  least one contact, almost all on the 4PJA side) **than 24ST** (2 nodes with
+  contact on the 24ST side) — reinforcing that the structural conservation captured by
+  the pairwise graph does not imply an equivalent role at the TCR interface in each
+  system.
+- comp2 introduces no NEW contact node on 24ST, and the only 4PJA
+  contact in comp2 (`ARG168`) already appeared in comp1.
+- Pending further investigation (see `renders_log.md`): other frames of the graph beyond
+  the ones highlighted here, and whether this mostly-unilateral contact pattern
+  (4PJA) repeats when comparing other HLA-B/MR1 pairs in the dataset.

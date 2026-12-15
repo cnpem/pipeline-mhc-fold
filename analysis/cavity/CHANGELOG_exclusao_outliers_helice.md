@@ -1,33 +1,33 @@
-# Exclusão dos outliers de hélice nos plots de cavidade (pyKVFinder)
+# Exclusion of helix outliers in cavity plots (pyKVFinder)
 
-Data: 2026-08-26
+Date: 2026-08-26
 
-## Atualização 2026-09-02 (2): CORREÇÃO — exclusão passa a ser só `9C96,9LLU`; `--helices` trocado para `alignment_based`
+## Update 2026-09-02 (2): CORRECTION — exclusion becomes just `9C96,9LLU`; `--helices` switched to `alignment_based`
 
-A seção "Atualização 2026-09-02" abaixo (mantida para histórico) rodou com
-`--exclude_ids "6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH,9LLU"` (9 IDs, mesclando
-a lista antiga do método DSSP com `9LLU`). **Esclarecimento do usuário: errado.**
+The "Update 2026-09-02" section below (kept for history) was run with
+`--exclude_ids "6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH,9LLU"` (9 IDs, merging
+the old DSSP-method list with `9LLU`). **User clarification: wrong.**
 
-Com o `alignment_based` adotado como método de referência único de hélice
-(decisão do usuário, 2026-09-02, ver `CLAUDE.md`), os 7 outliers do método
-DSSP antigo (`6ILM,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH`) deixam de ser outliers —
-eram artefato do DSSP-por-estrutura antigo, não sinal biológico real — e
-voltam a ser **incluídos** em todas as análises, hélice e cavidade, igual já
-tinha acontecido no violin plot de `helices/alignment_based/` (que já usava
-só `--exclude_ids "9C96,9LLU"` desde o início). A exclusão de cavidade
-precisa bater com essa mesma lista de 2.
+With `alignment_based` adopted as the single reference helix method
+(user decision, 2026-09-02, see `CLAUDE.md`), the 7 outliers from the old
+DSSP method (`6ILM,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH`) are no longer outliers —
+they were an artifact of the old per-structure DSSP method, not a real
+biological signal — and go back to being **included** in all analyses, both
+helix and cavity, same as had already happened in the `helices/alignment_based/`
+violin plot (which had already used only `--exclude_ids "9C96,9LLU"` from the
+start). The cavity exclusion needs to match that same list of 2.
 
-Re-regenerado tudo com `--exclude_ids "9C96,9LLU"` e, além disso, `--helices`
-de `mhc_groove_cavity_characterization.py` trocado de
-`../helices/pdb_helix_info_v12.csv` (DSSP) para
-`../helices/alignment_based/pdb_helix_info_alignment_based.csv` (consistente
-com a decisão de basear todas as análises de hélice em `alignment_based` a
-partir de agora). `--exclude_class` inalterado.
+Everything regenerated with `--exclude_ids "9C96,9LLU"` and, in addition, `--helices`
+of `mhc_groove_cavity_characterization.py` switched from
+`../helices/pdb_helix_info_v12.csv` (DSSP) to
+`../helices/alignment_based/pdb_helix_info_alignment_based.csv` (consistent
+with the decision to base all helix analyses on `alignment_based` from now
+on). `--exclude_class` unchanged.
 
-Comandos usados:
+Commands used:
 
 ```bash
-# mhc_groove_cavity_characterization.py (de dentro de pykvfinder/)
+# mhc_groove_cavity_characterization.py (from inside pykvfinder/)
 python3 mhc_groove_cavity_characterization.py \
   --cavities kvfinder_results/mhc_only_groove_cavities_summary.csv \
   --annotations /home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv \
@@ -46,7 +46,7 @@ python3 plot_cavity_violins.py \
   --exclude_ids "9C96,9LLU" \
   --exclude_class "HLA Class Ia SC,MR1 SC,CD SC,CD chimera"
 
-# mhc_groove_fill_ratio.py (de dentro de pykvfinder-ligands/), completo + excl1
+# mhc_groove_fill_ratio.py (from inside pykvfinder-ligands/), full + excl1
 python3 mhc_groove_fill_ratio.py \
   --cavities-only ../kvfinder_results/mhc_only_groove_cavities_summary.csv \
   --cavities-all  kvfinder_results_all/mhc_all_groove_cavities_summary.csv \
@@ -65,40 +65,40 @@ python3 mhc_groove_fill_ratio.py \
   --exclude_class "HLA Class Ia SC,MR1 SC,CD SC,CD chimera"
 ```
 
-Verificado: `6ILM,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH` voltam a aparecer nos CSVs
-finais (exceto `9C3E`, que continua ausente por ser `HLA Class Ia SC`,
-excluído por `--exclude_class`, sem relação com a exclusão de outlier). Só
-`9C96` e `9LLU` seguem ausentes. `--helices` com `alignment_based`: 1234/1234
-`helix_mean_nn_ca_dist` casados (era 1228/1228 com o v12 antigo).
+Verified: `6ILM,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH` reappear in the final CSVs
+(except `9C3E`, which remains absent because it is `HLA Class Ia SC`,
+excluded by `--exclude_class`, unrelated to the outlier exclusion). Only
+`9C96` and `9LLU` remain absent. `--helices` with `alignment_based`: 1234/1234
+`helix_mean_nn_ca_dist` matched (it was 1228/1228 with the old v12).
 
-Outputs regenerados (mesmos paths de sempre, sobrescritos de novo):
+Regenerated outputs (same paths as always, overwritten again):
 - `pykvfinder/output/mhc_groove_cavity_*.{png,html,csv,txt}`
-- `pykvfinder/output/cavity_outliers_chimerax.txt` (GRUPO 1: 17, GRUPO 2: 38)
+- `pykvfinder/output/cavity_outliers_chimerax.txt` (GROUP 1: 17, GROUP 2: 38)
 - `pykvfinder/output/violins/violin_*_by_Family.png` / `_by_Gene.png`
-- `pykvfinder-ligands/output/mhc_fill_ratio_*` (versão completa)
+- `pykvfinder-ligands/output/mhc_fill_ratio_*` (full version)
 - `pykvfinder-ligands/output/mhc_fill_ratio_excl1_*`
 
-## Atualização 2026-09-02: adicionado `9LLU` à exclusão (junto com `9C96`, já presente) — SUPERSEDIDA, ver correção acima
+## Update 2026-09-02: added `9LLU` to the exclusion (along with `9C96`, already present) — SUPERSEDED, see correction above
 
-Decisão do usuário: `9C96` e `9LLU`, excluídos dos plots de `helices/alignment_based/`
-(ver `CLAUDE.md`, gotcha do método de detecção de hélice por alinhamento estrutural),
-devem excluir também das análises de cavidade (pykvfinder). `9C96` já estava coberto
-(fazia parte da lista antiga de 8 outliers DSSP); `9LLU` é novo — não tem sinal
-automático que justifique a exclusão (TM-score alto, `helix_pct_total` normal, sem
-remodelagem de loop no step8), motivo não documentado pelo usuário nesta sessão.
+User decision: `9C96` and `9LLU`, excluded from the `helices/alignment_based/`
+plots (see `CLAUDE.md`, gotcha on the structural-alignment-based helix detection method),
+must also be excluded from the cavity analyses (pykvfinder). `9C96` was already covered
+(it was part of the old list of 8 DSSP outliers); `9LLU` is new — there is no
+automatic signal justifying the exclusion (high TM-score, normal `helix_pct_total`, no
+loop remodeling in step8), reason not documented by the user in this session.
 
-`--exclude_ids` passou de `"6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH"` (8 IDs) para
-`"6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH,9LLU"` (9 IDs) em
-`mhc_groove_cavity_characterization.py`, `plot_cavity_violins.py` e
-`mhc_groove_fill_ratio.py`. `--exclude_class` inalterado
-(`"HLA Class Ia SC,MR1 SC,CD SC,CD chimera"`). `--helices` inalterado
-(`../helices/pdb_helix_info_v12.csv`, DSSP-based) — não foi trocado pelo CSV de
-`alignment_based/` nesta rodada, escopo desta atualização foi só a exclusão de IDs.
+`--exclude_ids` went from `"6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH"` (8 IDs) to
+`"6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH,9LLU"` (9 IDs) in
+`mhc_groove_cavity_characterization.py`, `plot_cavity_violins.py`, and
+`mhc_groove_fill_ratio.py`. `--exclude_class` unchanged
+(`"HLA Class Ia SC,MR1 SC,CD SC,CD chimera"`). `--helices` unchanged
+(`../helices/pdb_helix_info_v12.csv`, DSSP-based) — not switched to the
+`alignment_based/` CSV in this round, the scope of this update was only the ID exclusion.
 
-Comandos usados:
+Commands used:
 
 ```bash
-# mhc_groove_cavity_characterization.py (de dentro de pykvfinder/)
+# mhc_groove_cavity_characterization.py (from inside pykvfinder/)
 python3 mhc_groove_cavity_characterization.py \
   --cavities kvfinder_results/mhc_only_groove_cavities_summary.csv \
   --annotations /home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv \
@@ -117,7 +117,7 @@ python3 plot_cavity_violins.py \
   --exclude_ids "6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH,9LLU" \
   --exclude_class "HLA Class Ia SC,MR1 SC,CD SC,CD chimera"
 
-# mhc_groove_fill_ratio.py (de dentro de pykvfinder-ligands/), completo + excl1
+# mhc_groove_fill_ratio.py (from inside pykvfinder-ligands/), full + excl1
 python3 mhc_groove_fill_ratio.py \
   --cavities-only ../kvfinder_results/mhc_only_groove_cavities_summary.csv \
   --cavities-all  kvfinder_results_all/mhc_all_groove_cavities_summary.csv \
@@ -136,37 +136,38 @@ python3 mhc_groove_fill_ratio.py \
   --exclude_class "HLA Class Ia SC,MR1 SC,CD SC,CD chimera"
 ```
 
-Outputs regenerados (mesmos paths de sempre, sobrescritos):
+Regenerated outputs (same paths as always, overwritten):
 - `pykvfinder/output/mhc_groove_cavity_*.{png,html,csv,txt}`
-- `pykvfinder/output/cavity_outliers_chimerax.txt` (GRUPO 1: 17, GRUPO 2: 37 —
-  mesma contagem da rodada anterior; `9LLU` não é HLA Class Ia SC/CD/MR1 SC
-  excluído por classe, mas também não caiu em nenhum dos dois grupos de
-  outlier de cavidade)
+- `pykvfinder/output/cavity_outliers_chimerax.txt` (GROUP 1: 17, GROUP 2: 37 —
+  same count as the previous round; `9LLU` is not an HLA Class Ia SC/CD/MR1 SC
+  excluded by class, but also did not fall into either of the two cavity
+  outlier groups)
 - `pykvfinder/output/violins/violin_*_by_Family.png` / `_by_Gene.png` (volume,
-  área, profundidade média)
-- `pykvfinder-ligands/output/mhc_fill_ratio_*` (versão completa)
-- `pykvfinder-ligands/output/mhc_fill_ratio_excl1_*` (com `--exclude-fill-ratio-one`)
+  area, mean depth)
+- `pykvfinder-ligands/output/mhc_fill_ratio_*` (full version)
+- `pykvfinder-ligands/output/mhc_fill_ratio_excl1_*` (with `--exclude-fill-ratio-one`)
 
-## Atualização 2026-08-28: exclusão expandida para HLA Class Ia SC / MR1 SC, e estilo do violin de fill ratio alinhado ao de hélice
+## Update 2026-08-28: exclusion expanded to HLA Class Ia SC / MR1 SC, and fill-ratio violin style aligned with the helix style
 
-Contexto: correção de curadoria manual no `step2-1` (v6) fez `HLA Class Ia SC`
-(17 estruturas) e `MR1 SC` (1 estrutura) passarem a existir de fato no
-`step9_annotations.csv` — antes ficavam misclassificadas como `HLA Class Ia`/
-`MR1` normais (ver `CLAUDE.md`, seção "`mapped_class` SC/chimera divergente
-entre v3 e v6"). Decisão do supervisor: essas duas classes entram na mesma
-exclusão que já valia para `CD SC`/`CD chimera` nos plots de cavidade, por
-consistência com os violin plots de hélice (`helices/plots/violin.py`, mesma
-decisão aplicada lá).
+Context: a manual curation fix in `step2-1` (v6) made `HLA Class Ia SC`
+(17 structures) and `MR1 SC` (1 structure) actually exist in
+`step9_annotations.csv` — previously they were misclassified as plain `HLA Class Ia`/
+`MR1` (see `CLAUDE.md`, section "`mapped_class` SC/chimera divergence
+between v3 and v6"). Supervisor decision: these two classes join the same
+exclusion that already applied to `CD SC`/`CD chimera` in the cavity plots, for
+consistency with the helix violin plots (`helices/plots/violin.py`, same
+decision applied there).
 
-`--exclude_class` passou de `"CD SC,CD chimera"` para
-`"HLA Class Ia SC,MR1 SC,CD SC,CD chimera"` em `mhc_groove_cavity_characterization.py`
-e `mhc_groove_fill_ratio.py`. Comandos usados (mesmos da seção "Comandos
-usados" abaixo, só a string de `--exclude_class` mudou — aquela seção nunca
-tinha esse argumento escrito no bloco de exemplo, apesar do texto acima dele
-já mencionar a exclusão de classe; segue aqui completo por precisão):
+`--exclude_class` went from `"CD SC,CD chimera"` to
+`"HLA Class Ia SC,MR1 SC,CD SC,CD chimera"` in `mhc_groove_cavity_characterization.py`
+and `mhc_groove_fill_ratio.py`. Commands used (same as the "Commands
+used" section below, only the `--exclude_class` string changed — that
+section never had this argument written in the example block, even though the
+text above it already mentioned the class exclusion; included here in full for
+accuracy):
 
 ```bash
-# mhc_groove_cavity_characterization.py (de dentro de pykvfinder/)
+# mhc_groove_cavity_characterization.py (from inside pykvfinder/)
 python3 mhc_groove_cavity_characterization.py \
   --cavities kvfinder_results/mhc_only_groove_cavities_summary.csv \
   --annotations /home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv \
@@ -179,7 +180,7 @@ python3 generate_cavity_outliers_chimerax.py \
   --measurements output/mhc_groove_cavity_cavity_measurements.csv \
   --output output/cavity_outliers_chimerax.txt
 
-# mhc_groove_fill_ratio.py (de dentro de pykvfinder-ligands/), completo + excl1
+# mhc_groove_fill_ratio.py (from inside pykvfinder-ligands/), full + excl1
 python3 mhc_groove_fill_ratio.py \
   --cavities-only ../kvfinder_results/mhc_only_groove_cavities_summary.csv \
   --cavities-all  kvfinder_results_all/mhc_all_groove_cavities_summary.csv \
@@ -187,136 +188,136 @@ python3 mhc_groove_fill_ratio.py \
   --output-prefix output/mhc_fill_ratio \
   --exclude_ids "6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH" \
   --exclude_class "HLA Class Ia SC,MR1 SC,CD SC,CD chimera"
-# + --output-prefix output/mhc_fill_ratio_excl1 --exclude-fill-ratio-one para a segunda versão
+# + --output-prefix output/mhc_fill_ratio_excl1 --exclude-fill-ratio-one for the second version
 ```
 
-Outputs regenerados:
+Regenerated outputs:
 - `version6/analysis/pykvfinder/output/mhc_groove_cavity_*.{png,html,csv,txt}`
 - `version6/analysis/pykvfinder/output/cavity_outliers_chimerax.txt`
-  (herdado do `cavity_measurements.csv` regenerado — GRUPO 1 e GRUPO 2
-  inalterados em relação à rodada de 2026-08-27, nenhuma das duas classes
-  novas aparecia entre os outliers)
+  (inherited from the regenerated `cavity_measurements.csv` — GROUP 1 and GROUP 2
+  unchanged from the 2026-08-27 run, neither of the two new classes
+  appeared among the outliers)
 - `version6/analysis/pykvfinder/pykvfinder-ligands/output/mhc_fill_ratio_*`
-  (versão completa e `excl1`)
+  (full version and `excl1`)
 
-**Estilo do violin plot estático (`mhc_fill_ratio_*_fill_ratio_violin.png`):**
-alinhado ao padrão de `helices/plots/violin.py` (decisão do usuário). Mudanças
-em `plot_fill_ratio_violin()` (`mhc_groove_fill_ratio.py`):
-- Orientação: vertical → horizontal (classe no eixo Y).
-- Ordem das classes: por frequência (`value_counts`) → ordem fixa biológica
-  (`ORDERED_CLASSES`, mesma lista de `violin.py`).
-- Cor: hex cru + borda cinza fixa → preenchimento pastel + borda de accent
-  derivados por HSL da cor da classe (`derive_fill_edge`/`CLASS_FILL_EDGE`,
-  portado de `violin.py`).
-- Removidos os pontos individuais com jitter; adicionados os traços
-  pontilhados de Q1/Q3 (padrão de `draw_violin` em `violin.py`).
-- Título: `ax.set_title` → `fig.suptitle` em negrito.
-A versão interativa (Plotly/HTML) não foi alterada — continua vertical, com
-pontos individuais, por ser um recurso à parte (interatividade) sem
-equivalente nos plots de hélice.
+**Static violin plot style (`mhc_fill_ratio_*_fill_ratio_violin.png`):**
+aligned with the `helices/plots/violin.py` pattern (user decision). Changes
+in `plot_fill_ratio_violin()` (`mhc_groove_fill_ratio.py`):
+- Orientation: vertical → horizontal (class on the Y axis).
+- Class order: by frequency (`value_counts`) → fixed biological order
+  (`ORDERED_CLASSES`, same list as `violin.py`).
+- Color: raw hex + fixed gray border → pastel fill + accent border
+  derived via HSL from the class color (`derive_fill_edge`/`CLASS_FILL_EDGE`,
+  ported from `violin.py`).
+- Removed the individual jittered points; added the dotted Q1/Q3
+  lines (pattern from `draw_violin` in `violin.py`).
+- Title: `ax.set_title` → `fig.suptitle` in bold.
+The interactive version (Plotly/HTML) was not changed — remains vertical, with
+individual points, since it is a separate (interactivity) feature with no
+equivalent in the helix plots.
 
-## Atualização 2026-08-27: exclusão também das classes CD SC / CD chimera
+## Update 2026-08-27: also excluding the CD SC / CD chimera classes
 
-Adicionado `--exclude_class` (mesmo padrão de `helices/plots/violin.py`) a
-`mhc_groove_cavity_characterization.py` e `pykvfinder-ligands/mhc_groove_fill_ratio.py`,
-filtrando por `mapped_class` antes dos plots/estatísticas. Aplicado
-`--exclude_class "CD SC,CD chimera"` junto com a lista de `--exclude_ids`
-já existente, por consistência com os violin plots de hélice (ver
-CLAUDE.md, seção "Classes excluídas dos violin plots de hélice").
+Added `--exclude_class` (same pattern as `helices/plots/violin.py`) to
+`mhc_groove_cavity_characterization.py` and `pykvfinder-ligands/mhc_groove_fill_ratio.py`,
+filtering by `mapped_class` before the plots/statistics. Applied
+`--exclude_class "CD SC,CD chimera"` together with the existing `--exclude_ids`
+list, for consistency with the helix violin plots (see
+CLAUDE.md, section "Classes excluded from the helix violin plots").
 
-Outputs regenerados com os dois filtros combinados:
+Regenerated outputs with both filters combined:
 - `version6/analysis/pykvfinder/output/mhc_groove_cavity_*.{png,html,csv,txt}`
-  (1265 → 1251 estruturas: 8 pdb_id de hélice + 6 linhas de CD SC/CD chimera)
+  (1265 → 1251 structures: 8 helix pdb_ids + 6 CD SC/CD chimera rows)
 - `version6/analysis/pykvfinder/pykvfinder-ligands/mhc_fill_ratio_*`
-  (versão completa)
+  (full version)
 - `version6/analysis/pykvfinder/pykvfinder-ligands/mhc_fill_ratio_excl1_*`
-  (com `--exclude-fill-ratio-one`)
+  (with `--exclude-fill-ratio-one`)
 
-`cavity_outliers_chimerax.txt` NÃO foi regenerado nesta atualização (script
-gerador ainda não recuperado/confirmado, ver seção abaixo) — segue
-refletindo apenas a exclusão de hélice de 2026-08-26.
+`cavity_outliers_chimerax.txt` was NOT regenerated in this update (generator
+script not yet recovered/confirmed, see section below) — it still
+reflects only the 2026-08-26 helix exclusion.
 
-## Atualização 2026-08-27 (2): script gerador de cavity_outliers_chimerax.txt
+## Update 2026-08-27 (2): cavity_outliers_chimerax.txt generator script
 
-Criado `generate_cavity_outliers_chimerax.py`, reproduzindo a lógica descrita
-nos comentários do arquivo original (IQR 1.5x por classe em `volume_A3` para
-o GRUPO 1, `n_cavities == 2` para o GRUPO 2), a partir de
-`output/mhc_groove_cavity_cavity_measurements.csv` (já com as duas exclusões
-aplicadas: 8 pdb_id de hélice + classes CD SC/CD chimera).
+Created `generate_cavity_outliers_chimerax.py`, reproducing the logic described
+in the comments of the original file (1.5x IQR per class on `volume_A3` for
+GROUP 1, `n_cavities == 2` for GROUP 2), from
+`output/mhc_groove_cavity_cavity_measurements.csv` (already with both
+exclusions applied: 8 helix pdb_ids + CD SC/CD chimera classes).
 
-Resultado, com `output/cavity_outliers_chimerax.txt` regenerado:
-- GRUPO 1 (outliers de volume): 17 estruturas — EPCR (7OKU, baixo), FcRn
-  (5WHK, 9OC6, 6NHA, altos), HLA Class Ia (9 estruturas, todas altas: 3SKO,
-  6PAG, 8E2Z, 1M05, 9L4G, 6PA1, 9L4H, 9MEF, 9MEG), HLA Class Ib (5KNM, alto),
-  MIC (7FI5, baixo), ZAG (6R2U baixo, 1T7X alto).
-- GRUPO 2 (n_cavities == 2): 37 estruturas — mesma composição de
-  2026-08-26 (33 MR1 + 6C09/6CUG/6LA6/4PDC), inalterada pela exclusão de
-  classe (CD1/FcRn/OMCP/MR1 não incluem CD SC/CD chimera).
+Result, with `output/cavity_outliers_chimerax.txt` regenerated:
+- GROUP 1 (volume outliers): 17 structures — EPCR (7OKU, low), FcRn
+  (5WHK, 9OC6, 6NHA, high), HLA Class Ia (9 structures, all high: 3SKO,
+  6PAG, 8E2Z, 1M05, 9L4G, 6PA1, 9L4H, 9MEF, 9MEG), HLA Class Ib (5KNM, high),
+  MIC (7FI5, low), ZAG (6R2U low, 1T7X high).
+- GROUP 2 (n_cavities == 2): 37 structures — same composition as
+  2026-08-26 (33 MR1 + 6C09/6CUG/6LA6/4PDC), unaffected by the class
+  exclusion (CD1/FcRn/OMCP/MR1 do not include CD SC/CD chimera).
 
-Sem mudança em relação à lista de 2026-08-26 pós-exclusão de hélice: a
-exclusão adicional de CD SC/CD chimera não afeta nenhum dos dois grupos
-(nenhuma estrutura dessas classes aparecia entre os outliers).
+No change relative to the 2026-08-26 list post-helix-exclusion: the
+additional CD SC/CD chimera exclusion does not affect either group
+(none of those classes' structures appeared among the outliers).
 
-**Incerteza mantida**: como no changelog anterior, não há garantia de que a
-lógica reproduzida seja idêntica byte-a-byte à do script original perdido
-(ex: tratamento de classes com poucas amostras, ordenação, exato critério
-de "baixo"/"alto"). O script novo tagueia baixo/alto para todas as linhas do
-GRUPO 1 (o original só tagueava explicitamente para ZAG); resto do
-comportamento é equivalente.
+**Uncertainty remains**: as in the previous changelog, there is no guarantee that
+the reproduced logic is byte-for-byte identical to that of the lost original
+script (e.g.: handling of classes with few samples, ordering, the exact
+"low"/"high" criterion). The new script tags low/high for every GROUP 1
+row (the original only explicitly tagged it for ZAG); the rest of the
+behavior is equivalent.
 
-## Atualização 2026-08-27 (3): outputs de `pykvfinder-ligands/` organizados em `output/`
+## Update 2026-08-27 (3): `pykvfinder-ligands/` outputs organized into `output/`
 
-Por consistência com `pykvfinder/output/`, os outputs de
-`mhc_groove_fill_ratio.py` (`mhc_fill_ratio_*` e `mhc_fill_ratio_excl1_*`)
-foram movidos para `pykvfinder-ligands/output/`. Alterado o default de
-`--output-prefix` em `mhc_groove_fill_ratio.py` de `mhc_fill_ratio` para
-`output/mhc_fill_ratio`, e adicionado `mkdir(parents=True, exist_ok=True)`
-da pasta de saída (mesmo padrão de `mhc_groove_cavity_characterization.py`).
-Scripts rodados de novo para confirmar que escrevem direto em `output/` com
-o novo default.
+For consistency with `pykvfinder/output/`, the outputs of
+`mhc_groove_fill_ratio.py` (`mhc_fill_ratio_*` and `mhc_fill_ratio_excl1_*`)
+were moved into `pykvfinder-ligands/output/`. Changed the default of
+`--output-prefix` in `mhc_groove_fill_ratio.py` from `mhc_fill_ratio` to
+`output/mhc_fill_ratio`, and added `mkdir(parents=True, exist_ok=True)`
+for the output folder (same pattern as `mhc_groove_cavity_characterization.py`).
+Scripts re-run to confirm they write directly into `output/` with the
+new default.
 
-## O que foi feito
+## What was done
 
-Aplicada aos plots/CSVs de cavidade (pyKVFinder, v6) a mesma lista de exclusão
-já usada nos violin plots de hélice (`version6/analysis/helices/helix_outlier_excluded_pdbs.csv`):
+Applied to the cavity plots/CSVs (pyKVFinder, v6) the same exclusion list
+already used in the helix violin plots (`version6/analysis/helices/helix_outlier_excluded_pdbs.csv`):
 
 ```
 6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH
 ```
 
-Motivo: dois desses PDBs (6ILM e 9C3E) já apareciam também como outliers na
-análise de cavidade antes da exclusão, sugerindo mesma causa raiz (gap/loop
-remodelado no step8 afetando o traçado local, tanto da hélice quanto da
-cavidade). Decisão: excluir a lista inteira (não só os 2 em comum) de todos
-os plots de cavidade, por consistência com a análise de hélice.
+Reason: two of these PDBs (6ILM and 9C3E) were already also appearing as
+outliers in the cavity analysis before the exclusion, suggesting the same root
+cause (a gap/loop remodeled in step8 affecting the local trace, both of the
+helix and of the cavity). Decision: exclude the entire list (not just the
+2 in common) from all cavity plots, for consistency with the helix analysis.
 
-## Scripts alterados (marcados com `# NOVO:`)
+## Scripts changed (marked with `# NEW:`)
 
-- `mhc_groove_cavity_characterization.py` — adicionado `--exclude_ids`
-  (mesmo padrão de `helices/plots/violin.py`), aplicado logo antes do filtro
-  de `avg_depth`/`volume > 0`.
-- `pykvfinder-ligands/mhc_groove_fill_ratio.py` — adicionado `--exclude_ids`,
-  aplicado logo após `compute_fill_metrics()`, antes de `--exclude-fill-ratio-one`.
+- `mhc_groove_cavity_characterization.py` — added `--exclude_ids`
+  (same pattern as `helices/plots/violin.py`), applied right before the
+  `avg_depth`/`volume > 0` filter.
+- `pykvfinder-ligands/mhc_groove_fill_ratio.py` — added `--exclude_ids`,
+  applied right after `compute_fill_metrics()`, before `--exclude-fill-ratio-one`.
 
-Nenhuma lógica de negócio foi alterada além da exclusão em si.
+No business logic was changed beyond the exclusion itself.
 
-## Outputs regenerados
+## Regenerated outputs
 
-**`version6/analysis/pykvfinder/`** (mhc_only, groove vazio — 1265 → 1257 estruturas):
+**`version6/analysis/pykvfinder/`** (mhc_only, empty groove — 1265 → 1257 structures):
 - `mhc_groove_cavity_depth_vs_volume_by_class.{png,html}`
 - `mhc_groove_cavity_depth_vs_volume_by_status.{png,html}`
 - `mhc_groove_cavity_depth_vs_volume_by_gene.{png,html}`
 - `mhc_groove_cavity_volume_vs_helix.{png,html}`
 - `mhc_groove_cavity_cavity_measurements.{csv,txt}`
 
-**`version6/analysis/pykvfinder/pykvfinder-ligands/`** (fill ratio mhc_only vs mhc_all — 1269 → 1261 estruturas):
-- `mhc_fill_ratio_*` (versão completa)
-- `mhc_fill_ratio_excl1_*` (com `--exclude-fill-ratio-one`, remove fill_ratio==1)
+**`version6/analysis/pykvfinder/pykvfinder-ligands/`** (fill ratio mhc_only vs mhc_all — 1269 → 1261 structures):
+- `mhc_fill_ratio_*` (full version)
+- `mhc_fill_ratio_excl1_*` (with `--exclude-fill-ratio-one`, removes fill_ratio==1)
 
-Comandos usados (rodar de dentro de `pykvfinder-ligands/` para a versão fill ratio):
+Commands used (run from inside `pykvfinder-ligands/` for the fill ratio version):
 
 ```bash
-# mhc_groove_cavity_characterization.py (de dentro de pykvfinder/)
+# mhc_groove_cavity_characterization.py (from inside pykvfinder/)
 python3 mhc_groove_cavity_characterization.py \
   --cavities kvfinder_results/mhc_only_groove_cavities_summary.csv \
   --annotations /home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv \
@@ -324,45 +325,45 @@ python3 mhc_groove_cavity_characterization.py \
   --output-prefix mhc_groove_cavity \
   --exclude_ids "6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH"
 
-# mhc_groove_fill_ratio.py (de dentro de pykvfinder-ligands/)
+# mhc_groove_fill_ratio.py (from inside pykvfinder-ligands/)
 python3 mhc_groove_fill_ratio.py \
   --cavities-only ../kvfinder_results/mhc_only_groove_cavities_summary.csv \
   --cavities-all  kvfinder_results_all/mhc_all_groove_cavities_summary.csv \
   --annotations   /home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv \
   --output-prefix mhc_fill_ratio \
   --exclude_ids "6ILM,9C96,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH"
-# + --output-prefix mhc_fill_ratio_excl1 --exclude-fill-ratio-one para a segunda versão
+# + --output-prefix mhc_fill_ratio_excl1 --exclude-fill-ratio-one for the second version
 ```
 
-## `cavity_outliers_chimerax.txt` — regenerado
+## `cavity_outliers_chimerax.txt` — regenerated
 
-Esse arquivo (lista para checagem manual no ChimeraX) não tinha script
-gerador salvo em lugar nenhum do repo (não achado no bash_history nem no
-python_history) — foi refeito reproduzindo a lógica descrita nos próprios
-comentários do arquivo (IQR 1.5x por classe para volume + `n_cavities==2`),
-a partir do `mhc_groove_cavity_cavity_measurements.csv` já regenerado
-(v12-matched, 8 PDBs excluídos).
+This file (list for manual checking in ChimeraX) had no generator script
+saved anywhere in the repo (not found in bash_history nor in
+python_history) — it was redone reproducing the logic described in the file's
+own comments (1.5x IQR per class for volume + `n_cavities==2`),
+from the already-regenerated `mhc_groove_cavity_cavity_measurements.csv`
+(v12-matched, 8 PDBs excluded).
 
-Mudanças em relação à versão anterior:
-- 6ILM e 9C3E saem do GRUPO 2 (estavam na lista de exclusão de hélice).
-  GRUPO 2 total: 39 → 37; MR1: 32 → 33 (a contagem antiga de MR1 estava
-  inconsistente com o total listado).
-- Novo outlier de volume: **3SKO** (HLA-B, 1314.14 Å³, `ligand_only`) —
-  não aparecia na lista anterior.
-- **Correção de classificação**: 7OKU (EPCR) estava listado por engano sob
-  o cabeçalho "HLA Class Ia" no arquivo antigo — a classe real sempre foi
-  EPCR. Calculando a mediana pela classe correta (EPCR, mediana ~1555 Å³),
-  7OKU passa de "outlier alto" para **outlier baixo**.
+Changes relative to the previous version:
+- 6ILM and 9C3E leave GROUP 2 (they were on the helix exclusion list).
+  GROUP 2 total: 39 → 37; MR1: 32 → 33 (the old MR1 count was
+  inconsistent with the listed total).
+- New volume outlier: **3SKO** (HLA-B, 1314.14 Å³, `ligand_only`) —
+  did not appear in the previous list.
+- **Classification fix**: 7OKU (EPCR) was mistakenly listed under
+  the "HLA Class Ia" header in the old file — its real class has always been
+  EPCR. Computing the median using the correct class (EPCR, median ~1555 Å³),
+  7OKU moves from "high outlier" to **low outlier**.
 
-**Incerteza**: como não há script gerador original confirmado, não há
-garantia de que a lógica reproduzida (IQR 1.5x, sem tratamento especial
-para classes com poucas amostras) seja idêntica byte-a-byte à usada
-originalmente. Vale conferir manualmente se aparecer alguma discrepância
-inesperada, especialmente o caso do 7OKU.
+**Uncertainty**: since there is no confirmed original generator script, there is
+no guarantee that the reproduced logic (1.5x IQR, no special handling
+for classes with few samples) is byte-for-byte identical to what was
+originally used. Worth manually checking if any unexpected discrepancy
+appears, especially the 7OKU case.
 
-## Pendências
+## Pending
 
-- Estilo de `mhc_groove_cavity_characterization.py` diverge do padrão mais
-  recente do projeto (`plot_scatter_universal.py`): sem shebang, sem saída
-  em PDF editável (`pdf.fonttype=42`), sem supressão de warnings. Decisão
-  do usuário: manter como está por ora, não alinhar agora.
+- The style of `mhc_groove_cavity_characterization.py` diverges from the project's
+  most recent pattern (`plot_scatter_universal.py`): no shebang, no
+  editable-PDF output (`pdf.fonttype=42`), no warning suppression. User
+  decision: leave it as is for now, do not align it yet.
