@@ -11,7 +11,6 @@ This repository contains the MHC data-processing pipeline and related analyses.
 ## Analyses
 
 - `analysis/apo_bound_comparison/`: Comparison of naturally ligand-free (apo) MHC homolog structures against their best-matching ligand-bound counterparts.
-- `analysis/assemblies_problem/`: Detection of PDB entries where the default biological assembly is missing polymeric chains present in an alternative assembly of the same entry.
 - `analysis/cavity/`: Detection and characterization of ligand-binding cavities in the MHC groove (pyKVFinder), including the residual cavity ratio for ligand-bound structures (`cavity/ligands/`).
 - `analysis/cluster_representative_selection/`: Selection of representative structures from clusters.
 - `analysis/glycosylation/`: Identification and characterization of N-linked glycosylation sites across the MHC-fold dataset.
