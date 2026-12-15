@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
-Automação de screening (v6): para cada um dos 15 representantes MHC-like/mimetics
-(top1_representatives_tm_score.csv, excluindo HLA Class Ia/Ib), roda screening contra
-o pool completo de HLA Class Ia e contra o pool completo de HLA Class Ib separadamente,
-roda o heatmap em cada saída, extrai a MAIOR cobertura (ratio_total_prot_comp) de cada
-pool, e monta um CSV final com uma linha por (representante, pool).
+Screening automation (v6): for each of the 15 MHC-like/mimetics representatives
+(top1_representatives_tm_score.csv, excluding HLA Class Ia/Ib), runs screening against
+the full HLA Class Ia pool and against the full HLA Class Ib pool separately,
+runs the heatmap on each output, extracts the HIGHEST coverage (ratio_total_prot_comp) of each
+pool, and assembles a final CSV with one row per (representative, pool).
 
-Adaptado de version3_09-07-2026/pmhcxgraph/run_screening.py, mesma lógica de
-build_manifest/run_screening/run_heatmap/get_best_coverage. Diferenças da v6:
-  - MHCXGraph instalado via pip no bio-env -- chama `MHCXGraph` direto, não `uv run`.
-  - 15 representantes em vez de 11 (ver REFERENCE_STRUCTURES).
-  - NOVO (2026-09-02, decisão do usuário): pools agora são por CLASSE, não por gene
-    individual -- HLA_Class_Ia/ (HLA-A+HLA-B+HLA-C, 988 estruturas) e HLA_Class_Ib/
-    (HLA-E+HLA-F+HLA-G, 45 estruturas), substituindo os antigos HLA-A/ (583) e
-    HLA-B/ (366) -- que cobriam só 2 dos 6 genes de HLA Class Ia/Ib.
+Adapted from version3_09-07-2026/pmhcxgraph/run_screening.py, same logic as
+build_manifest/run_screening/run_heatmap/get_best_coverage. Differences from v6:
+  - MHCXGraph installed via pip in bio-env -- calls `MHCXGraph` directly, not `uv run`.
+  - 15 representatives instead of 11 (see REFERENCE_STRUCTURES).
+  - NEW (2026-09-02, user decision): pools are now by CLASS, not by individual
+    gene -- HLA_Class_Ia/ (HLA-A+HLA-B+HLA-C, 988 structures) and HLA_Class_Ib/
+    (HLA-E+HLA-F+HLA-G, 45 structures), replacing the old HLA-A/ (583) and
+    HLA-B/ (366) -- which covered only 2 of the 6 HLA Class Ia/Ib genes.
 
-Rodar de dentro de: version6/analysis/pmhcxgraph_mhc_only/
+Run from inside: version6/analysis/pmhcxgraph_mhc_only/
 """
 
 import json
@@ -35,8 +35,8 @@ HLA_CLASS_IB_DIR = BASE_DIR / "HLA_Class_Ib"
 OUTPUT_BASE = BASE_DIR / "output-screening"
 FINAL_CSV = OUTPUT_BASE / "representatives_best_coverage.csv"
 
-# NOVO: 15 representantes MHC-like/mimetics do top1_representatives_rmsd.csv
-# (mapped_class != HLA Class Ia/Ib) -- stems dos arquivos em representatives-pairwise/.
+# NEW: 15 MHC-like/mimetics representatives from top1_representatives_rmsd.csv
+# (mapped_class != HLA Class Ia/Ib) -- stems of the files in representatives-pairwise/.
 REFERENCE_STRUCTURES = [
     "3IT8_2L",
     "3D2U_UL18",
@@ -130,7 +130,7 @@ def run_heatmap(screening_output_dir):
     except subprocess.CalledProcessError as e:
         print(
             f"  [AVISO] heatmap terminou com erro (provavelmente na etapa de "
-            f"plot, apos o CSV ja salvo): {e}. Seguindo em frente."
+            f"plot, after the CSV is already saved): {e}. Moving on."
         )
 
 
@@ -181,7 +181,7 @@ def main(reference_structures=REFERENCE_STRUCTURES, hla_targets=HLA_TARGETS):
 
             component_csv = screening_dir / "component_count_matrix.csv"
             if not component_csv.exists():
-                print(f"  [AVISO] CSV nao encontrado em {component_csv} — pulando")
+                print(f"  [WARNING] CSV not found at {component_csv} — skipping")
                 row[f"best_{hla_label}_structure"] = None
                 row[f"best_{hla_label}_coverage"] = None
                 row[f"{hla_label}_elapsed_s"] = elapsed

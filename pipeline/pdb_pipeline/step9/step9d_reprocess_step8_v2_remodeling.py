@@ -1,43 +1,43 @@
 #!/usr/bin/env python3
 """
-NOVO: reprocessa cirurgicamente as estruturas afetadas pela SEGUNDA rodada de
-remodelagem do step8 (2026-09-18, `compressed_files/MHCs-set1.tar.gz` +
-`MHCs-set2.tar.gz`, pasta interna `backmapping_noH_OK_TERfixed/`), que
-substituiu 25 dos 85 arquivos antigos de `step8/pdb/1_mhc_remodeled/` por
-versoes novas (mais 1 estrutura nova, 8EC5, que nunca tinha sido remodelada
-antes) -- os outros 60 arquivos remodelados sao byte-identicos aos antigos,
-nao precisam de reprocessamento.
+NEW: surgically reprocesses the structures affected by the SECOND round of
+step8 remodeling (2026-09-18, `compressed_files/MHCs-set1.tar.gz` +
+`MHCs-set2.tar.gz`, internal folder `backmapping_noH_OK_TERfixed/`), which
+replaced 25 of the 85 old files in `step8/pdb/1_mhc_remodeled/` with
+new versions (plus 1 new structure, 8EC5, that had never been remodeled
+before) -- the other 60 remodeled files are byte-identical to the old ones,
+they do not need reprocessing.
 
-Confirmado antes de rodar:
-  - Todos os TER espurios no meio de uma cadeia (24 casos flagados
-    anteriormente) sumiram nos arquivos novos -- todo TER agora cai numa
-    fronteira real entre cadeias.
-  - 7Q15 agora tem a cadeia C (binder) que estava faltando na rodada
-    anterior do step8 -- bate com step7_binders.csv (chain C, resseq 209).
-  - 7OKV, 9OHZ e 9OHX NAO mudaram nessa rodada (arquivos identicos aos
-    antigos) -- continuam com os problemas ja documentados/resolvidos por
-    outra via (overrides em modified_pdbs/ pros dois primeiros; 9OHX
-    permanece propositalmente sem fix, instrucao explicita do usuario
-    2026-09-10 de nao mexer no EKG).
+Confirmed before running:
+  - All the spurious TERs in the middle of a chain (24 cases previously
+    flagged) are gone in the new files -- every TER now falls on a
+    real boundary between chains.
+  - 7Q15 now has chain C (binder) that was missing in the previous
+    step8 round -- matches step7_binders.csv (chain C, resseq 209).
+  - 7OKV, 9OHZ and 9OHX did NOT change in this round (files identical to
+    the old ones) -- they keep the problems already documented/resolved
+    another way (overrides in modified_pdbs/ for the first two; 9OHX
+    deliberately remains unfixed, explicit user instruction from
+    2026-09-10 to not touch the EKG).
 
-IDS processados aqui (24): os 24 TER-fragmentados antigos + 7Q15, MENOS
-9C96 (que foi removido fisicamente do dataset em 2026-09-04 por motivo nao
-relacionado -- binder com muitos gaps -- e nao deve ser reintroduzido so
-porque o step8 forneceu um arquivo remodelado novo para ele).
+IDs processed here (24): the 24 old TER-fragmented ones + 7Q15, MINUS
+9C96 (which was physically removed from the dataset on 2026-09-04 for an
+unrelated reason -- binder with many gaps -- and should not be reintroduced
+just because step8 provided a new remodeled file for it).
 
-8EC5 (a outra estrutura "nova" nessa rodada de remodelagem) foi EXCLUIDA
-daqui -- nao existe em NENHUM outro lugar do pipeline (step2/step7/step9),
-ou seja, nunca fez parte do dataset da v6. Nao da pra so "reprocessar o
-step9" pra ela; precisaria entrar pelo pipeline inteiro (step1+) ou ser
-investigada primeiro por que a pessoa que remodelou incluiu ela. Pendente
-de decisao do usuario, nao tratado aqui.
+8EC5 (the other "new" structure in this remodeling round) was EXCLUDED
+from here -- it does not exist ANYWHERE else in the pipeline (step2/step7/step9),
+i.e. it was never part of the v6 dataset. It is not possible to just
+"reprocess step9" for it; it would need to go through the entire pipeline
+(step1+) or be investigated first as to why the person who remodeled it
+included it. Pending user decision, not handled here.
 
-Nenhuma dessas 25 tem entrada em modified_pdbs/ (prioridade 1 em
-resolve_pdb_path) -- confirmado antes de rodar -- entao process_one() vai
-pegar o arquivo novo de step8/pdb/1_mhc_remodeled/ automaticamente
-(prioridade 2).
+None of these 25 has an entry in modified_pdbs/ (priority 1 in
+resolve_pdb_path) -- confirmed before running -- so process_one() will
+pick up the new file from step8/pdb/1_mhc_remodeled/ automatically
+(priority 2).
 
-Backups dos arquivos de saida sobrescritos em .backup_step8_v2_remodeling/.
+Backups of the overwritten output files in .backup_step8_v2_remodeling/.
 """
 
 import os
@@ -46,7 +46,7 @@ from pathlib import Path
 
 import pandas as pd
 
-# NOVO: FILTER_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: FILTER_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 FILTER_DIR = Path(os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent)))
 
 PDB_IDS = [

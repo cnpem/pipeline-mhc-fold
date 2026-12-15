@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Gera o heatmap hierárquico (representatives-pairwise) reusando as funções
-internas de MHCXGraph.scripts.create_heatmaps, mas corrigindo o bug conhecido
-de sns.clustermap que quebra com muitas estruturas (mesmo com o
-component_count_matrix.csv/distance_matrix.csv já salvos corretamente pelo
-`MHCXGraph heatmap`): set_xticklabels()/set_yticklabels() sem set_xticks()/
-set_yticks() explícito antes causa "FixedLocator locations != labels" quando o
-matplotlib decide auto-espaçar os ticks (acontece a partir de ~40 labels).
+Generates the hierarchical heatmap (representatives-pairwise) reusing the
+internal functions of MHCXGraph.scripts.create_heatmaps, but fixing the known
+sns.clustermap bug that breaks with many structures (even with
+component_count_matrix.csv/distance_matrix.csv already saved correctly by
+`MHCXGraph heatmap`): set_xticklabels()/set_yticklabels() without explicit
+set_xticks()/set_yticks() beforehand causes "FixedLocator locations != labels"
+when matplotlib decides to auto-space the ticks (happens from ~40 labels on).
 
-Uso:
+Usage:
     python render_heatmap_fixed.py -i output-pairwise-representatives -n representatives_pairwise_heatmap_v2
 """
 import argparse
@@ -31,7 +31,7 @@ def main():
     p.add_argument("--input-dir", "-i", required=True)
     p.add_argument("--name", "-n", default="heatmap")
     p.add_argument("--fig-size", type=float, default=None,
-                   help="Tamanho da figura (quadrada); default escala com o número de estruturas.")
+                   help="Figure size (square); default scales with the number of structures.")
     args = p.parse_args()
 
     input_dir = Path(args.input_dir)
@@ -56,19 +56,19 @@ def main():
         row_linkage=linkage_matrix,
         col_linkage=linkage_matrix,
         figsize=(fig_size, fig_size),
-        # NOVO: dendrograma da esquerda (linhas) removido visualmente --
-        # ratio mantido simetrico (0.15/0.15, igual ao original) porque
-        # `heatmap_axis.set_aspect("equal")` mais abaixo depende dessa
-        # proporcao pra alinhar o heatmap com o dendrograma de cima; reduzir
-        # so o ratio da linha (tentativa anterior) desalinhava os dois,
-        # deixando "pontas soltas" nas folhas do dendrograma de cima. O
-        # dendrograma da esquerda so e escondido via set_visible(False) logo
-        # abaixo, sem mudar nenhuma proporcao de layout (decisao do
-        # usuario, 2026-09-09).
+        # NEW: left (row) dendrogram removed visually --
+        # ratio kept symmetric (0.15/0.15, same as the original) because
+        # `heatmap_axis.set_aspect("equal")` further below depends on this
+        # proportion to align the heatmap with the top dendrogram; reducing
+        # only the row ratio (previous attempt) misaligned the two,
+        # leaving "loose ends" on the top dendrogram's leaves. The
+        # left dendrogram is only hidden via set_visible(False) right
+        # below, without changing any layout proportion (user
+        # decision, 2026-09-09).
         dendrogram_ratio=0.15,
-        # NOVO: colorbar mais estreita (0.05 -> 0.02 de largura da figura) e
-        # fontes maiores (decisao do usuario, 2026-09-09).
-        cbar_pos=(0.06, 0.8, 0.02, 0.18),  # NOVO: mais perto do heatmap (0.02 -> 0.10), aproveitando o espaco do dendrograma escondido (decisao do usuario, 2026-09-09)
+        # NEW: narrower colorbar (0.05 -> 0.02 of the figure width) and
+        # larger fonts (user decision, 2026-09-09).
+        cbar_pos=(0.06, 0.8, 0.02, 0.18),  # NEW: closer to the heatmap (0.02 -> 0.10), making use of the space from the hidden dendrogram (user decision, 2026-09-09)
         cbar_kws={"label": "Similarity index"},
     )
     cluster_grid.ax_row_dendrogram.set_visible(False)
@@ -81,18 +81,18 @@ def main():
     component_ordered = comp_df_full.reindex(index=ordered_labels, columns=ordered_labels)
 
     heatmap_axis = cluster_grid.ax_heatmap
-    # NOVO: fixa os ticks explicitamente antes de setar os labels -- sem isso,
-    # sns.clustermap pode auto-reduzir o número de ticks (FixedLocator) e o
-    # set_xticklabels() com N labels quebra (bug reportado em MHCXGraph
-    # create_heatmaps.py, acontece a partir de ~40 estruturas).
+    # NEW: fixes the ticks explicitly before setting the labels -- without this,
+    # sns.clustermap can auto-reduce the number of ticks (FixedLocator) and
+    # set_xticklabels() with N labels breaks (bug reported in MHCXGraph
+    # create_heatmaps.py, happens from ~40 structures on).
     heatmap_axis.set_xticks([i + 0.5 for i in range(n)])
     heatmap_axis.set_yticks([i + 0.5 for i in range(n)])
     heatmap_axis.set_xticklabels(ordered_labels, fontsize=12, rotation=90)
     heatmap_axis.set_yticklabels(ordered_labels, fontsize=12, rotation=0)
-    # NOVO: forca a matriz n x n a ser desenhada com celulas quadradas --
-    # sem isso, o painel do heatmap fica retangular mesmo com figsize
-    # quadrado, porque sns.clustermap reserva espaco assimetrico pros
-    # dendrogramas (so em cima/esquerda) e pra colorbar (so a direita).
+    # NEW: forces the n x n matrix to be drawn with square cells --
+    # without this, the heatmap panel ends up rectangular even with a square
+    # figsize, because sns.clustermap reserves asymmetric space for the
+    # dendrograms (only on top/left) and for the colorbar (only on the right).
     heatmap_axis.set_aspect("equal")
 
     for row_index in range(n):
@@ -109,7 +109,7 @@ def main():
         out_file = out_file.with_suffix(".png")
     cluster_grid.fig.savefig(out_file, dpi=300, bbox_inches="tight")
     plt.close(cluster_grid.fig)
-    print(f"Heatmap salvo: {out_file}")
+    print(f"Heatmap saved: {out_file}")
 
 
 if __name__ == "__main__":

@@ -29,8 +29,8 @@ def parse_resnum(value):
 
 
 def get_id_key(stem):
-    """Extrai a chave de identificação (pdb_id ou uniprot_id) de um stem de arquivo,
-    usando a mesma lógica aplicada aos arquivos da pasta --pdb_dir."""
+    """Extracts the identification key (pdb_id or uniprot_id) from a file stem,
+    using the same logic applied to the files in the --pdb_dir folder."""
     if stem.upper().startswith("AF-"):
         base = stem.split("_")[0]
         uniprot_id = base.split("-")[1].upper()
@@ -57,7 +57,7 @@ def main():
     parser.add_argument("--dssp_exec", default="mkdssp")
     parser.add_argument("--mode", choices=["all", "class", "superclass", "gene"], default="all")
     parser.add_argument("--annotations_csv", required=False)
-    # NOVO: exclusao de pdb_ids/uniprot_ids e classes, mesma convencao de plots/violin.py
+    # NEW: exclusion of pdb_ids/uniprot_ids and classes, same convention as plots/violin.py
     parser.add_argument("--exclude_ids", default=None,
                         help="Comma-separated pdb_id/uniprot_id to exclude (matched against id_key, case-insensitive).")
     parser.add_argument("--exclude_class", default=None,
@@ -80,10 +80,10 @@ def main():
     for col in ['file', 'chain']:
         helix_info[col] = helix_info[col].astype(str).str.strip()
 
-    # Chave de match: extraída do stem do arquivo do CSV (ex: '1a1m_mhc_groove.pdb' -> '1a1m'),
-    # usando a mesma lógica aplicada aos arquivos de --pdb_dir. Isso permite casar o CSV de
-    # hélices (gerado a partir de uma pasta, ex. mhc_groove) com estruturas de OUTRA pasta
-    # (ex. mhc_all), desde que o pdb_id/uniprot_id seja o mesmo.
+    # Match key: extracted from the file stem of the CSV (e.g.: '1a1m_mhc_groove.pdb' -> '1a1m'),
+    # using the same logic applied to the files in --pdb_dir. This allows matching the helix
+    # CSV (generated from one folder, e.g. mhc_groove) with structures from ANOTHER folder
+    # (e.g. mhc_all), as long as the pdb_id/uniprot_id is the same.
     helix_info["id_key"] = helix_info["file"].apply(lambda f: get_id_key(Path(f).stem))
 
     annotation_map = {}

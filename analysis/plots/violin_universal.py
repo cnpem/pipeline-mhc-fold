@@ -172,7 +172,7 @@ def merge_with_annotation(
 # ==============================================================
 # Plot styling (unchanged from original script)
 # ==============================================================
-BASE_FONT_SIZE = 14  # NOVO: aumentado de 9 -> 12 -> 14 (decisao do usuario, 2026-09-09)
+BASE_FONT_SIZE = 14  # NEW: increased from 9 -> 12 -> 14 (user decision, 2026-09-09)
 
 
 def apply_nature_style(base_font_size=BASE_FONT_SIZE):
@@ -180,7 +180,7 @@ def apply_nature_style(base_font_size=BASE_FONT_SIZE):
         "figure.dpi": 120,
         "savefig.dpi": 300,
         "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],  # NOVO: Liberation Sans adicionado (faltava, causava fonte diferente dos outros violin plots -- Arial/Helvetica nao instalados neste sistema, decisao do usuario, 2026-09-09)
+        "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],  # NEW: Liberation Sans added (was missing, caused a different font from the other violin plots -- Arial/Helvetica not installed on this system, user decision, 2026-09-09)
         "font.size": base_font_size,
         "axes.titlesize": base_font_size + 1,
         "axes.titleweight": "bold",
@@ -238,13 +238,13 @@ CLASS_COLORS = {
     "2L":               "#383836",
 }
 
-# NOVO: ordem canonica por gene individual (mesma lista de
+# NEW: canonical order by individual gene (same list as
 # plot_scatter_universal.py::GENE_ORDER / mhc_groove_cavity_characterization.py
-# ::GENE_ORDER_CANONICAL), acrescida de HLA-H (nao aparecia em nenhum dataset
-# anterior do projeto -- so apareceu no AFDB reviewed). "unknown" sempre por
-# ultimo. ORDERED_GENES abaixo inverte essa lista (mesma logica de
-# ORDERED_CLASSES/CLASS_COLORS acima: posicao 0 = topo da lista canonica vai
-# pro FUNDO do grafico, ultimo item da lista aparece no TOPO).
+# ::GENE_ORDER_CANONICAL), plus HLA-H (did not appear in any previous
+# project dataset -- only appeared in the AFDB reviewed one). "unknown" is always
+# last. ORDERED_GENES below reverses this list (same logic as
+# ORDERED_CLASSES/CLASS_COLORS above: position 0 = top of the canonical list goes
+# to the BOTTOM of the chart, last item of the list appears at the TOP).
 GENE_ORDER_CANONICAL = [
     "HLA-A", "HLA-A_SC",
     "HLA-B", "HLA-B_SC",
@@ -277,15 +277,15 @@ def order_genes_present(genes) -> list:
     ordered = [g for g in ORDERED_GENES if g in present]
     ordered += sorted(present - set(ordered))
     if has_unknown:
-        ordered = ["unknown"] + ordered  # unknown no fundo do grafico
+        ordered = ["unknown"] + ordered  # unknown at the bottom of the chart
     return ordered
 
 
 def build_gene_palette(genes_ordered: list) -> dict:
-    """Cores geradas dinamicamente pra uma lista de genes (ja ordenada) --
-    tab20 até 20 genes, gist_ncar acima disso. Mesma logica de
+    """Colors dynamically generated for an (already ordered) list of genes --
+    tab20 for up to 20 genes, gist_ncar above that. Same logic as
     mhc_groove_cavity_characterization.py::build_gene_palette. "unknown"
-    sempre recebe cinza fixo."""
+    always gets a fixed gray."""
     genes = [g for g in genes_ordered if g != "unknown"]
     n = max(len(genes), 1)
     cmap_name = "tab20" if n <= 20 else "gist_ncar"
@@ -360,7 +360,7 @@ def plot_generic_violin(df, column, title, output_dir, class_col="mapped_class",
     xlim = (vmin - pad, vmax + pad)
 
     fig_height = max(4.5, 0.32 * len(present_classes) + 1.2)
-    fig, ax = plt.subplots(figsize=(5.5, fig_height))  # NOVO: largura reduzida de 7 (decisao do usuario, 2026-09-09)
+    fig, ax = plt.subplots(figsize=(5.5, fig_height))  # NEW: width reduced from 7 (user decision, 2026-09-09)
 
     for i, cls in enumerate(present_classes):
         cls_vals = df.loc[df[class_col] == cls, column].values
@@ -370,8 +370,8 @@ def plot_generic_violin(df, column, title, output_dir, class_col="mapped_class",
     ax.set_ylim(-0.6, len(present_classes) - 1 + 0.6)
     ax.set_yticks(range(len(present_classes)))
     if is_gene_plot:
-        # NOVO: rotulo com contagem por gene (decisao do usuario) -- so no
-        # plot por gene, nao no por familia (esse mantem o rotulo simples).
+        # NEW: label with count per gene (user decision) -- only in the
+        # per-gene plot, not in the per-family one (that one keeps the simple label).
         n_by_class = df.groupby(class_col)[column].apply(lambda s: s.dropna().shape[0])
         tick_labels = [f"{cls} (n={n_by_class.get(cls, 0)})" for cls in present_classes]
     else:

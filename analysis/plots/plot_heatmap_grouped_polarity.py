@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Heatmap de composicao de aminoacidos agrupada por polaridade/natureza da
-cadeia lateral (nao por aminoacido individual), a partir de um arquivo
-helix_statistics_*.txt (output de get_helix_aminoacids_v2.py) -- mesmo
-arquivo de entrada de plot_heatmap.py, so agrega os 20 aminoacidos em 4
-grupos antes de plotar (decisao do usuario, 2026-09-09).
+Amino acid composition heatmap grouped by side-chain polarity/nature
+(not by individual amino acid), from a helix_statistics_*.txt file
+(output of get_helix_aminoacids_v2.py) -- same input file as
+plot_heatmap.py, only aggregates the 20 amino acids into 4
+groups before plotting (user decision, 2026-09-09).
 
-Uso:
+Usage:
     python plot_heatmap_grouped_polarity.py \\
         --input current/helix_statistics_class.txt \\
         --output current/heatmap_aa_polarity.png \\
@@ -34,11 +34,11 @@ GENE_ORDER = [
     "EPCR", "ZAG", "HFE", "FcRn", "MICA", "MICB", "ULBP", "UL18", "OMCP", "2L",
 ]
 
-# NOVO: revertido para 5 grupos (decisao do usuario, 2026-09-09) -- mesma
-# classificacao/cores de plot_heatmap.py::GROUP_COLORS (Aromatico separado
-# de Hydrophobic), em vez dos 4 grupos usados na primeira versao deste
-# script. Cobre os 20 aminoaciodos canonicos (7+3+6+2+2... 7 hidrofobicos +
-# 3 aromaticos + 5 neutros + 2 acidos + 3 basicos = 20).
+# NEW: reverted to 5 groups (user decision, 2026-09-09) -- same
+# classification/colors as plot_heatmap.py::GROUP_COLORS (Aromatic separate
+# from Hydrophobic), instead of the 4 groups used in the first version of
+# this script. Covers the 20 canonical amino acids (7+3+6+2+2... 7 hydrophobic +
+# 3 aromatic + 5 neutral + 2 acidic + 3 basic = 20).
 GROUP_ORDER = [
     "Hydrophobic",
     "Aromatic",
@@ -51,7 +51,7 @@ AA_TO_GROUP = {
     "VAL": "Hydrophobic", "LEU": "Hydrophobic",
     "ILE": "Hydrophobic", "PRO": "Hydrophobic",
     "MET": "Hydrophobic",
-    "CYS": "Hydrophobic",  # NOVO: Cys em Hydrophobic (classificação IMGT)
+    "CYS": "Hydrophobic",  # NEW: Cys in Hydrophobic (IMGT classification)
     "PHE": "Aromatic", "TYR": "Aromatic", "TRP": "Aromatic",
     "SER": "Polar uncharged", "THR": "Polar uncharged",
     "ASN": "Polar uncharged", "GLN": "Polar uncharged",
@@ -71,7 +71,7 @@ GROUP_COLORS = {
 
 
 def parse_txt(txt_file):
-    """Mesmo parser de plot_heatmap.py -- {group_key: {aa: pct}}."""
+    """Same parser as plot_heatmap.py -- {group_key: {aa: pct}}."""
     data = {}
     current_group = None
     with open(txt_file, "r") as f:
@@ -90,8 +90,8 @@ def parse_txt(txt_file):
 
 
 def build_grouped_dataframe(data):
-    """{group_key: {aa: pct}} -> DataFrame (group_key x GROUP_ORDER), somando
-    o %composition dos aminoacidos de cada categoria de polaridade."""
+    """{group_key: {aa: pct}} -> DataFrame (group_key x GROUP_ORDER), summing
+    the %composition of the amino acids of each polarity category."""
     rows = {}
     for group_key, aa_pcts in data.items():
         polarity_sums = {g: 0.0 for g in GROUP_ORDER}
@@ -102,8 +102,8 @@ def build_grouped_dataframe(data):
 
 
 def plot_heatmap(df, title, output_path):
-    # NOVO: escolhe a lista canonica (classe ou gene) pela que mais bate com
-    # os rotulos presentes -- mesmo criterio de plot_heatmap.py.
+    # NEW: picks the canonical list (class or gene) that best matches the
+    # present labels -- same criterion as plot_heatmap.py.
     class_matches = sum(1 for c in df.index if c in ORDERED_CLASSES)
     gene_matches = sum(1 for c in df.index if c in GENE_ORDER)
     canonical = GENE_ORDER if gene_matches > class_matches else ORDERED_CLASSES
@@ -112,14 +112,14 @@ def plot_heatmap(df, title, output_path):
     ordered += [c for c in df.index if c not in ordered]
     df = df.loc[ordered]
 
-    # Aminoacido/grupo nas linhas, classe/gene nas colunas (mesma orientacao
-    # vertical de plot_heatmap.py).
+    # Amino acid/group in the rows, class/gene in the columns (same vertical
+    # orientation as plot_heatmap.py).
     df = df.T
 
-    # NOVO: margem um pouco maior que plot_heatmap.py (+3 em vez de +2) --
-    # rotulos de grupo em ingles curtos ("Hydrophobic", "Polar uncharged", "Basic",
-    # "Acidic"), nao precisam mais da margem grande usada quando os nomes
-    # eram frases longas em portugues (decisao do usuario, 2026-09-09).
+    # NEW: slightly larger margin than plot_heatmap.py (+3 instead of +2) --
+    # short English group labels ("Hydrophobic", "Polar uncharged", "Basic",
+    # "Acidic") no longer need the large margin used when the names
+    # were long Portuguese phrases (user decision, 2026-09-09).
     fig_width = max(6, 0.45 * df.shape[1] + 3)
     plt.figure(figsize=(fig_width, 6))
 
@@ -137,7 +137,7 @@ def plot_heatmap(df, title, output_path):
         if group in GROUP_COLORS:
             tick_label.set_color(GROUP_COLORS[group])
 
-    plt.title(title, fontsize=BASE_FONT_SIZE + 1)  # NOVO: negrito removido (decisao do usuario, 2026-09-09)
+    plt.title(title, fontsize=BASE_FONT_SIZE + 1)  # NEW: bold removed (user decision, 2026-09-09)
     plt.xticks(rotation=45, ha="right", fontsize=BASE_FONT_SIZE - 1)
     plt.yticks(rotation=0, fontsize=BASE_FONT_SIZE - 1)
     cbar = ax.collections[0].colorbar

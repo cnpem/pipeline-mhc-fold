@@ -23,17 +23,17 @@ from Bio.PDB import PDBParser, PDBIO, Select
 
 
 # ---------------------------------------------------------
-# Remoção de hidrogênios
+# Hydrogen removal
 # ---------------------------------------------------------
 
 class NonHydrogenSelect(Select):
-    """Aceita todos os átomos EXCETO hidrogênios (element H ou nomes começando com H)."""
+    """Accepts all atoms EXCEPT hydrogens (element H or names starting with H)."""
 
     def accept_atom(self, atom):
         element = atom.element.strip().upper() if atom.element else ""
         if element == "H":
             return False
-        # fallback: nomes de átomo que começam com H (para PDBs sem campo element preenchido)
+        # fallback: atom names starting with H (for PDBs without the element field filled in)
         name = atom.get_name().strip().upper()
         if not element and name.startswith("H"):
             return False
@@ -42,8 +42,8 @@ class NonHydrogenSelect(Select):
 
 def strip_hydrogens(pdb_path: Path, tmp_dir: Path) -> Path:
     """
-    Lê pdb_path, remove hidrogênios e salva em um arquivo temporário dentro de tmp_dir.
-    Retorna o caminho do arquivo sem hidrogênios.
+    Reads pdb_path, removes hydrogens and saves to a temporary file inside tmp_dir.
+    Returns the path of the file without hydrogens.
     """
     parser = PDBParser(QUIET=True)
     structure = parser.get_structure("mob", str(pdb_path))
@@ -107,8 +107,8 @@ def run_one(
     tmp_noh_path = None
 
     if remove_hydrogens:
-        # Salva a versão sem hidrogênios em uma pasta temporária dentro do
-        # diretório de saída da estrutura, para não sobrescrever o input alinhado.
+        # Saves the version without hydrogens to a temporary folder inside the
+        # structure's output directory, so as not to overwrite the aligned input.
         with tempfile.TemporaryDirectory() as tmp_dir_str:
             tmp_noh_path = strip_hydrogens(pdb_path, Path(tmp_dir_str))
             input_path = tmp_noh_path
@@ -174,9 +174,9 @@ def main():
     ap.add_argument("--hydrophobicity-scale", default="EisenbergWeiss")
 
     ap.add_argument("--remove-hydrogens", action="store_true", default=True,
-                    help="Remove átomos de hidrogênio antes de rodar o pyKVFinder (default: True).")
+                    help="Remove hydrogen atoms before running pyKVFinder (default: True).")
     ap.add_argument("--keep-hydrogens", action="store_false", dest="remove_hydrogens",
-                    help="Mantém os hidrogênios do arquivo de entrada (desativa a remoção default).")
+                    help="Keeps the hydrogens from the input file (disables the default removal).")
 
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--fail-fast", action="store_true")

@@ -1,22 +1,22 @@
 """
-ChimeraX script: abre os 4 pares CD1-EPCR (4V3D_EPCR contra 6D64_CD1b,
-6V7Y_CD1d, 7KP0_CD1a, 9OHT_CD1c) na MESMA sessao, um par por grupo de
-modelos (#1.1/#1.2, #2.1/#2.2, #3.1/#3.2, #4.1/#4.2), e usa o comando nativo
-`tile` do ChimeraX pra mostrar os 4 lado a lado (cada tile = 1 par
-sobreposto, com camera propria).
+ChimeraX script: opens the 4 CD1-EPCR pairs (4V3D_EPCR against 6D64_CD1b,
+6V7Y_CD1d, 7KP0_CD1a, 9OHT_CD1c) in the SAME session, one pair per
+model group (#1.1/#1.2, #2.1/#2.2, #3.1/#3.2, #4.1/#4.2), and uses ChimeraX's
+native `tile` command to show the 4 side by side (each tile = 1 overlaid
+pair, with its own camera).
 
-Mesma logica de highlight/cor/ligante/binder de `view_pair_contacts.py` e
-`view_cd1_epcr_batch.py` (mesma pasta), so que sem fechar a sessao entre
-pares -- pensado pra rodar COM interface grafica, pra voce poder rodar e
-ajustar cada tile na mao.
+Same highlight/color/ligand/binder logic as `view_pair_contacts.py` and
+`view_cd1_epcr_batch.py` (same folder), except without closing the session
+between pairs -- designed to run WITH the graphical interface, so you can
+run it and adjust each tile by hand.
 
-Como rodar:
+How to run:
   ChimeraX --script view_cd1_epcr_tiled.py
-  (ou dentro do ChimeraX: open view_cd1_epcr_tiled.py)
+  (or inside ChimeraX: open view_cd1_epcr_tiled.py)
 
-Depois de aberto: cada tile tem zoom/rotacao independentes (clique num tile
-pra ativa-lo, depois mexe o mouse nele). Digite `tile` de novo a qualquer
-momento se a janela for redimensionada e o layout desarrumar.
+After opening: each tile has independent zoom/rotation (click a tile
+to activate it, then move the mouse over it). Type `tile` again at any
+time if the window is resized and the layout gets messed up.
 """
 
 import csv
@@ -27,16 +27,17 @@ from chimerax.core.commands import run
 
 # ============================== CONFIG ==================================
 
-MHC_COMPLEX_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex"
-MHC_ONLY_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only"
-STEP9_ANNOTATIONS_CSV = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv"
+MHC_COMPLEX_DIR = os.environ.get("MHC_COMPLEX_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex")
+MHC_ONLY_DIR = os.environ.get("MHC_ONLY_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only")
+STEP9_ANNOTATIONS_CSV = os.environ.get("STEP9_ANNOTATIONS_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv")
 
-PAIRWISE_DIR = (
+PAIRWISE_DIR = os.environ.get(
+    "PAIRWISE_DIR",
     "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/"
-    "output-pairwise-representatives/PAIRWISE"
+    "output-pairwise-representatives/PAIRWISE",
 )
 
-# (struct1_id, struct2_id, pasta_no_PAIRWISE_DIR, sufixo_do_nome_do_json)
+# (struct1_id, struct2_id, folder_in_PAIRWISE_DIR, json_name_suffix)
 PAIRS = [
     ("4v3d", "6d64", "4V3D_EPCR_vs_6D64_CD1b", "4V3D_EPCR_6D64_CD1b"),
     ("4v3d", "6v7y", "4V3D_EPCR_vs_6V7Y_CD1d", "4V3D_EPCR_6V7Y_CD1d"),
@@ -186,17 +187,17 @@ def resnums_to_spec(model_spec, chain, resnums):
 
 
 def setup_pair(pair_idx, struct1_id, struct2_id, pairwise_folder, json_suffix):
-    """Abre o par struct1/struct2 como submodelos #{pair_idx}.1 e
-    #{pair_idx}.2, com o mesmo estilo/highlight de view_pair_contacts.py."""
+    """Opens the struct1/struct2 pair as submodels #{pair_idx}.1 and
+    #{pair_idx}.2, with the same style/highlight as view_pair_contacts.py."""
     graph_json = os.path.join(
         PAIRWISE_DIR, pairwise_folder,
         f"graph_representatives-pairwise_{json_suffix}.json",
     )
-    print(f"\n===== grupo #{pair_idx}: {struct1_id.upper()} vs {struct2_id.upper()} =====")
+    print(f"\n===== group #{pair_idx}: {struct1_id.upper()} vs {struct2_id.upper()} =====")
 
     residues_by_protein = load_highlight_residues(graph_json, MIN_COMP, MIN_FRAME)
     for name, resnums in residues_by_protein.items():
-        print(f"  {name}: {len(resnums)} residuos -> {sorted(resnums)}")
+        print(f"  {name}: {len(resnums)} residues -> {sorted(resnums)}")
 
     protein_names = list(residues_by_protein.keys())
     name1 = next(n for n in protein_names if n.lower().startswith(struct1_id))
@@ -207,7 +208,7 @@ def setup_pair(pair_idx, struct1_id, struct2_id, pairwise_folder, json_suffix):
 
     mhc_chain1 = find_mhc_chain(struct1_id, struct1_path, MHC_ONLY_DIR)
     mhc_chain2 = find_mhc_chain(struct2_id, struct2_path, MHC_ONLY_DIR)
-    print(f"Cadeia MHC no 5_mhc_complex: {struct1_id}={mhc_chain1}, {struct2_id}={mhc_chain2}")
+    print(f"MHC chain in the 5_mhc_complex: {struct1_id}={mhc_chain1}, {struct2_id}={mhc_chain2}")
 
     mapped_class1 = get_mapped_class(struct1_id, STEP9_ANNOTATIONS_CSV)
     mapped_class2 = get_mapped_class(struct2_id, STEP9_ANNOTATIONS_CSV)
@@ -216,7 +217,7 @@ def setup_pair(pair_idx, struct1_id, struct2_id, pairwise_folder, json_suffix):
 
     m1_id = f"{pair_idx}.1"
     m2_id = f"{pair_idx}.2"
-    run(session, f"open {struct1_path} id {m1_id}")  # noqa: F821 -- session e global do ChimeraX
+    run(session, f"open {struct1_path} id {m1_id}")  # noqa: F821 -- session is a ChimeraX global
     run(session, f"open {struct2_path} id {m2_id}")  # noqa: F821
 
     model1, model2 = f"#{m1_id}", f"#{m2_id}"
@@ -255,11 +256,11 @@ def setup_pair(pair_idx, struct1_id, struct2_id, pairwise_folder, json_suffix):
         for c in chains
     ]
     if binder_specs:
-        print(f"Binder detectado: {' '.join(binder_specs)}")
+        print(f"Binder detected: {' '.join(binder_specs)}")
         if not SHOW_BINDER:
             run(session, f"hide {' '.join(binder_specs)} cartoons")
     else:
-        print("Nenhum binder detectado nesse par.")
+        print("No binder detected in this pair.")
 
     spec1 = resnums_to_spec(model1, mhc_chain1, residues_by_protein[name1])
     spec2 = resnums_to_spec(model2, mhc_chain2, residues_by_protein[name2])
@@ -287,13 +288,13 @@ def main():
     for i, (struct1_id, struct2_id, pairwise_folder, json_suffix) in enumerate(PAIRS, start=1):
         setup_pair(i, struct1_id, struct2_id, pairwise_folder, json_suffix)
 
-    # arranja os 4 grupos (1.1+1.2, 2.1+2.2, ...) lado a lado, cada um com
-    # camera propria
+    # arranges the 4 groups (1.1+1.2, 2.1+2.2, ...) side by side, each with
+    # its own camera
     run(session, "tile")
-    print("4 pares abertos lado a lado. Clique num tile pra ativa-lo e "
-          "girar/zoom so aquele. Digite 'tile' de novo se redimensionar a "
-          "janela e o layout desarrumar. Digite 'view all' pra voltar a um "
-          "unico grande.")
+    print("4 pairs opened side by side. Click a tile to activate it and "
+          "rotate/zoom only that one. Type 'tile' again if you resize the "
+          "window and the layout gets messed up. Type 'view all' to go back "
+          "to a single large one.")
 
 
 main()

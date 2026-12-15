@@ -1,14 +1,14 @@
 """
-Gera cavity_outliers_chimerax.txt (lista para checagem manual no ChimeraX)
-a partir de mhc_groove_cavity_cavity_measurements.csv.
+Generates cavity_outliers_chimerax.txt (list for manual checking in ChimeraX)
+from mhc_groove_cavity_cavity_measurements.csv.
 
-Reproduz a logica descrita nos comentarios do arquivo original (nao ha
-script gerador confirmado no repo, ver CHANGELOG_exclusao_outliers_helice.md):
+Reproduces the logic described in the comments of the original file (no
+generator script confirmed in the repo, see CHANGELOG_exclusao_outliers_helice.md):
 
-  GRUPO 1: outliers de volume_A3 por classe (IQR 1.5x, por mapped_class)
-  GRUPO 2: estruturas com n_cavities == 2
+  GROUP 1: volume_A3 outliers by class (IQR 1.5x, per mapped_class)
+  GROUP 2: structures with n_cavities == 2
 
-Uso:
+Usage:
     python3 generate_cavity_outliers_chimerax.py \\
         --measurements output/mhc_groove_cavity_cavity_measurements.csv \\
         --output output/cavity_outliers_chimerax.txt
@@ -26,12 +26,12 @@ def parse_args():
         help="mhc_groove_cavity_cavity_measurements.csv")
     p.add_argument("--output", "-o", required=True, metavar="TXT")
     p.add_argument("--exclude-note", default=None,
-        help="Texto livre para o cabecalho descrevendo exclusoes ja aplicadas ao CSV de entrada.")
+        help="Free text for the header describing exclusions already applied to the input CSV.")
     return p.parse_args()
 
 
 def iqr_outliers(df, class_col="mapped_class", value_col="volume_A3"):
-    """Retorna (low_mask, high_mask, median_by_class) via IQR 1.5x por classe."""
+    """Returns (low_mask, high_mask, median_by_class) via IQR 1.5x per class."""
     low_mask = pd.Series(False, index=df.index)
     high_mask = pd.Series(False, index=df.index)
     medians = {}
@@ -96,9 +96,9 @@ def main():
         )
 
     Path(args.output).write_text("\n".join(lines) + "\n")
-    print(f"GRUPO 1 (outliers de volume): {n_group1}")
-    print(f"GRUPO 2 (n_cavities == 2): {n_group2}")
-    print(f"Salvo: {args.output}")
+    print(f"GROUP 1 (volume outliers): {n_group1}")
+    print(f"GROUP 2 (n_cavities == 2): {n_group2}")
+    print(f"Saved: {args.output}")
 
 
 if __name__ == "__main__":

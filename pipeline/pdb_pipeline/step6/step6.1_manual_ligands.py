@@ -14,7 +14,7 @@ from Bio.PDB.Polypeptide import is_aa
 # Configuration
 # =========================================================
 
-# NOVO: PIPELINE_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: PIPELINE_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 PIPELINE_DIR = Path(
     os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent))
 )
@@ -474,7 +474,7 @@ def split_altloc_resname(raw_resname: str) -> Tuple[str, str, str]:
     if len(raw) == 4 and raw[0].isalpha():
         return raw[0], raw[1:], raw[1:]
 
-    # NOVO: tokenized altloc + 5-character CCD code, e.g. AA1B7N (altloc "A"
+    # NEW: tokenized altloc + 5-character CCD code, e.g. AA1B7N (altloc "A"
     # + CCD "A1B7N"). Unambiguous: extended CCD IDs are at most 5 characters,
     # so a 6-character token can only be altloc + CCD, never a bare resname.
     if len(raw) == 6 and raw[0].isalpha():

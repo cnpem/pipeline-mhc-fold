@@ -1,34 +1,37 @@
 """
-Analise (Python puro, sem ChimeraX): pros residuos destacados de cada
-estrutura (mesmos grupos comp/frame de view_pair_frame_colors.py), checa se
-tem contato com o binder (TCR/anticorpo/receptor) daquela mesma estrutura --
-contato = qualquer atomo do residuo a <= CUTOFF_A de qualquer atomo do
-binder (all-atom, nao so CA/backbone).
+Analysis (pure Python, no ChimeraX): for the highlighted residues of each
+structure (same comp/frame groups as view_pair_frame_colors.py), checks
+whether it has contact with the binder (TCR/antibody/receptor) of that same
+structure -- contact = any atom of the residue at <= CUTOFF_A of any atom of
+the binder (all-atom, not just CA/backbone).
 
-Como rodar:
+How to run:
   python3 check_tcr_contacts.py
 
-Reusa os mesmos paths/logica de deteccao de cadeia MHC/ligante/binder de
-view_pair_contacts.py e view_pair_frame_colors.py (funcoes duplicadas de
-proposito, convencao do projeto).
+Reuses the same paths/logic for MHC/ligand/binder chain detection as
+view_pair_contacts.py and view_pair_frame_colors.py (functions duplicated on
+purpose, project convention).
 """
 
 import csv
 import json
 import math
+import os
 import re
 
 # ============================== CONFIG ==================================
 
-MHC_COMPLEX_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex"
-MHC_ONLY_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only"
-STEP9_ANNOTATIONS_CSV = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv"
+MHC_COMPLEX_DIR = os.environ.get("MHC_COMPLEX_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex")
+MHC_ONLY_DIR = os.environ.get("MHC_ONLY_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only")
+STEP9_ANNOTATIONS_CSV = os.environ.get("STEP9_ANNOTATIONS_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv")
 
 STRUCT1_ID = "24st"
 STRUCT2_ID = "4pja"
 
+PMHCXGRAPH_DIR = os.environ.get("PMHCXGRAPH_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/")
+
 GRAPH_JSON = (
-    "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/"
+    PMHCXGRAPH_DIR +
     "output-pairwise-representatives/PAIRWISE/24ST_HLA-B_vs_4PJA_MR1/"
     "graph_representatives-pairwise_24ST_HLA-B_4PJA_MR1.json"
 )
@@ -44,8 +47,8 @@ CUTOFF_A = 5.0  # angstrom, all-atom
 
 
 def parse_atoms(pdb_path):
-    """[{'chain':c,'resnum':n,'resname':r,'atom':a,'xyz':(x,y,z)}, ...] pra
-    todo ATOM/HETATM do pdb."""
+    """[{'chain':c,'resnum':n,'resname':r,'atom':a,'xyz':(x,y,z)}, ...] for
+    every ATOM/HETATM of the pdb."""
     atoms = []
     with open(pdb_path) as f:
         for line in f:
@@ -147,9 +150,9 @@ def dist(a, b):
 
 
 def min_dist_residue_to_chains(atoms, chain, resnum, target_chains):
-    """Menor distancia all-atom entre o residuo (chain,resnum) e qualquer
-    atomo de qualquer cadeia em target_chains. Retorna (min_dist, closest_chain,
-    closest_resnum, closest_resname) ou (None, None, None, None) se nao achar."""
+    """Lowest all-atom distance between the residue (chain,resnum) and any
+    atom of any chain in target_chains. Returns (min_dist, closest_chain,
+    closest_resnum, closest_resname) or (None, None, None, None) if not found."""
     res_atoms = [a for a in atoms if a["chain"] == chain and a["resnum"] == resnum]
     target_atoms = [a for a in atoms if a["chain"] in target_chains]
     best = (None, None, None, None)
@@ -173,7 +176,7 @@ def analyze_structure(struct_id, groups, protein_name):
 
     print(f"\n=== {struct_id} (mhc_chain={mhc_chain}, binder={binder_chains}) ===")
     if not binder_chains:
-        print("  Sem binder/TCR nessa estrutura -- nada a checar.")
+        print("  No binder/TCR in this structure -- nothing to check.")
         return
 
     atoms = parse_atoms(pdb_path)
@@ -193,12 +196,12 @@ def analyze_structure(struct_id, groups, protein_name):
                 "???",
             )
             if d is None:
-                print(f"    {resname}{resnum}: residuo nao encontrado")
+                print(f"    {resname}{resnum}: residue not found")
                 continue
-            contact = "CONTATO" if d <= CUTOFF_A else "sem contato"
+            contact = "CONTACT" if d <= CUTOFF_A else "no contact"
             print(
                 f"    {resname}{resnum}: {contact} (min_dist={d:.2f} A, "
-                f"mais perto de {t_resname}{t_resnum} cadeia {t_chain})"
+                f"closest to {t_resname}{t_resnum} chain {t_chain})"
             )
 
 
@@ -210,7 +213,7 @@ def main():
     name1 = next((n for n in protein_names if n.lower().startswith(STRUCT1_ID)), None)
     name2 = next((n for n in protein_names if n.lower().startswith(STRUCT2_ID)), None)
 
-    print(f"Cutoff all-atom: {CUTOFF_A} A")
+    print(f"All-atom cutoff: {CUTOFF_A} A")
     analyze_structure(STRUCT1_ID, groups, name1)
     analyze_structure(STRUCT2_ID, groups, name2)
 

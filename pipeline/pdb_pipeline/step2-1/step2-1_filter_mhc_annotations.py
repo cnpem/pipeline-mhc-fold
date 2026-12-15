@@ -20,7 +20,7 @@ import pandas as pd
 # Configuration
 # =========================
 
-# NOVO: PIPELINE_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: PIPELINE_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 PIPELINE_DIR = Path(os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent)))
 STEP2_1_DIR = PIPELINE_DIR / "step2-1"
 
@@ -41,7 +41,7 @@ AFDB_OUT_DIR = STEP2_1_DIR / "afdb" / "filtered"
 
 PDB_REMOVED_LOG_FILE = PDB_OUT_DIR / "removed_ids.csv"
 AFDB_REMOVED_LOG_FILE = AFDB_OUT_DIR / "removed_ids.csv"
-PDB_CHIMERIC_REVIEW_FILE = PDB_OUT_DIR / "chimeric_needs_manual_review.csv"  # NOVO
+PDB_CHIMERIC_REVIEW_FILE = PDB_OUT_DIR / "chimeric_needs_manual_review.csv"  # NEW
 
 ALLOWED_SPECIES = {
     "Homo sapiens",
@@ -132,7 +132,7 @@ def log_removal(rows: list, pdb, uniprot_id, database: str, reason: str) -> None
     })
 
 
-# NOVO: log de grupos quimericos que a resolucao automatica nao conseguiu resolver
+# NEW: log of chimeric groups that automatic resolution could not resolve
 def log_chimeric_review(rows: list, pdb_id, chain, gene_names: list, n_known_mhc: int) -> None:
     rows.append({
         "pdb_id": pdb_id,
@@ -175,18 +175,18 @@ def resolve_pdb_chimeric_rows(
     pdb_ann: pd.DataFrame,
     removed_log: list,
     gene_mapping: pd.DataFrame,
-    review_log: list,  # NOVO
+    review_log: list,  # NEW
 ) -> pd.DataFrame:
     if "possibly_chimeric" not in pdb_ann.columns:
         return pdb_ann
 
-    # NOVO: conjunto de gene_name reconhecidos como MHC/MHC-like (gene_mapping.csv, database=pdb).
-    # Usado apenas como fallback automatico quando nao ha curadoria manual (grouped_gene_assigned).
+    # NEW: set of gene_name recognized as MHC/MHC-like (gene_mapping.csv, database=pdb).
+    # Used only as an automatic fallback when there is no manual curation (grouped_gene_assigned).
     known_mhc_genes = set(gene_mapping[gene_mapping["database"] == "pdb"]["gene_name"])
 
     chimeric = pdb_ann[pdb_ann["possibly_chimeric"] == "yes"]
     to_drop = []
-    auto_resolved_groups = []  # NOVO: para o resumo no console
+    auto_resolved_groups = []  # NEW: for the console summary
 
     for (pdb_id, chain), group in chimeric.groupby(["pdb_id", "chain"]):
         if len(group) <= 1:
@@ -198,21 +198,22 @@ def resolve_pdb_chimeric_rows(
             preferred = group[group["grouped_gene_assigned"].notna()]
 
         if not preferred.empty:
-            # Curadoria manual existente tem prioridade (comportamento original).
+            # Existing manual curation takes priority (original behavior).
             dropped = group.index.difference(preferred.index)
             reason = "chimeric_mapping_resolution"
         else:
-            # NOVO: resolucao automatica. So atua quando exatamente UMA linha do grupo
-            # tem gene_name ja presente em gene_mapping.csv (ou seja, e um gene MHC/MHC-like
-            # conhecido). Se zero ou mais de uma linha se qualificarem, o grupo fica intacto
-            # (ambiguidade real, ex. CD1B vs CD1C) para curadoria manual posterior.
+            # NEW: automatic resolution. Only acts when exactly ONE row of the group
+            # has a gene_name already present in gene_mapping.csv (i.e. it is a known
+            # MHC/MHC-like gene). If zero or more than one row qualify, the group stays
+            # intact (real ambiguity, e.g. CD1B vs CD1C) for later manual curation.
             known_rows = group[group["gene_name"].isin(known_mhc_genes)]
 
             if len(known_rows) != 1:
-                # NOVO: so vale a pena revisar manualmente se o grupo AINDA fica ambiguo
-                # depois do filtro de especie (ALLOWED_SPECIES) - ou seja, se de fato sobra
-                # mais de uma linha no dataset final. Grupos onde o filtro de especie ja
-                # resolve a ambiguidade sozinho (ex. camundongo) nao entram no log.
+                # NEW: manual review is only worth it if the group is STILL ambiguous
+                # after the species filter (ALLOWED_SPECIES) -- i.e. if more than one
+                # row actually remains in the final dataset. Groups where the species
+                # filter already resolves the ambiguity by itself (e.g. mouse) do not
+                # enter the log.
                 allowed_rows = group[group["organism"].isin(ALLOWED_SPECIES)]
 
                 if len(allowed_rows) > 1:
@@ -240,16 +241,16 @@ def resolve_pdb_chimeric_rows(
 
         to_drop.extend(dropped)
 
-    # NOVO: resumo no console de quem passou pela resolucao automatica e quem precisa de revisao
+    # NEW: console summary of what went through automatic resolution and what needs review
     if auto_resolved_groups:
-        log(f"[CHIMERIC] {len(auto_resolved_groups)} grupo(s) resolvidos automaticamente (gene mantido entre parenteses):")
+        log(f"[CHIMERIC] {len(auto_resolved_groups)} group(s) automatically resolved (gene kept in parentheses):")
         for pdb_id, chain, kept_gene in auto_resolved_groups:
             log(f"  - {pdb_id}/{chain} ({kept_gene})")
 
     if review_log:
-        log(f"[CHIMERIC][REVISAR MANUALMENTE] {len(review_log)} grupo(s) ambiguos/nao resolvidos:")
+        log(f"[CHIMERIC][REVIEW MANUALLY] {len(review_log)} ambiguous/unresolved group(s):")
         for r in review_log:
-            log(f"  - {r['pdb_id']}/{r['chain']}: {r['gene_names_in_group']} (candidatos MHC-like: {r['n_known_mhc_candidates']})")
+            log(f"  - {r['pdb_id']}/{r['chain']}: {r['gene_names_in_group']} (MHC-like candidates: {r['n_known_mhc_candidates']})")
 
     return pdb_ann.drop(index=to_drop)
 
@@ -353,10 +354,10 @@ def filter_pdb(gene_mapping: pd.DataFrame, removed_log: list) -> None:
     pdb_ann = pd.read_csv(PDB_ANN_FILE)
     pdb_assemblies = pd.read_csv(PDB_ASSEMBLIES_FILE)
 
-    review_log: list = []  # NOVO: grupos quimericos ambiguos que precisam de revisao manual
+    review_log: list = []  # NEW: ambiguous chimeric groups that need manual review
 
     pdb_ann = apply_assigned_pdb_edits(pdb_ann)
-    pdb_ann = resolve_pdb_chimeric_rows(pdb_ann, removed_log, gene_mapping, review_log)  # NOVO
+    pdb_ann = resolve_pdb_chimeric_rows(pdb_ann, removed_log, gene_mapping, review_log)  # NEW
     pdb_ann = apply_global_filters(pdb_ann, "pdb", removed_log)
     pdb_ann = apply_gene_mapping(pdb_ann, "pdb", gene_mapping)
     pdb_ann = remove_missing_gene(pdb_ann, "pdb", removed_log)
@@ -375,7 +376,7 @@ def filter_pdb(gene_mapping: pd.DataFrame, removed_log: list) -> None:
     pdb_ann.to_csv(PDB_OUT_DIR / "pdb_mhc_annotations_filtered.csv", index=False)
     pdb_assemblies_filtered.to_csv(PDB_OUT_DIR / "pdb_assemblies_filtered.csv", index=False)
 
-    # NOVO: CSV com os grupos quimericos que nao foram resolvidos automaticamente
+    # NEW: CSV with the chimeric groups that were not automatically resolved
     review_df = pd.DataFrame(
         review_log,
         columns=["pdb_id", "chain", "gene_names_in_group", "n_known_mhc_candidates", "reason"],

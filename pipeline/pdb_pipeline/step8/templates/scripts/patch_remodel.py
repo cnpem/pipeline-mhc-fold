@@ -20,7 +20,7 @@ def extract_resnum(line):
 
 def find_gaps_with_resnums(struct_seq, full_seq, blueprint):
     """
-    Retorna apenas gaps INTERNOS:
+    Returns only INTERNAL gaps:
     (resnum_anchor_N, resnum_anchor_C, missing_sequence)
     """
 
@@ -33,21 +33,21 @@ def find_gaps_with_resnums(struct_seq, full_seq, blueprint):
 
     while i < len(struct_seq):
 
-        # resíduo resolvido
+        # resolved residue
         if struct_seq[i] != "-":
             struct_res_idx += 1
             full_pos += 1
             i += 1
             continue
 
-        # início do gap
+        # gap start
         gap_start = i
         while i < len(struct_seq) and struct_seq[i] == "-":
             i += 1
         gap_len = i - gap_start
         
 
-        # ----filtara gap com menos de 3 residuos ----
+        # ----filter out gap with fewer than 3 residues ----
 
         if len(sys.argv) == 6:
             MIN_GAP = int(sys.argv[5])

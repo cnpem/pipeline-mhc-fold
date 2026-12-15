@@ -1,43 +1,43 @@
 """
-Script ChimeraX: carrega e colore estruturas MHC por binder_class (cadeia A =
-MHC, sempre cinza/transparente; ligante do sulco, se houver, cinza como
-esfera; demais cadeias = binder, coloridas por classe), para renderizacao
-final com PNG em alta resolucao.
+ChimeraX script: loads and colors MHC structures by binder_class (chain A =
+MHC, always gray/transparent; groove ligand, if any, gray as a
+sphere; other chains = binder, colored by class), for final
+rendering with a high-resolution PNG.
 
-Porta version3_09-07-2026/plots/binders_fotos/render_mhc_binder.py (PyMOL)
-pra ChimeraX na v6 (2026-09-08) -- mesma decisao ja tomada pro
-render_mhc_classes.py/render_mhc_classes_chimerax.py (pasta plots/pdbs/):
-nenhuma configuracao de cartoon do PyMOL bateu com o visual do ChimeraX, faz
-mais sentido escrever direto no ChimeraX. O estilo de helice usado aqui e a
-mesma copia literal do bloco de
+Ports version3_09-07-2026/plots/binders_fotos/render_mhc_binder.py (PyMOL)
+to ChimeraX in v6 (2026-09-08) -- same decision already made for
+render_mhc_classes.py/render_mhc_classes_chimerax.py (plots/pdbs/ folder):
+no PyMOL cartoon configuration matched the ChimeraX look, so it makes
+more sense to write directly in ChimeraX. The helix style used here is the
+same literal copy of the block from
 "version6/analysis/pmhcxgraph_mhc_only/chimerax_pair_visualization/
-view_pair_contacts.py" ja usada em render_mhc_classes_chimerax.py:
+view_pair_contacts.py" already used in render_mhc_classes_chimerax.py:
 
     cartoon style protein modeHelix default arrows true width 2.5 thickness 1
 
-Diferenca de fonte de dados em relacao a v3: BINDER_CSV (binder-input/
-cr_updated.csv) e uma rodada NOVA do interface analyzer, baixada direto na
-v6 (nao e copia do CSV da v3) -- pode ter binder_class novos que a paleta
-BINDER_COLORS abaixo (copiada da v3) nao cobre; nesse caso a estrutura sai
-com DEFAULT_COLOR e um aviso e impresso, checar o Log. 6QIO foi propositalmente
-deixado fora de binder-input nessa rodada (decisao do usuario, 2026-09-08):
-crashou no interface analyzer novo (SIGSEGV, ligante conjugado a cisteina --
-ver analysis/problematics-interface-analyzer/crashed_interfaces.csv), sem
-binder_class disponivel.
+Data-source difference relative to v3: BINDER_CSV (binder-input/
+cr_updated.csv) is a NEW run of the interface analyzer, downloaded directly in
+v6 (not a copy of the v3 CSV) -- it may have new binder_class values that the
+BINDER_COLORS palette below (copied from v3) does not cover; in that case the
+structure comes out with DEFAULT_COLOR and a warning is printed, check the Log.
+6QIO was deliberately left out of binder-input in this run (user decision,
+2026-09-08): it crashed the new interface analyzer (SIGSEGV, ligand conjugated
+to a cysteine -- see analysis/problematics-interface-analyzer/crashed_interfaces.csv),
+with no binder_class available.
 
-Como rodar (dentro do ChimeraX):
+How to run (inside ChimeraX):
     open render_mhc_binder_chimerax.py
-    # -> com AUTO_RENDER=False (default), alinha/colore tudo e mostra a cena
-    #    junto; o Log imprime o mapeamento #N = PDB_ID
-    # -> pra CADA estrutura, individualmente (camera diferente por binder --
-    #    decisao do usuario, 2026-09-09): 'show #N models' + 'hide <outros>
-    #    models' pra isolar, ajuste a orientacao na mao, digite 'getview'
-    #    (alias definido abaixo) e copie a linha 'view matrix camera ...' pra
+    # -> with AUTO_RENDER=False (default), aligns/colors everything and shows
+    #    the scene together; the Log prints the mapping #N = PDB_ID
+    # -> for EACH structure, individually (different camera per binder --
+    #    user decision, 2026-09-09): 'show #N models' + 'hide <others>
+    #    models' to isolate, adjust the orientation by hand, type 'getview'
+    #    (alias defined below) and copy the 'view matrix camera ...' line into
     #    SAVED_VIEWS['PDB_ID'] = '...'
-    # -> repita pra todas as estruturas, depois marque AUTO_RENDER=True
+    # -> repeat for all structures, then set AUTO_RENDER=True
     open render_mhc_binder_chimerax.py
-    # -> com AUTO_RENDER=True, gera um PNG por estrutura, cada um com sua
-    #    propria camera (SAVED_VIEWS[pdb_id]), em RENDER_DIR
+    # -> with AUTO_RENDER=True, generates one PNG per structure, each with its
+    #    own camera (SAVED_VIEWS[pdb_id]), in RENDER_DIR
 """
 
 import csv
@@ -47,13 +47,13 @@ from chimerax.core.commands import run
 
 # ============================== CONFIG ==================================
 
-PDB_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/umap/binders_fotos/binder-input"
-BINDER_CSV = "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/umap/binders_fotos/binder-input/cr_updated.csv"
-RENDER_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/umap/binders_fotos/binder-output"
+PDB_DIR = os.environ.get("PDB_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/umap/binders_fotos/binder-input")
+BINDER_CSV = os.environ.get("BINDER_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/umap/binders_fotos/binder-input/cr_updated.csv")
+RENDER_DIR = os.environ.get("RENDER_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/umap/binders_fotos/binder-output")
 
-# copiada de version3_09-07-2026/plots/binders_fotos/render_mhc_binder.py --
-# binder_class novo que aparecer no CSV baixado agora e nao estiver aqui cai
-# no DEFAULT_COLOR (aviso impresso no Log, checar).
+# copied from version3_09-07-2026/plots/binders_fotos/render_mhc_binder.py --
+# a new binder_class that appears in the newly downloaded CSV and is not here
+# falls back to DEFAULT_COLOR (warning printed in the Log, check it).
 BINDER_COLORS = {
     "TCRa|TCRb":        "#2E7D32",
     "TCRg|TCRd":        "#81C784",
@@ -82,23 +82,23 @@ BINDER_COLORS = {
     "TRACeR-I":         "#616161",
 }
 
-# valores de binder_class do CSV que nao batem exatamente com uma chave de
-# BINDER_COLORS acima (ex.: ordem de cadeias trocada) -- copiado da v3;
-# revisar se o CSV novo trouxer outras variantes (ver avisos no Log).
+# binder_class values from the CSV that do not exactly match a key of
+# BINDER_COLORS above (e.g.: chain order swapped) -- copied from v3;
+# review if the new CSV brings other variants (see warnings in the Log).
 BINDER_CLASS_ALIASES = {
     "AbL|AbH": "AbH|AbL",
 }
 
-CHAIN_A_COLOR = "#909090"  # cinza discreto para a cadeia A (MHC) -- levemente mais escuro que o #B0B0B0 original
-DEFAULT_COLOR = "#9E9E9E"  # usado quando nao ha binder_class mapeado para a estrutura
+CHAIN_A_COLOR = "#909090"  # discreet gray for chain A (MHC) -- slightly darker than the original #B0B0B0
+DEFAULT_COLOR = "#9E9E9E"  # used when there is no binder_class mapped for the structure
 
-# percentuais no ChimeraX (0-100), nao 0.0-1.0 como cartoon_transparency do
-# PyMOL -- 50 == CHAIN_A_TRANSPARENCY=0.5 da v3.
+# percentages in ChimeraX (0-100), not 0.0-1.0 like PyMOL's
+# cartoon_transparency -- 50 == CHAIN_A_TRANSPARENCY=0.5 from v3.
 CHAIN_A_TRANSPARENCY_PCT = 50
 LIGAND_TRANSPARENCY_PCT = CHAIN_A_TRANSPARENCY_PCT
 
-# estilo de helice -- copia literal do bloco equivalente em
-# chimerax_pair_visualization/view_pair_contacts.py (mesmo valor usado em
+# helix style -- literal copy of the equivalent block in
+# chimerax_pair_visualization/view_pair_contacts.py (same value used in
 # render_mhc_classes_chimerax.py).
 CARTOON_WIDTH = 2.5
 CARTOON_THICKNESS = 1
@@ -107,33 +107,33 @@ SAVE_WIDTH = 4000
 SAVE_HEIGHT = 4000
 SAVE_SUPERSAMPLE = 4
 
-# NOVO: mesmo autocrop de render_mhc_classes_chimerax.py (pasta ../pdbs/) --
-# o "save" sempre renderiza no canvas fixo SAVE_WIDTH x SAVE_HEIGHT, sobrando
-# margem branca ao redor da estrutura. Recorta essa margem depois de cada
-# save, deixando AUTOCROP_MARGIN_PX de respiro. SAVE_WIDTH/HEIGHT subidos pra
-# 4000 (de 2400) pra compensar a resolucao perdida no crop.
+# NEW: same autocrop as render_mhc_classes_chimerax.py (../pdbs/ folder) --
+# "save" always renders on the fixed SAVE_WIDTH x SAVE_HEIGHT canvas, leaving
+# white margin around the structure. Crops that margin after each
+# save, leaving AUTOCROP_MARGIN_PX of breathing room. SAVE_WIDTH/HEIGHT raised to
+# 4000 (from 2400) to compensate for the resolution lost in the crop.
 AUTOCROP = True
 AUTOCROP_MARGIN_PX = 40
-AUTOCROP_WHITE_TOLERANCE = 8  # 0-255, quanto um pixel pode desviar de branco puro e ainda contar como fundo
+AUTOCROP_WHITE_TOLERANCE = 8  # 0-255, how much a pixel can deviate from pure white and still count as background
 
-# NOVO: margem do 'view' (fracao de espaco vazio ao redor do objeto
-# enquadrado, keyword real do comando ChimeraX e 'pad', nao 'padding' --
-# `view padding X` da UserError "Expected an objects specifier or a view
-# name or a keyword"; default do ChimeraX e 0.05) -- reduzido pra aproximar
-# o enquadramento automatico (usado no overview inicial e no fallback
-# por-estrutura quando faltar SAVED_VIEWS[pdb_id]). Nao afeta uma camera ja
-# salva via getview -- essa e aplicada literal (view matrix camera ...), o
-# zoom ali e o que voce escolheu na mao.
+# NEW: 'view' margin (fraction of empty space around the framed
+# object, the real keyword of the ChimeraX command is 'pad', not 'padding' --
+# `view padding X` raises a UserError "Expected an objects specifier or a view
+# name or a keyword"; ChimeraX default is 0.05) -- reduced to tighten
+# the automatic framing (used in the initial overview and in the
+# per-structure fallback when SAVED_VIEWS[pdb_id] is missing). Does not affect
+# a camera already saved via getview -- that one is applied literally (view
+# matrix camera ...), the zoom there is whatever you chose by hand.
 VIEW_PAD = 0.01
 
-# orientacoes salvas via 'getview' (ver instrucoes no topo do arquivo) --
-# NOVO: uma entrada por pdb_id (4 letras maiusculas), nao uma view unica
-# compartilhada -- cada binder fica numa posicao de camera diferente
-# (decisao do usuario, 2026-09-09). Ajuste a estrutura na mao (mostre so ela
-# via 'show #N models' / 'hide <outros> models', usando o mapeamento
-# model_num->pdb_id impresso no Log), digite 'getview' e cole a matriz aqui
-# sob a chave do pdb_id correspondente. pdb_id sem entrada aqui cai no
-# fallback 'view' (enquadra so o que estiver visivel no momento) no render.
+# orientations saved via 'getview' (see instructions at the top of the file) --
+# NEW: one entry per pdb_id (4 uppercase letters), not a single shared
+# view -- each binder ends up at a different camera position
+# (user decision, 2026-09-09). Adjust the structure by hand (show only it
+# via 'show #N models' / 'hide <others> models', using the
+# model_num->pdb_id mapping printed in the Log), type 'getview' and paste the matrix here
+# under the corresponding pdb_id key. A pdb_id with no entry here falls back
+# to 'view' (frames only what is currently visible) at render time.
 _SHARED_CAMERA = (
     "0.72318,-0.020558,0.69035,157.32,"
     "-0.69026,0.012462,0.72346,157.93,"
@@ -146,78 +146,78 @@ SAVED_VIEWS = {
         "7LLI", "7QPD", "7XXA", "8EK5", "8TMU",
     )
 }
-# NOVO: 3CII (CD94|NKG2A) sobrescrito com camera propria -- a compartilhada
-# nao enquadrava bem esse binder especificamente (decisao do usuario,
+# NEW: 3CII (CD94|NKG2A) overridden with its own camera -- the shared
+# one did not frame this binder well specifically (user decision,
 # 2026-09-09).
 SAVED_VIEWS["3CII"] = (
     "0.7226,-0.070167,0.68769,92.957,"
     "-0.68451,0.066124,0.726,93.874,"
     "-0.096407,-0.99534,-0.0002498,13.014"
 )
-# NOVO: 3IT8 (TNF) sobrescrito com camera propria (decisao do usuario,
+# NEW: 3IT8 (TNF) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["3IT8"] = (
     "0.63405,-0.20628,0.74527,121.96,"
     "-0.77246,-0.12427,0.62279,115.09,"
     "-0.035853,-0.97057,-0.23814,-23.757"
 )
-# NOVO: 4K71 (ALB) sobrescrito com camera propria (decisao do usuario,
+# NEW: 4K71 (ALB) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["4K71"] = (
     "-0.80061,-0.16377,0.57638,99.094,"
     "-0.59273,0.075649,-0.80184,-164.99,"
     "0.087719,-0.98359,-0.15764,-23.412"
 )
-# NOVO: 4S0U (NKG2D) sobrescrito com camera propria (decisao do usuario,
+# NEW: 4S0U (NKG2D) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["4S0U"] = (
     "0.55968,-0.099602,0.8227,116.8,"
     "-0.82847,-0.091102,0.55258,73.767,"
     "0.019913,-0.99085,-0.13351,-6.4302"
 )
-# NOVO: 7LLI (TCRg|TCRd) sobrescrito com camera propria (decisao do usuario,
+# NEW: 7LLI (TCRg|TCRd) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["7LLI"] = (
     "0.72318,-0.020558,0.69035,136.05,"
     "-0.69026,0.012462,0.72346,166.97,"
     "-0.023476,-0.99971,-0.0051784,3.7808"
 )
-# NOVO: 7QPD (TAPBP) sobrescrito com camera propria (decisao do usuario,
+# NEW: 7QPD (TAPBP) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["7QPD"] = (
     "0.93989,-0.13077,0.31547,68.537,"
     "-0.32873,-0.096193,0.93951,151.13,"
     "-0.092505,-0.98673,-0.1334,17.219"
 )
-# NOVO: 7XXA (Echo 18) sobrescrito com camera propria (decisao do usuario,
+# NEW: 7XXA (Echo 18) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["7XXA"] = (
     "0.3579,0.41004,-0.83892,-142.87,"
     "0.92986,-0.23849,0.28013,61.563,"
     "-0.085204,-0.88034,-0.46664,-71.81"
 )
-# NOVO: 8TMU (KIR2) sobrescrito com camera propria (decisao do usuario,
+# NEW: 8TMU (KIR2) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["8TMU"] = (
     "0.47425,0.031966,0.87981,153.49,"
     "-0.87843,0.083899,0.47045,66.307,"
     "-0.058769,-0.99596,0.067867,19.631"
 )
-# NOVO: 1QRN (TCRa|TCRb) sobrescrito com camera propria (decisao do usuario,
+# NEW: 1QRN (TCRa|TCRb) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["1QRN"] = (
     "0.7226,-0.070167,0.68769,130.86,"
     "-0.68451,0.066124,0.726,136.22,"
     "-0.096407,-0.99534,-0.0002498,-4.0198"
 )
-# NOVO: 1W72 (AbH|AbL) sobrescrito com camera propria (decisao do usuario,
+# NEW: 1W72 (AbH|AbL) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["1W72"] = (
     "0.7226,-0.070167,0.68769,132.77,"
     "-0.68451,0.066124,0.726,124.06,"
     "-0.096407,-0.99534,-0.0002498,-3.2117"
 )
-# NOVO: 8EK5 (scFv) sobrescrito com camera propria (decisao do usuario,
+# NEW: 8EK5 (scFv) overridden with its own camera (user decision,
 # 2026-09-09).
 SAVED_VIEWS["8EK5"] = (
     "0.68587,0.020886,0.72742,91.501,"
@@ -225,32 +225,32 @@ SAVED_VIEWS["8EK5"] = (
     "-0.041807,-0.9968,0.068046,19.801"
 )
 
-# False: so carrega/alinha/colore tudo junto, pra ajustar a orientacao na
-# mao. True: depois de montar a cena, gera um PNG por estrutura (escondendo
-# as outras, camera fixa) em RENDER_DIR.
+# False: only loads/aligns/colors everything together, to adjust the
+# orientation by hand. True: after assembling the scene, generates one PNG per
+# structure (hiding the others, fixed camera) in RENDER_DIR.
 AUTO_RENDER = True
 
 # ============================ FIM CONFIG =================================
 
 
 def autocrop_white(png_path, margin_px=AUTOCROP_MARGIN_PX, tolerance=AUTOCROP_WHITE_TOLERANCE):
-    """Recorta a margem de fundo branco ao redor do conteudo real do PNG,
-    deixando margin_px de respiro. Silencioso (so avisa) se PIL nao
-    estiver disponivel nesse python do ChimeraX, ou se a imagem sair
-    inteiramente branca (nada pra recortar). Copia literal de
+    """Crops the white background margin around the real content of the PNG,
+    leaving margin_px of breathing room. Silent (only warns) if PIL is not
+    available in this ChimeraX python, or if the image comes out entirely
+    white (nothing to crop). Literal copy of
     ../pdbs/render_mhc_classes_chimerax.py."""
     try:
         from PIL import Image
         import numpy as np
     except ImportError as e:
-        print(f"[AVISO] autocrop pulado (PIL/numpy indisponivel): {e}")
+        print(f"[WARNING] autocrop skipped (PIL/numpy unavailable): {e}")
         return
 
     img = Image.open(png_path).convert("RGB")
     arr = np.asarray(img)
     non_white = np.any(arr < (255 - tolerance), axis=2)
     if not non_white.any():
-        return  # imagem em branco -- nada a recortar
+        return  # blank image -- nothing to crop
 
     rows = np.where(non_white.any(axis=1))[0]
     cols = np.where(non_white.any(axis=0))[0]
@@ -266,8 +266,8 @@ def autocrop_white(png_path, margin_px=AUTOCROP_MARGIN_PX, tolerance=AUTOCROP_WH
 
 
 def _load_annotations(csv_path):
-    """Le o CSV (delimitador detectado automaticamente -- CSV baixado pode
-    nao ser virgula) e devolve {pdb_id (4 letras maiusculas):
+    """Reads the CSV (delimiter auto-detected -- the downloaded CSV may
+    not be comma-separated) and returns {pdb_id (4 uppercase letters):
     {"binder_class": ..., "interface_string": ...}}."""
     ann_map = {}
     with open(csv_path, newline="", encoding="utf-8") as f:
@@ -280,8 +280,8 @@ def _load_annotations(csv_path):
         reader = csv.DictReader(f, dialect=dialect)
         if "pdb_id" not in reader.fieldnames or "binder_class" not in reader.fieldnames:
             raise ValueError(
-                f"Colunas 'pdb_id' e/ou 'binder_class' nao encontradas em {csv_path}. "
-                f"Colunas disponiveis: {reader.fieldnames}"
+                f"Columns 'pdb_id' and/or 'binder_class' not found in {csv_path}. "
+                f"Available columns: {reader.fieldnames}"
             )
         has_interface_col = "interface_string" in reader.fieldnames
         for row in reader:
@@ -297,11 +297,11 @@ def _load_annotations(csv_path):
 
 
 def _parse_ligand_chains(interface_string):
-    """interface_string tem o formato "SIDE1_SIDE2" (ex.: "AC_DE"). SIDE1 e
-    sempre a cadeia A (MHC) mais, opcionalmente, o(s) ligante(s) do sulco
-    (peptideo, lipideo, etc.). SIDE2 e o binder, ja tratado via binder_class.
-    Retorna a lista de letras de cadeia que sao LIGANTE (tudo em SIDE1
-    exceto a propria "A")."""
+    """interface_string has the format "SIDE1_SIDE2" (e.g.: "AC_DE"). SIDE1 is
+    always chain A (MHC) plus, optionally, the groove ligand(s)
+    (peptide, lipid, etc.). SIDE2 is the binder, already handled via binder_class.
+    Returns the list of chain letters that are LIGAND (everything in SIDE1
+    except "A" itself)."""
     if not interface_string or "_" not in interface_string:
         return []
     side1, _, _side2 = interface_string.partition("_")
@@ -319,10 +319,10 @@ def _resolve_color(binder_class):
 
 
 def _sanitize_binder_label(binder_class):
-    """binder_class do CSV pode ter '|' (ordem de cadeias, ex.: 'TCRa|TCRb')
-    e espaco (ex.: 'Echo 18') -- invalidos/incomodos em nome de arquivo.
-    Usado pra nomear o PNG final como PDBID_binderclass (decisao do usuario,
-    2026-09-09). None (sem linha no CSV/binder_class nao mapeado) vira
+    """binder_class from the CSV may have '|' (chain order, e.g.: 'TCRa|TCRb')
+    and spaces (e.g.: 'Echo 18') -- invalid/awkward in a file name.
+    Used to name the final PNG as PDBID_binderclass (user decision,
+    2026-09-09). None (no row in the CSV/binder_class not mapped) becomes
     'unmapped'."""
     if not binder_class:
         return "unmapped"
@@ -330,8 +330,8 @@ def _sanitize_binder_label(binder_class):
 
 
 def _chains_in_pdb(pdb_path):
-    """Letras de cadeia (ATOM ou HETATM) presentes no arquivo, na ordem em
-    que aparecem."""
+    """Chain letters (ATOM or HETATM) present in the file, in the order
+    they appear."""
     chains = []
     seen = set()
     with open(pdb_path) as f:
@@ -345,48 +345,48 @@ def _chains_in_pdb(pdb_path):
 
 
 def main():
-    # NOVO: fecha qualquer modelo que ja estivesse aberto na sessao (ex: de
-    # uma rodada anterior deste script, ou do render_mhc_classes_chimerax.py)
-    # -- sem isso a numeracao #1.."#N" abaixo nao bate necessariamente com o
-    # que acabou de ser carregado (ChimeraX continua a numeracao de onde
-    # parou), e os comandos por #N ficam silenciosamente sem efeito.
-    run(session, "close all")  # noqa: F821 -- session e global do ChimeraX
+    # NEW: closes any model that was already open in the session (e.g.: from
+    # a previous run of this script, or of render_mhc_classes_chimerax.py)
+    # -- without this the "#1".."#N" numbering below does not necessarily
+    # match what was just loaded (ChimeraX continues the numbering from
+    # where it left off), and the commands by #N silently have no effect.
+    run(session, "close all")  # noqa: F821 -- session is a ChimeraX global
 
     ann_map = _load_annotations(BINDER_CSV)
 
     pdb_files = sorted(glob.glob(os.path.join(PDB_DIR, "*.pdb")))
     if not pdb_files:
-        raise RuntimeError(f"Nenhum arquivo .pdb encontrado em {PDB_DIR}")
+        raise RuntimeError(f"No .pdb file found in {PDB_DIR}")
 
     models = []
     for i, pdb_path in enumerate(pdb_files, start=1):
-        run(session, f"open {pdb_path}")  # noqa: F821 -- session e global do ChimeraX
+        run(session, f"open {pdb_path}")  # noqa: F821 -- session is a ChimeraX global
         pdb_id = os.path.splitext(os.path.basename(pdb_path))[0][:4]
         models.append((i, pdb_id, pdb_path))
-    print(f"[INFO] {len(models)} estruturas carregadas.")
-    # NOVO: mapeamento model_num -> pdb_id, usado na mao pra isolar uma
-    # estrutura por vez (show/hide) ao ajustar a camera individualmente.
+    print(f"[INFO] {len(models)} structures loaded.")
+    # NEW: model_num -> pdb_id mapping, used by hand to isolate one
+    # structure at a time (show/hide) when adjusting the camera individually.
     for model_num, pdb_id, _ in models:
         print(f"  #{model_num} = {pdb_id.upper()}")
 
     all_spec = " ".join(f"#{n}" for n, _, _ in models)
 
-    # --- alinhar tudo pela cadeia A (MHC) contra a primeira estrutura ---
+    # --- align everything by chain A (MHC) against the first structure ---
     reference_num = models[0][0]
     for model_num, pdb_id, _ in models[1:]:
         try:
             run(session, f"matchmaker #{model_num}/A to #{reference_num}/A")
         except Exception as e:
-            print(f"[AVISO] Falha ao alinhar #{model_num} ({pdb_id}): {e}")
+            print(f"[WARNING] Failed to align #{model_num} ({pdb_id}): {e}")
 
     # --- estilo geral da cena ---
     run(session, "set bgcolor white")
     run(session, "light soft")
     run(session, "graphics silhouettes false")
 
-    # --- cartoon (modelo inteiro, igual ao render_mhc_classes_chimerax.py --
-    # NAO restringir por cadeia aqui, so remover depois o cartoon da cadeia
-    # de ligante especificamente por estrutura) + estilo de helice ---
+    # --- cartoon (whole model, same as render_mhc_classes_chimerax.py --
+    # do NOT restrict by chain here, only remove the ligand chain's cartoon
+    # later, per structure specifically) + helix style ---
     run(session, f"cartoon {all_spec}")
     run(
         session,
@@ -396,19 +396,19 @@ def main():
     run(session, "cartoon suppressBackboneDisplay false")
     run(session, f"hide {all_spec} atoms")
 
-    # --- por estrutura: cadeia A + binder em cartoon, ligante em esferas ---
+    # --- per structure: chain A + binder in cartoon, ligand in spheres ---
     unmatched = []
-    # NOVO: binder_class por pdb_id, sanitizado pra uso em nome de arquivo
-    # (usado no RENDER abaixo pra nomear cada PNG como PDBID_binderclass) --
-    # preenchido no mesmo loop que ja resolve binder_class por estrutura,
-    # pra nao repetir a leitura do ann_map.
+    # NEW: binder_class per pdb_id, sanitized for use in a file name
+    # (used in RENDER below to name each PNG as PDBID_binderclass) --
+    # filled in the same loop that already resolves binder_class per structure,
+    # so as not to repeat reading ann_map.
     binder_label_by_pdb = {}
     for model_num, pdb_id, pdb_path in models:
-        # NOVO: ann_map e chaveado em maiuscula (_load_annotations faz
-        # .upper()), mas pdb_id aqui vem do nome do arquivo em minuscula --
-        # sem o .upper() a busca falhava pra 100% das estruturas (bug
-        # encontrado 2026-09-08: todas caiam em "sem linha no CSV" mesmo
-        # com o pdb_id realmente presente no CSV).
+        # NEW: ann_map is keyed in uppercase (_load_annotations does
+        # .upper()), but pdb_id here comes from the lowercase file name --
+        # without the .upper() the lookup failed for 100% of the structures (bug
+        # found 2026-09-08: all fell into "no row in the CSV" even
+        # though the pdb_id was actually present in the CSV).
         ann = ann_map.get(pdb_id.upper())
         binder_class = ann["binder_class"] if ann else None
         interface_string = ann["interface_string"] if ann else ""
@@ -417,11 +417,11 @@ def main():
         chains_in_file = _chains_in_pdb(pdb_path)
         binder_chains = [c for c in chains_in_file if c != "A" and c not in ligand_chains]
 
-        # cadeia A: cor + transparencia do MHC (cartoon)
+        # chain A: MHC color + transparency (cartoon)
         run(session, f"color #{model_num}/A {CHAIN_A_COLOR}")
         run(session, f"transparency #{model_num}/A {CHAIN_A_TRANSPARENCY_PCT} cartoons")
 
-        # ligante (se houver): sem cartoon (so esferas), mesma cor do MHC
+        # ligand (if any): no cartoon (spheres only), same color as the MHC
         if ligand_chains:
             lig_spec = f"#{model_num}/" + ",".join(ligand_chains)
             run(session, f"hide {lig_spec} cartoons")
@@ -430,16 +430,16 @@ def main():
             run(session, f"color {lig_spec} {CHAIN_A_COLOR}")
             run(session, f"transparency {lig_spec} {LIGAND_TRANSPARENCY_PCT} atoms")
 
-        # binder = demais cadeias (nao A, nao ligante)
+        # binder = remaining chains (not A, not ligand)
         if binder_chains:
             binder_spec = f"#{model_num}/" + ",".join(binder_chains)
             if binder_class is None:
-                unmatched.append(f"{pdb_id} (sem linha no CSV)")
+                unmatched.append(f"{pdb_id} (no row in the CSV)")
                 run(session, f"color {binder_spec} {DEFAULT_COLOR}")
             else:
                 color, matched_key = _resolve_color(binder_class)
                 if color is None:
-                    unmatched.append(f"{pdb_id} (binder_class {binder_class!r} nao mapeado)")
+                    unmatched.append(f"{pdb_id} (binder_class {binder_class!r} not mapped)")
                     run(session, f"color {binder_spec} {DEFAULT_COLOR}")
                 else:
                     run(session, f"color {binder_spec} {color}")
@@ -447,21 +447,21 @@ def main():
         binder_label_by_pdb[pdb_id.upper()] = _sanitize_binder_label(binder_class)
 
     if unmatched:
-        print(f"[AVISO] {len(unmatched)} estrutura(s) com problema de mapeamento:")
+        print(f"[WARNING] {len(unmatched)} structure(s) with mapping issues:")
         for u in unmatched:
             print(f"  - {u}")
 
-    # --- 'savehi' (comando de verdade, nao alias) e alias 'getview' ---
+    # --- 'savehi' (a real command, not an alias) and 'getview' alias ---
     os.makedirs(RENDER_DIR, exist_ok=True)
 
-    # NOVO: 'savehi' sem argumento nao dava pra usar sem saber de cabeca o
-    # nome PDBID_binderclass escolhido no RENDER (decisao do usuario,
-    # 2026-09-09) -- virou um comando de verdade (nao um alias com $1) que,
-    # quando chamado sem nome, detecta sozinho qual estrutura top-level esta
-    # visivel no momento (unica com display=True dentre os #N carregados) e
-    # monta o nome a partir de binder_label_by_pdb. Com >1 ou 0 visiveis,
-    # nao da pra adivinhar -- pede pra isolar uma ('show #N models' + 'hide
-    # <outros> models') ou passar o nome manualmente ('savehi <nome>').
+    # NEW: 'savehi' with no argument could not be used without knowing by heart
+    # the PDBID_binderclass name chosen in RENDER (user decision,
+    # 2026-09-09) -- it became a real command (not an alias with $1) that,
+    # when called with no name, detects by itself which top-level structure is
+    # visible at the moment (the only one with display=True among the loaded #N) and
+    # builds the name from binder_label_by_pdb. With >1 or 0 visible,
+    # there is no way to guess -- it asks to isolate one ('show #N models' + 'hide
+    # <others> models') or to pass the name manually ('savehi <name>').
     from chimerax.core.commands import register, CmdDesc, StringArg
     from chimerax.core.commands.cli import deregister
 
@@ -479,10 +479,10 @@ def main():
             if len(visible_nums) != 1:
                 from chimerax.core.errors import UserError
                 raise UserError(
-                    f"savehi sem nome so funciona com exatamente 1 estrutura "
-                    f"visivel no momento (achei {len(visible_nums)}: "
-                    f"{visible_nums}) -- isole uma com 'show #N models' + "
-                    f"'hide <outros> models', ou chame 'savehi <nome>' na mao."
+                    f"savehi with no name only works with exactly 1 structure "
+                    f"visible at the moment (found {len(visible_nums)}: "
+                    f"{visible_nums}) -- isolate one with 'show #N models' + "
+                    f"'hide <others> models', or call 'savehi <name>' by hand."
                 )
             pdb_id = model_num_to_pdb[visible_nums[0]]
             label = binder_label_by_pdb.get(pdb_id.upper(), "unmapped")
@@ -495,7 +495,7 @@ def main():
         )
         if AUTOCROP:
             autocrop_white(png_path)
-        print(f"[SALVO] {png_path}")
+        print(f"[SAVED] {png_path}")
 
     try:
         deregister("savehi")
@@ -508,30 +508,30 @@ def main():
     )
 
     run(session, "alias getview view matrix")
-    print("Digite 'savehi' (sem argumento) com exatamente 1 estrutura "
-          f"visivel pra salvar essa estrutura como {RENDER_DIR}/"
-          "PDBID_binderclass.png automaticamente, ou 'savehi <nome>' pra "
-          "escolher o nome na mao.")
-    print("Pra ajustar a camera de UM binder por vez: 'show #N models' + "
-          "'hide <outros #N> models' (mapeamento acima), ajuste a orientacao "
-          "na mao, digite 'getview' -- copia a primeira linha ('view matrix "
-          "camera ...') que aparecer no Log pra uma entrada nova em "
-          "SAVED_VIEWS sob a chave do pdb_id (ex.: SAVED_VIEWS['9ABC'] = "
-          "'...'). Repita pra cada estrutura; quando todas tiverem entrada, "
-          "marque AUTO_RENDER=True e rode de novo pra gerar os PNGs finais, "
-          "cada um com sua propria camera.")
+    print("Type 'savehi' (no argument) with exactly 1 structure "
+          f"visible to save that structure as {RENDER_DIR}/"
+          "PDBID_binderclass.png automatically, or 'savehi <name>' to "
+          "choose the name by hand.")
+    print("To adjust the camera of ONE binder at a time: 'show #N models' + "
+          "'hide <other #N> models' (mapping above), adjust the orientation "
+          "by hand, type 'getview' -- copy the first line ('view matrix "
+          "camera ...') that appears in the Log into a new entry in "
+          "SAVED_VIEWS under the corresponding pdb_id key (e.g.: SAVED_VIEWS['9ABC'] = "
+          "'...'). Repeat for each structure; once all have an entry, "
+          "set AUTO_RENDER=True and run again to generate the final PNGs, "
+          "each with its own camera.")
 
-    # =========================== ORIENTAÇÃO ==============================
-    # NOVO: se todas as estruturas carregadas tiverem a MESMA camera em
-    # SAVED_VIEWS (caso do usuario, 2026-09-09 -- uma unica camera
-    # compartilhada por todos os binders), aplica ela ja na visao geral
-    # (AUTO_RENDER=False) tambem, nao so dentro do loop de RENDER -- sem
-    # isso, abrir o script com AUTO_RENDER=False sempre mostrava o
-    # auto-enquadramento generico (view pad), nunca a camera escolhida.
-    # Se as cameras salvas divergirem entre estruturas (uma por binder) ou
-    # faltar alguma, nao da pra aplicar uma unica global aqui -- cai no
-    # fallback de auto-enquadramento, a camera por-estrutura so aparece no
-    # RENDER final mesmo.
+    # =========================== ORIENTATION ==============================
+    # NEW: if all loaded structures have the SAME camera in
+    # SAVED_VIEWS (user case, 2026-09-09 -- a single camera
+    # shared by all binders), applies it already in the general view
+    # (AUTO_RENDER=False) too, not only inside the RENDER loop -- without
+    # this, opening the script with AUTO_RENDER=False always showed the
+    # generic auto-framing (view pad), never the chosen camera.
+    # If the saved cameras diverge between structures (one per binder) or
+    # one is missing, there is no way to apply a single global one here -- it
+    # falls back to auto-framing, the per-structure camera only appears in
+    # the final RENDER anyway.
     _matrices = {SAVED_VIEWS.get(pdb_id.upper()) for _, pdb_id, _ in models}
     if len(_matrices) == 1 and None not in _matrices:
         run(session, f"view matrix camera {_matrices.pop()}")
@@ -548,11 +548,11 @@ def main():
             if others:
                 run(session, f"hide {others} models")
 
-            # NOVO: view por estrutura (nao mais uma unica ACTIVE_VIEW pra
-            # todas) -- cada binder fica numa posicao de camera diferente
-            # (decisao do usuario, 2026-09-09). Sem entrada em SAVED_VIEWS
-            # pro pdb_id, cai no fallback "view" (enquadra so o que esta
-            # visivel no momento, que aqui e so essa estrutura).
+            # NEW: view per structure (no longer a single ACTIVE_VIEW for
+            # all) -- each binder ends up at a different camera position
+            # (user decision, 2026-09-09). With no entry in SAVED_VIEWS
+            # for the pdb_id, falls back to "view" (frames only what is
+            # currently visible, which here is only this structure).
             saved_matrix = SAVED_VIEWS.get(pdb_id.upper())
             if saved_matrix:
                 run(session, f"view matrix camera {saved_matrix}")
@@ -560,9 +560,9 @@ def main():
                 missing_view.append(pdb_id.upper())
                 run(session, f"view pad {VIEW_PAD}")
 
-            # NOVO: nome do PNG = PDBID_binderclass (decisao do usuario,
-            # 2026-09-09), nao so PDBID -- usa o binder_label_by_pdb
-            # preenchido na hora de colorir cada estrutura.
+            # NEW: PNG name = PDBID_binderclass (user decision,
+            # 2026-09-09), not just PDBID -- uses binder_label_by_pdb
+            # filled in when coloring each structure.
             label = binder_label_by_pdb.get(pdb_id.upper(), "unmapped")
             png_path = os.path.join(RENDER_DIR, f"{pdb_id.upper()}_{label}.png")
             run(
@@ -572,17 +572,17 @@ def main():
             )
             if AUTOCROP:
                 autocrop_white(png_path)
-            print(f"[SALVO] {png_path}")
+            print(f"[SAVED] {png_path}")
         run(session, f"show {all_spec} models")
         if missing_view:
-            print(f"[AVISO] {len(missing_view)} estrutura(s) sem entrada em "
-                  f"SAVED_VIEWS, renderizada(s) com fallback 'view' "
-                  f"(auto-enquadramento, camera nao escolhida na mao): "
+            print(f"[WARNING] {len(missing_view)} structure(s) with no entry in "
+                  f"SAVED_VIEWS, rendered with the 'view' fallback "
+                  f"(auto-framing, camera not chosen by hand): "
                   f"{', '.join(missing_view)}")
-        print("[FIM] Renderizacao concluida.")
+        print("[DONE] Rendering complete.")
     else:
-        print("AUTO_RENDER=False -- so a cena com todas as estruturas juntas "
-              "foi montada, nenhum PNG foi salvo ainda.")
+        print("AUTO_RENDER=False -- only the scene with all structures together "
+              "was assembled, no PNG has been saved yet.")
     # ======================================================================
 
 

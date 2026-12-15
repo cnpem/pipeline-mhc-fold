@@ -1,37 +1,37 @@
 #!/usr/bin/env python3
 """
-Deteccao de helix1/helix2 baseada em HOMOLOGIA ESTRUTURAL (TMalign), nao em
-DSSP por estrutura.
+Detection of helix1/helix2 based on STRUCTURAL HOMOLOGY (TMalign), not on
+per-structure DSSP.
 
-Metodo (decidido com o usuario, 2026-09-01):
-  1. Referencia fixa: representante top1 TM-score de HLA-A (3H7B), com os
-     limites de helice definidos manualmente (numeracao de autor, confirmados
-     contra a sequencia real do 3H7B: TRP51/TYR84/TYR85/ALA136/GLN180):
-       helix1_ref = 51-85  (W51...Y84, estendido +1 ate Y85 -- decisao do
-                             usuario em 2026-09-01, span original testado
-                             era 51-84)
+Method (decided with the user, 2026-09-01):
+  1. Fixed reference: top1 TM-score representative of HLA-A (3H7B), with the
+     helix limits manually defined (author numbering, confirmed against the
+     real 3H7B sequence: TRP51/TYR84/TYR85/ALA136/GLN180):
+       helix1_ref = 51-85  (W51...Y84, extended +1 to Y85 -- user decision
+                             on 2026-09-01, the original tested span
+                             was 51-84)
        helix2_ref = 136-180
-  2. Cada estrutura do dataset e alinhada estruturalmente contra a referencia
-     via TMalign (nao alinhamento de sequencia -- necessario porque familias
-     divergentes como CD1/MR1/EPCR/ZAG/etc. tem baixa identidade de sequencia
-     com HLA-A mas conservam o fold do groove).
-  3. Correspondencia residuo-a-residuo: usa o proprio mapeamento
-     resíduo-a-residuo produzido pelo TMalign (bloco de alinhamento de 3
-     linhas do stdout: seq_alvo / marcador / seq_ref), NAO um cutoff de
-     distancia 3D arbitrario (Opcao A, escolhida pelo usuario em vez da
-     Opcao B de cutoff em Angstrom).
-  4. helix1 do alvo = span (min..max, na numeracao propria do alvo) dos
-     residuos do alvo alinhados a QUALQUER residuo de helix1_ref (51-84);
-     mesma logica para helix2 (136-180).
-  5. helix_pct_total continua vindo do DSSP bruto (decisao do usuario) --
-     nao depende dos novos limites de helix1/helix2, e a mesma logica de
-     get_mhc_helices_v12.py (DSSP_HELIX = {H,G,I} sobre TODA a cadeia).
+  2. Each structure in the dataset is structurally aligned against the
+     reference via TMalign (not sequence alignment -- necessary because
+     divergent families such as CD1/MR1/EPCR/ZAG/etc. have low sequence
+     identity with HLA-A but conserve the groove fold).
+  3. Residue-to-residue correspondence: uses TMalign's own
+     residue-to-residue mapping (3-line alignment block from stdout:
+     target_seq / marker / ref_seq), NOT an arbitrary 3D distance
+     cutoff (Option A, chosen by the user instead of Option B, a cutoff
+     in Angstroms).
+  4. target's helix1 = span (min..max, in the target's own numbering) of the
+     target residues aligned to ANY residue of helix1_ref (51-84);
+     same logic for helix2 (136-180).
+  5. helix_pct_total still comes from raw DSSP (user decision) --
+     it does not depend on the new helix1/helix2 limits, and is the same
+     logic as get_mhc_helices_v12.py (DSSP_HELIX = {H,G,I} over the WHOLE chain).
 
-Saida: CSV com um schema compativel ao pipeline DSSP-based (mesmos nomes de
-coluna onde aplicavel), mais colunas de diagnostico do alinhamento
+Output: CSV with a schema compatible with the DSSP-based pipeline (same
+column names where applicable), plus alignment diagnostic columns
 (tm_score, rmsd, aligned_length, seq_id, n_helix1_aligned, n_helix2_aligned).
 
-Uso:
+Usage:
     python3 get_mhc_helices_alignment_based.py \
         --in_dir .../step9/pdb/1_mhc_only \
         --ref_pdb .../step9/pdb/1_mhc_only/3h7b_mhc_groove.pdb \
@@ -68,7 +68,7 @@ VALID_TWO = {
 
 
 # ----------------------------
-# Parsing + sanitization (borrowed from get_mhc_helices_v12.py, mesma logica)
+# Parsing + sanitization (borrowed from get_mhc_helices_v12.py, same logic)
 # ----------------------------
 
 def load_structure(path: Path):

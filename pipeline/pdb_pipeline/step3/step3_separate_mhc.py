@@ -20,7 +20,7 @@ from Bio.PDB import MMCIFParser, PDBIO
 # Configuration
 # =========================
 
-# NOVO: PIPELINE_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: PIPELINE_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 PIPELINE_DIR = Path(os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent)))
 
 INPUT_CIF_DIR = Path(os.environ.get("INPUT_CIF_DIR", str(PIPELINE_DIR / "step2" / "pdb" / "1_assemblies")))
@@ -145,7 +145,7 @@ def main() -> None:
     skipped = 0
 
     for _, row in primary_df.iterrows():
-        full_id = str(row["pdb"]) ## NOVO   
+        full_id = str(row["pdb"]) ## NEW   
         pdb_id = str(row["pdb"]).split("-")[0].upper()
         cif_path = INPUT_CIF_DIR / f"{full_id.lower()}.cif"
 

@@ -5,20 +5,22 @@ metadata (name, organism, gene, length, review status) via REST lookups.
 No structure files are read here -- filtering and download happen later
 (step3, step4).
 
-NOVO em relacao a versao anterior:
-  - Escrita incremental (append, thread-safe via lock) em vez de acumular
-    tudo em memoria e escrever soh no final. Cada linha processada (sucesso
-    ou erro) eh gravada no CSV assim que termina.
-  - Ao iniciar, le os CSVs de output existentes (se houver) e pula
-    pares (pdb_id, chain) ja processados -- permite retomar apos uma
-    interrupcao (queda de rede, hibernacao, fechar terminal, etc) sem
-    perder o trabalho ja feito e sem reprocessar linhas ja feitas.
-  - Motivo: a execucao completa (64668 linhas) foi estimada em ~14h
-    rodando local; sem checkpointing, qualquer interrupcao no meio
-    perderia TODO o trabalho, ja que a versao anterior soh escrevia o
-    CSV final depois do ThreadPoolExecutor inteiro terminar.
+NEW compared to the previous version:
+  - Incremental writing (append, thread-safe via lock) instead of
+    accumulating everything in memory and writing only at the end. Each
+    processed row (success or error) is written to the CSV as soon as it
+    finishes.
+  - On startup, reads the existing output CSVs (if any) and skips
+    (pdb_id, chain) pairs already processed -- allows resuming after an
+    interruption (network outage, hibernation, closing the terminal, etc)
+    without losing work already done and without reprocessing rows already
+    done.
+  - Reason: the full run (64668 rows) was estimated at ~14h
+    running locally; without checkpointing, any interruption midway
+    would lose ALL the work, since the previous version only wrote the
+    final CSV after the whole ThreadPoolExecutor finished.
 
-Recomendado rodar com nohup/tmux para sobreviver a fechar o terminal:
+Recommended to run with nohup/tmux to survive closing the terminal:
   nohup python3 step2_record_mhc_annotations_afdb.py > run.log 2>&1 &
 """
 
@@ -80,8 +82,8 @@ def setup_logger() -> logging.Logger:
 
     log_file = OUT_DIR / "afdb_mhc_annotations.log"
 
-    # NOVO: modo "a" (append), nao "w" -- preserva o log de execucoes
-    # anteriores caso o script seja retomado apos interrupcao.
+    # NEW: "a" (append) mode, not "w" -- preserves the log of previous
+    # runs in case the script is resumed after an interruption.
     file_handler = logging.FileHandler(log_file, mode="a")
     file_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
 
@@ -100,13 +102,14 @@ def validate_inputs() -> None:
 
 
 # =========================
-# NOVO: Checkpointing helpers
+# NEW: Checkpointing helpers
 # =========================
 
 def load_done_keys() -> Set[Tuple[str, str]]:
-    """Le os CSVs de output existentes (se houver) e retorna o conjunto de
-    (pdb_id, chain) ja processados -- sucesso OU erro. Uma linha que ja
-    falhou 3x nao eh reprocessada automaticamente; ver nota no main()."""
+    """Reads the existing output CSVs (if any) and returns the set of
+    (pdb_id, chain) already processed -- success OR error. A row that has
+    already failed 3x is not automatically reprocessed; see the note in
+    main()."""
     done: Set[Tuple[str, str]] = set()
 
     for path, key_cols in [(ANN_CSV, ("pdb_id", "chain")), (ERR_CSV, ("pdb_id", "chain"))]:
@@ -125,8 +128,8 @@ def load_done_keys() -> Set[Tuple[str, str]]:
 
 
 def init_csv_with_header(path: Path, fieldnames: List[str]) -> None:
-    """Cria o arquivo com header apenas se ele ainda nao existir (nao
-    sobrescreve em caso de retomada)."""
+    """Creates the file with a header only if it does not already exist (does
+    not overwrite in case of a resume)."""
     if path.is_file():
         return
     with open(path, "w", newline="") as f:
@@ -135,9 +138,9 @@ def init_csv_with_header(path: Path, fieldnames: List[str]) -> None:
 
 
 def append_row(path: Path, fieldnames: List[str], row: Dict) -> None:
-    """Escrita thread-safe de uma linha, com flush imediato -- garante que
-    o dado esteja em disco assim que a linha eh processada, nao soh no
-    fechamento do arquivo."""
+    """Thread-safe write of a row, with immediate flush -- guarantees that
+    the data is on disk as soon as the row is processed, not only when
+    the file is closed."""
     with write_lock:
         with open(path, "a", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -302,10 +305,10 @@ def main() -> None:
     input_df = load_primary_rows()
     total_all = len(input_df)
 
-    # NOVO: pula linhas ja processadas em execucoes anteriores (resume).
-    # Nota: linhas que ja falharam (estao em ERR_CSV) tambem sao puladas --
-    # se voce quiser reprocessar especificamente os erros, apague as linhas
-    # correspondentes de afdb_mhc_annotation_errors.csv antes de rodar de novo.
+    # NEW: skips rows already processed in previous runs (resume).
+    # Note: rows that already failed (are in ERR_CSV) are also skipped --
+    # if you want to specifically reprocess the errors, delete the
+    # corresponding rows from afdb_mhc_annotation_errors.csv before running again.
     done_keys = load_done_keys()
     if done_keys:
         input_df["_key"] = list(zip(input_df["pdb"].astype(str), input_df["chain"].astype(str)))
@@ -320,7 +323,7 @@ def main() -> None:
     )
 
     if total == 0:
-        logger.info("[DONE] Nada a processar -- todas as linhas ja foram feitas.")
+        logger.info("[DONE] Nothing to process -- all rows have already been done.")
         return
 
     with ThreadPoolExecutor(max_workers=THREADS) as executor:
@@ -330,7 +333,7 @@ def main() -> None:
         ]
 
         for future in as_completed(futures):
-            future.result()  # propaga excecoes nao tratadas, se houver
+            future.result()  # propagates unhandled exceptions, if any
 
     logger.info(f"[CSV] {ANN_CSV}")
     logger.info(f"[CSV] {ERR_CSV}")

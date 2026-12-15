@@ -1,28 +1,29 @@
 """
-ChimeraX script: visualiza os contatos conservados do grafo pairwise
-MHCXGraph entre MR1 (4PJA) e CD1d (6V7Y), sobre as estruturas completas
-(5_mhc_complex). Mesma logica/convencoes de view_pair_contacts.py (pasta
-atual), adaptado pra rodar sem interacao (nogui/offscreen) e pra esse par
-especifico.
+ChimeraX script: visualizes the conserved contacts of the MHCXGraph
+pairwise graph between MR1 (4PJA) and CD1d (6V7Y), over the complete
+structures (5_mhc_complex). Same logic/conventions as view_pair_contacts.py
+(current folder), adapted to run without interaction (nogui/offscreen) and
+for this specific pair.
 
-Gotcha deste par: o grafo pairwise 4PJA_MR1_vs_6V7Y_CD1d so tem 1
-componente (comp=0, frame=0) -- ao contrario de outros pares (ex:
-24ST_HLA-B vs 4PJA_MR1, que tem comp 0-3). O filtro generico "comp>0"
-usado nos outros scripts dessa pasta (pra excluir o maior componente comum
-e focar em conexoes mais especificas) deixaria esse par com ZERO residuos
-destacados. Por isso aqui a selecao explicita SELECTED_COMP_FRAMES={0:[0]}
-inclui o unico componente existente -- e o mapeamento primario completo
-(52 residuos de cada lado), nao um subconjunto "especial" como nos outros
-pares.
+Gotcha of this pair: the 4PJA_MR1_vs_6V7Y_CD1d pairwise graph only has 1
+component (comp=0, frame=0) -- unlike other pairs (e.g.: 24ST_HLA-B vs
+4PJA_MR1, which has comp 0-3). The generic "comp>0" filter used in the
+other scripts of this folder (to exclude the largest common component and
+focus on more specific connections) would leave this pair with ZERO
+highlighted residues. That is why here the explicit selection
+SELECTED_COMP_FRAMES={0:[0]} includes the only existing component -- it is
+the full primary mapping (52 residues on each side), not a "special"
+subset like in the other pairs.
 
-Nenhum dos dois lados tem TCR na estrutura escolhida (4PJA e mhc_only puro,
-sem binder no frame; 6V7Y tem nanobody 1D5, nao TCR) -- essa visualizacao e
-sobre a similaridade estrutural do grafo pairwise em si (MR1 vs CD1d),
-motivada pela pergunta de quao parecido MR1 e CD1d sao entre si (ambos
-reconhecidos por TCR semi-invariante em celulas MAIT/NKT, respectivamente,
-mas o binder nao esta nesses frames especificos do dataset).
+Neither side has a TCR in the chosen structure (4PJA is pure mhc_only,
+with no binder in the frame; 6V7Y has nanobody 1D5, not a TCR) -- this
+visualization is about the structural similarity of the pairwise graph
+itself (MR1 vs CD1d), motivated by the question of how similar MR1 and
+CD1d are to each other (both recognized by a semi-invariant TCR in
+MAIT/NKT cells, respectively, but the binder is not in these specific
+frames of the dataset).
 
-Como rodar:
+How to run:
   chimerax --nogui --offscreen --exit --script view_mr1_cd1d.py
 """
 
@@ -34,24 +35,26 @@ from chimerax.core.commands import run
 
 # ============================== CONFIG ==================================
 
-MHC_COMPLEX_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex"
-MHC_ONLY_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only"
-STEP9_ANNOTATIONS_CSV = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv"
+MHC_COMPLEX_DIR = os.environ.get("MHC_COMPLEX_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex")
+MHC_ONLY_DIR = os.environ.get("MHC_ONLY_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only")
+STEP9_ANNOTATIONS_CSV = os.environ.get("STEP9_ANNOTATIONS_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv")
 
 STRUCT1_ID = "4pja"
 STRUCT2_ID = "6v7y"
 
+PMHCXGRAPH_DIR = os.environ.get("PMHCXGRAPH_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/")
+
 GRAPH_JSON = (
-    "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/"
+    PMHCXGRAPH_DIR +
     "output-pairwise-representatives/PAIRWISE/4PJA_MR1_vs_6V7Y_CD1d/"
     "graph_representatives-pairwise_4PJA_MR1_6V7Y_CD1d.json"
 )
 
 MHC_CHAIN = "A"
 
-# este par so tem comp=0/frame=0 no json (unico caso na pasta) -- ver
-# gotcha no docstring. SELECTED_COMP_FRAMES explicito em vez do filtro
-# generico MIN_COMP/MIN_FRAME (que daria zero residuos aqui).
+# this pair only has comp=0/frame=0 in the json (only case in the folder) --
+# see the gotcha in the docstring. Explicit SELECTED_COMP_FRAMES instead of
+# the generic MIN_COMP/MIN_FRAME filter (which would give zero residues here).
 MIN_COMP = 0
 MIN_FRAME = 0
 SELECTED_COMP_FRAMES = {0: [0]}
@@ -98,8 +101,8 @@ SAVE_SUPERSAMPLE = 4
 
 RENDER_NAME = "mr1_cd1d"
 
-# mesma orientacao compartilhada usada em todos os pares desde 2026-09-08
-# (decisao do usuario, ver view_pair_contacts.py)
+# same shared orientation used in all pairs since 2026-09-08
+# (user decision, see view_pair_contacts.py)
 SAVED_VIEWS = {
     "3OX8_6V7Y": (
         "0.95137,0.27707,0.13457,21.72,"
@@ -226,11 +229,11 @@ def main():
         GRAPH_JSON, MIN_COMP, MIN_FRAME, selected_comp_frames=SELECTED_COMP_FRAMES
     )
     if SELECTED_COMP_FRAMES:
-        print(f"Residuos selecionados (selecao explicita comp/frame: {SELECTED_COMP_FRAMES}):")
+        print(f"Selected residues (explicit comp/frame selection: {SELECTED_COMP_FRAMES}):")
     else:
-        print("Residuos selecionados (comp>%d, frame>%d):" % (MIN_COMP, MIN_FRAME))
+        print("Selected residues (comp>%d, frame>%d):" % (MIN_COMP, MIN_FRAME))
     for name, resnums in residues_by_protein.items():
-        print(f"  {name}: {len(resnums)} residuos -> {sorted(resnums)}")
+        print(f"  {name}: {len(resnums)} residues -> {sorted(resnums)}")
 
     protein_names = list(residues_by_protein.keys())
     name1 = next(n for n in protein_names if n.lower().startswith(STRUCT1_ID))
@@ -241,14 +244,14 @@ def main():
 
     mhc_chain1 = find_mhc_chain(STRUCT1_ID, struct1_path, MHC_ONLY_DIR)
     mhc_chain2 = find_mhc_chain(STRUCT2_ID, struct2_path, MHC_ONLY_DIR)
-    print(f"Cadeia MHC no 5_mhc_complex: {STRUCT1_ID}={mhc_chain1}, {STRUCT2_ID}={mhc_chain2}")
+    print(f"MHC chain in the 5_mhc_complex: {STRUCT1_ID}={mhc_chain1}, {STRUCT2_ID}={mhc_chain2}")
 
     mapped_class1 = get_mapped_class(STRUCT1_ID, STEP9_ANNOTATIONS_CSV)
     mapped_class2 = get_mapped_class(STRUCT2_ID, STEP9_ANNOTATIONS_CSV)
     struct1_color = COLOR_CLASS.get(mapped_class1, FALLBACK_COLOR)
     struct2_color = COLOR_CLASS.get(mapped_class2, FALLBACK_COLOR)
-    print(f"Cor {STRUCT1_ID} -> mapped_class={mapped_class1} -> {struct1_color}")
-    print(f"Cor {STRUCT2_ID} -> mapped_class={mapped_class2} -> {struct2_color}")
+    print(f"Color {STRUCT1_ID} -> mapped_class={mapped_class1} -> {struct1_color}")
+    print(f"Color {STRUCT2_ID} -> mapped_class={mapped_class2} -> {struct2_color}")
 
     run(session, f"open {struct1_path}")  # noqa: F821
     run(session, f"open {struct2_path}")  # noqa: F821
@@ -289,11 +292,11 @@ def main():
     binder_specs = [f"#{n}/{c}" for n, chains in ((1, binder_chains1), (2, binder_chains2)) for c in chains]
     if binder_specs:
         binder_spec = " ".join(binder_specs)
-        print(f"Binder detectado: {binder_spec} (SHOW_BINDER={SHOW_BINDER})")
+        print(f"Binder detected: {binder_spec} (SHOW_BINDER={SHOW_BINDER})")
         if not SHOW_BINDER:
             run(session, f"hide {binder_spec} cartoons")
     else:
-        print("Nenhum binder detectado nesse par.")
+        print("No binder detected in this pair.")
 
     spec1 = resnums_to_spec(1, mhc_chain1, residues_by_protein[name1])
     spec2 = resnums_to_spec(2, mhc_chain2, residues_by_protein[name2])
@@ -323,7 +326,7 @@ def main():
         f"save {RENDER_DIR}/{RENDER_NAME}.png "
         f"width {SAVE_WIDTH} height {SAVE_HEIGHT} supersample {SAVE_SUPERSAMPLE}",
     )
-    print(f"Salvo em {RENDER_DIR}/{RENDER_NAME}.png")
+    print(f"Saved to {RENDER_DIR}/{RENDER_NAME}.png")
 
     run(session, "close session")
 

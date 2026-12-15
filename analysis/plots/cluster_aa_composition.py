@@ -29,9 +29,9 @@ from scipy.spatial.distance import pdist, squareform
 from scipy.cluster.hierarchy import linkage, dendrogram
 import matplotlib.pyplot as plt
 
-# NOVO: fonte base padronizada com os violin/scatter plots da v6 (decisao do
-# usuario, 2026-09-09) -- este script tinha fontsize so no clustermap (13,
-# 11, 12, mix inconsistente) e nada no dendrograma simples (default 10pt).
+# NEW: base font standardized with the v6 violin/scatter plots (user
+# decision, 2026-09-09) -- this script only had fontsize on the clustermap (13,
+# 11, 12, inconsistent mix) and nothing on the simple dendrogram (default 10pt).
 BASE_FONT_SIZE = 14
 
 # Same AA order/classification used in plot_aa_heatmap.py (classic
@@ -123,13 +123,13 @@ def plot_dendrogram(dist_condensed, labels, method, output_path, title):
 
 def plot_distance_clustermap(dist_square_df, Z, output_path, title):
     """
-    Heatmap da matriz de distancia (classes x classes, simetrica) com
-    dendrograma nas duas bordas (linhas e colunas), usando o mesmo Z --
-    mesmo padrao de version3_09-07-2026/pmhcxgraph/.../create_heatmaps.py
-    (row_linkage == col_linkage para matriz simetrica).
+    Heatmap of the distance matrix (classes x classes, symmetric) with
+    a dendrogram on both edges (rows and columns), using the same Z --
+    same pattern as version3_09-07-2026/pmhcxgraph/.../create_heatmaps.py
+    (row_linkage == col_linkage for a symmetric matrix).
 
-    Isso e distinto do heatmap de composicao de AA (plot_heatmap.py): aqui
-    o valor de cada celula e distancia entre um par de classes, nao %AA.
+    This is distinct from the AA composition heatmap (plot_heatmap.py): here
+    the value of each cell is the distance between a pair of classes, not %AA.
     """
     grid = sns.clustermap(
         dist_square_df,

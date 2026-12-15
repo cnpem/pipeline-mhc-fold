@@ -51,12 +51,12 @@ from matplotlib.offsetbox import AnchoredOffsetbox, DrawingArea, HPacker, TextAr
 
 # ── Estilo global (Nature-style, igual ao violin.py / visualize-v3.py) ───────
 
-BASE_FONT_SIZE = 14  # NOVO: aumentado de 9 -> 12 -> 14 (decisao do usuario, 2026-09-09)
+BASE_FONT_SIZE = 14  # NEW: increased from 9 -> 12 -> 14 (user decision, 2026-09-09)
 
 
 def apply_nature_style(base_font_size=BASE_FONT_SIZE):
-    # NOVO: rcParams alinhados a plot_scatter_universal.py (ver CLAUDE.md,
-    # "Convenção visual única para todo plot...").
+    # NEW: rcParams aligned with plot_scatter_universal.py (see CLAUDE.md,
+    # "Single visual convention for every plot...").
     plt.rcParams.update({
         "figure.dpi": 120,
         "savefig.dpi": 300,
@@ -91,8 +91,8 @@ def apply_nature_style(base_font_size=BASE_FONT_SIZE):
     })
 
 
-# NOVO: legenda manual via offsetbox, mesma técnica de plot_scatter_universal.py
-# (quadrados de cor, sem moldura).
+# NEW: manual legend via offsetbox, same technique as plot_scatter_universal.py
+# (color squares, no frame).
 def build_manual_legend(ax, sections, swatch_size=11, font_size=None, item_sep=5,
                          loc="upper left", bbox_to_anchor=(1.02, 1.0)):
     fontsize = font_size or plt.rcParams["font.size"]
@@ -146,10 +146,10 @@ def parse_args():
         help="Skip generating the interactive HTML (Plotly).")
     parser.add_argument("--no-static", action="store_true",
         help="Skip generating static files (PNG/PDF).")
-    # NOVO: exclusão de outliers confirmados manualmente (mesmo padrão de violin.py)
+    # NEW: exclusion of manually confirmed outliers (same pattern as violin.py)
     parser.add_argument("--exclude_ids", default=None,
         help="Comma-separated pdb_id list to drop before analyses/plots.")
-    # NOVO: exclusão de classes inteiras (mesmo padrão de violin.py)
+    # NEW: exclusion of entire classes (same pattern as violin.py)
     parser.add_argument("--exclude_class", default=None,
         help="Comma-separated mapped_class list to drop before analyses/plots (e.g. 'CD SC,CD chimera').")
     return parser.parse_args()
@@ -157,8 +157,8 @@ def parse_args():
 
 # ── Palettes (same as the scatter script, for visual consistency) ──────────
 
-# NOVO: paleta alinhada a plot_scatter_universal.py::COLOR_CLASS (chave é
-# "OMCP", não "CD chimera" -- ver CLAUDE.md).
+# NEW: palette aligned with plot_scatter_universal.py::COLOR_CLASS (the key is
+# "OMCP", not "CD chimera" -- see CLAUDE.md).
 COLOR_CLASS = {
     "HLA Class Ia":     "#2878C8",
     "HLA Class Ib":     "#6BAEE0",
@@ -180,9 +180,9 @@ COLOR_CLASS = {
 }
 FALLBACK_COLOR = "#888888"
 
-# NOVO: ordem canônica de classe/família MHC (ver CLAUDE.md, "Convenção
-# visual única para todo plot..."). Substitui o ORDERED_CLASSES antigo
-# (mesma lista mas com MR1/MR1 SC trocados de posição).
+# NEW: canonical MHC class/family order (see CLAUDE.md, "Single visual
+# convention for every plot..."). Replaces the old ORDERED_CLASSES
+# (same list but with MR1/MR1 SC swapped in position).
 CLASS_ORDER_CANONICAL = [
     "HLA Class Ia", "HLA Class Ia SC",
     "HLA Class Ib",
@@ -219,10 +219,10 @@ SOURCE_STYLE = {
     "AFDB": ("^", "triangle-up", "AFDB"),
 }
 
-# NOVO: derivada de CLASS_ORDER_CANONICAL (invertida -- violino horizontal
-# desenha da base pro topo, ver CLAUDE.md). Preenchimento e cor solida opaca
-# da classe (COLOR_CLASS) com borda preta, igual ao PNG de referência de
-# helices/legacy_dssp/plots/output/ (ver CLAUDE.md, "Estilo de violin plot").
+# NEW: derived from CLASS_ORDER_CANONICAL (reversed -- horizontal violin
+# draws from bottom to top, see CLAUDE.md). Fill is the solid opaque color
+# of the class (COLOR_CLASS) with a black border, matching the reference
+# PNG in helices/legacy_dssp/plots/output/ (see CLAUDE.md, "Violin plot style").
 ORDERED_CLASSES = list(reversed(CLASS_ORDER_CANONICAL))
 
 
@@ -357,8 +357,8 @@ def compute_fill_metrics(merged: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-# NOVO: ordem canonica e paleta por proteina (gene_name), copiadas de
-# mhc_groove_cavity_characterization.py (decisao do usuario, 2026-11-19).
+# NEW: canonical order and palette by protein (gene_name), copied from
+# mhc_groove_cavity_characterization.py (user decision, 2026-11-19).
 GENE_ORDER_CANONICAL = [
     "HLA-A", "HLA-B", "HLA-C", "HLA-E", "HLA-F", "HLA-G",
     "MR1", "CD1a", "CD1b", "CD1c", "CD1d", "CD1e",
@@ -378,8 +378,8 @@ def order_genes_canonical(genes) -> list:
 
 
 def build_gene_palette(genes_ordered: list) -> dict:
-    # tab20 igual ao de mhc_groove_cavity_characterization.py; ULBP/CD1e (ausentes
-    # nos plots de cavidade vazia) recebem cores extras de tab20b pra nao deslocar as demais.
+    # tab20 same as mhc_groove_cavity_characterization.py; ULBP/CD1e (absent
+    # from the empty-cavity plots) get extra colors from tab20b so as not to shift the others.
     genes = [g for g in genes_ordered if g != "unknown"]
     extras = [g for g in genes if g in ("ULBP", "CD1e")] if len(genes) > 20 else []
     main = [g for g in genes if g not in extras]
@@ -401,10 +401,10 @@ def _grouping(df, sub_for_order, by):
 
 # ── Plots ──────────────────────────────────────────────────────────────────
 
-# NOVO: figura quadrada + bbox de eixos com espaço reservado pra legenda à
-# direita, mesmo layout de plot_scatter_universal.py.
+# NEW: square figure + axes bbox with space reserved for the legend on the
+# right, same layout as plot_scatter_universal.py.
 FIG_W = 7
-FIG_H = 5.42  # NOVO: reduzido de 6.25 pra bater a altura dos violin plots (decisao do usuario, 2026-09-09)
+FIG_H = 5.42  # NEW: reduced from 6.25 to match the height of the violin plots (user decision, 2026-09-09)
 AXES_BBOX_LEGEND_OUT = (0.07, 0.13, 0.64, 0.82)
 
 
@@ -438,14 +438,14 @@ def plot_scatter_only_vs_all(df: pd.DataFrame, output_prefix: str, static=True, 
                 label="y = x (no filling)")
         ax.set_xlabel("empty groove volume — mhc_only (Å³)")
         ax.set_ylabel("occupied groove volume — mhc_all (Å³)")
-        # NOVO: título loc="left", mesmo padrão de plot_scatter_universal.py.
+        # NEW: title loc="left", same pattern as plot_scatter_universal.py.
         ax.set_title("Groove filling: mhc_only vs mhc_all", pad=10, loc="left")
         ax.set_xlim(0, max_vol)
         ax.set_ylim(0, max_vol)
 
         legend_entries = [
             {
-                "label": c,  # NOVO: removido "(n=...)" da legenda (decisao do usuario, 2026-09-09)
+                "label": c,  # NEW: removed "(n=...)" from the legend (user decision, 2026-09-09)
                 "fill": palette.get(c, FALLBACK_COLOR),
                 "edge": palette.get(c, FALLBACK_COLOR),
             }
@@ -457,7 +457,7 @@ def plot_scatter_only_vs_all(df: pd.DataFrame, output_prefix: str, static=True, 
         sources_present = df["source"].unique()
         legend_source = []
         if by == "gene" and len(sources_present) < 2:
-            sources_present = []  # NOVO: legenda Source so quando ha mais de uma fonte (evita colisao com a legenda longa de proteinas)
+            sources_present = []  # NEW: Source legend only when there is more than one source (avoids collision with the long protein legend)
         for src, (mmarker, _, label) in SOURCE_STYLE.items():
             if src not in sources_present:
                 continue
@@ -468,7 +468,7 @@ def plot_scatter_only_vs_all(df: pd.DataFrame, output_prefix: str, static=True, 
                 h = mlines.Line2D([], [], color="#555555", marker=mmarker, linestyle="None",
                                    markersize=6, label=label)
             legend_source.append(h)
-        # NOVO: sem moldura (legend.frameon=False via rcParams), mesmo estilo do universal.
+        # NEW: no frame (legend.frameon=False via rcParams), same style as the universal script.
         if legend_source:
             leg2 = ax.legend(handles=legend_source, bbox_to_anchor=(1.02, 0.0), loc="lower left",
                               fontsize=8, title="Source", title_fontsize=8)
@@ -525,8 +525,8 @@ def plot_scatter_only_vs_all(df: pd.DataFrame, output_prefix: str, static=True, 
 def plot_fill_ratio_violin(df: pd.DataFrame, output_prefix: str, static=True, html=True, by="class"):
     """Violin plot of fill_ratio by class (static via matplotlib, interactive via Plotly)."""
     sub = df.dropna(subset=["fill_ratio"])
-    # NOVO: mesma ordem fixa/biologica de helices/legacy_dssp/plots/violin.py (so as classes
-    # presentes no dataset, na ordem de ORDERED_CLASSES), em vez de por frequencia.
+    # NEW: same fixed/biological order as helices/legacy_dssp/plots/violin.py (only the
+    # classes present in the dataset, in ORDERED_CLASSES order), instead of by frequency.
     if by == "gene":
         group_col, palette, classes_ordered, _, ylab, name_suffix = _grouping(df, sub, by)
     else:
@@ -537,15 +537,15 @@ def plot_fill_ratio_violin(df: pd.DataFrame, output_prefix: str, static=True, ht
         return
 
     if static:
-        # NOVO: violin horizontal (classe no eixo Y, valor no eixo X), mesmo
-        # padrao de helices/legacy_dssp/plots/violin.py::plot_generic_violin/draw_violin.
-        # NOVO: piso de altura levantado de 4.5 -> 5.04 -> 5.36 (== altura
-        # dos violin plots de helice em helices/current/violins/, 13
-        # classes: 0.32*13+1.2) para que completo e excl1 saiam com a mesma
-        # altura entre si E consistente com os demais grupos de violin plot
-        # do projeto -- decisao do usuario, 2026-09-09.
+        # NEW: horizontal violin (class on the Y axis, value on the X axis), same
+        # pattern as helices/legacy_dssp/plots/violin.py::plot_generic_violin/draw_violin.
+        # NEW: height floor raised from 4.5 -> 5.04 -> 5.36 (== height
+        # of the helix violin plots in helices/current/violins/, 13
+        # classes: 0.32*13+1.2) so that the full and excl1 versions come out with the same
+        # height as each other AND consistent with the other violin plot
+        # groups of the project -- user decision, 2026-09-09.
         fig_height = max(5.36, 0.32 * len(classes_ordered) + 1.2)
-        fig, ax = plt.subplots(figsize=(5.5, fig_height))  # NOVO: largura reduzida de 7 (decisao do usuario, 2026-09-09)
+        fig, ax = plt.subplots(figsize=(5.5, fig_height))  # NEW: width reduced from 7 (user decision, 2026-09-09)
         positions = range(len(classes_ordered))
         for pos, cls in zip(positions, classes_ordered):
             vals = sub.loc[sub[group_col] == cls, "fill_ratio"].values
@@ -561,7 +561,7 @@ def plot_fill_ratio_violin(df: pd.DataFrame, output_prefix: str, static=True, ht
                 if key in vp:
                     vp[key].set_color("black")
                     vp[key].set_linewidth(1.0)
-            # NOVO: tracos pontilhados de Q1/Q3, mesmo padrao de draw_violin (violin_universal.py).
+            # NEW: dotted Q1/Q3 tick marks, same pattern as draw_violin (violin_universal.py).
             if len(vals) >= 2:
                 q1, q3 = np.percentile(vals, [25, 75])
                 for q in (q1, q3):
@@ -572,7 +572,7 @@ def plot_fill_ratio_violin(df: pd.DataFrame, output_prefix: str, static=True, ht
         ax.set_yticks(list(positions))
         ax.set_yticklabels(classes_ordered, fontsize=BASE_FONT_SIZE - 1)
         ax.set_ylabel(ylab, fontsize=BASE_FONT_SIZE + 1)
-        ax.set_xlabel("Residual cavity ratio", fontsize=BASE_FONT_SIZE + 1)  # NOVO: renomeado (decisao do usuario, 2026-09-09)
+        ax.set_xlabel("Residual cavity ratio", fontsize=BASE_FONT_SIZE + 1)  # NEW: renamed (user decision, 2026-09-09)
         ax.axvline(1.0, color="#aaaaaa", lw=1, ls="--")
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
@@ -615,7 +615,7 @@ def plot_fill_ratio_violin(df: pd.DataFrame, output_prefix: str, static=True, ht
             ))
         fig.add_hline(y=1.0, line_dash="dash", line_color="#aaaaaa", line_width=0.8)
         fig.update_layout(
-            title="Residual cavity ratio",  # NOVO: renomeado (decisao do usuario, 2026-09-09)
+            title="Residual cavity ratio",  # NEW: renamed (user decision, 2026-09-09)
             yaxis_title="Residual cavity ratio",
             violinmode="group",
             violingap=0.05,
@@ -779,7 +779,7 @@ def main():
             print(f"Error: file not found for {label}: {path}", file=sys.stderr)
             sys.exit(1)
 
-    # NOVO: garante que a pasta de saída (ex: output/) exista
+    # NEW: ensures the output folder (e.g.: output/) exists
     output_dir = Path(args.output_prefix).parent
     if str(output_dir) not in ("", "."):
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -842,8 +842,8 @@ def main():
     merged_all = pd.concat(frames, ignore_index=True)
     df = compute_fill_metrics(merged_all)
 
-    # NOVO: exclusão de outliers confirmados manualmente (ver
-    # helices/helix_outlier_excluded_pdbs.csv no CLAUDE.md)
+    # NEW: exclusion of manually confirmed outliers (see
+    # helices/helix_outlier_excluded_pdbs.csv in CLAUDE.md)
     if args.exclude_ids:
         ids_to_drop = {i.strip().upper() for i in args.exclude_ids.split(",")}
         mask = df["pdb_id"].isin(ids_to_drop)
@@ -851,7 +851,7 @@ def main():
             print(f"Excluding {mask.sum()} row(s) matching --exclude_ids: {sorted(ids_to_drop & set(df.loc[mask, 'pdb_id']))}")
         df = df[~mask]
 
-    # NOVO: exclusão de classes inteiras (decisão do supervisor, ver CLAUDE.md)
+    # NEW: exclusion of entire classes (supervisor decision, see CLAUDE.md)
     if args.exclude_class:
         classes_to_drop = {c.strip() for c in args.exclude_class.split(",")}
         mask = df["mapped_class"].isin(classes_to_drop)
@@ -876,7 +876,7 @@ def main():
                                   static=not args.no_static, html=not args.no_html)
         plot_fill_ratio_violin(df, args.output_prefix,
                                 static=not args.no_static, html=not args.no_html)
-        # NOVO: versoes por proteina (gene_name)
+        # NEW: versions by protein (gene_name)
         plot_scatter_only_vs_all(df, args.output_prefix,
                                   static=not args.no_static, html=not args.no_html, by="gene")
         plot_fill_ratio_violin(df, args.output_prefix,

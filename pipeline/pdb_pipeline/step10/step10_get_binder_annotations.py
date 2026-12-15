@@ -16,17 +16,17 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # CONFIGURATION
 # =========================
 
-# NOVO: BASE_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: BASE_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 BASE_DIR = os.environ.get(
     "PIPELINE_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 )
 
-INPUT_CSV        = f"{BASE_DIR}/step9/pdb/modified_pdbs/step9_binders.csv" #Modificar apartir da segunda rodada de rerodar step9
+INPUT_CSV        = f"{BASE_DIR}/step9/pdb/modified_pdbs/step9_binders.csv" #Update from the second run of rerunning step9 onward
 #INPUT_CSV        = f"{BASE_DIR}/step7/pdb/summaries/step7_binders.csv"
 CHAIN_MAP_CSV    = f"{BASE_DIR}/step5/pdb/chain_map.csv"
 OUTPUT_CSV       = f"{BASE_DIR}/step10/binders_annotations_merged.csv"
 ERROR_CSV        = f"{BASE_DIR}/step10/binders_annotations_errors.csv"
-# NOVO: saida separada com todas as entradas cuja anotacao final foi identificada como B2M
+# NEW: separate output with all entries whose final annotation was identified as B2M
 B2M_CSV          = f"{BASE_DIR}/step10/binders_annotations_b2m.csv"
 
 LOG_FILE         = f"{BASE_DIR}/step10/binders_annotations.log"
@@ -499,12 +499,12 @@ def main():
             results_df.to_csv(OUTPUT_CSV, index=False)
 
         # -----------------------------------
-        # NOVO: SEPARAR ENTRADAS CLASSIFICADAS COMO B2M
+        # NEW: SEPARATE ENTRIES CLASSIFIED AS B2M
         # -----------------------------------
-        # Verifica gene_name, classification e uniprot_name (case-insensitive),
-        # cobrindo tanto o caso normal (gene_name == "B2M") quanto o caso vindo
-        # do GO fallback, onde "classification"/"uniprot_name" costuma trazer a
-        # descricao completa "Beta-2-microglobulin" em vez do simbolo do gene.
+        # Checks gene_name, classification and uniprot_name (case-insensitive),
+        # covering both the normal case (gene_name == "B2M") and the case coming
+        # from the GO fallback, where "classification"/"uniprot_name" usually brings
+        # the full description "Beta-2-microglobulin" instead of the gene symbol.
         if not results_df.empty:
             b2m_pattern = re.compile(r"(^b2m$|beta-2-microglobulin)", re.IGNORECASE)
 

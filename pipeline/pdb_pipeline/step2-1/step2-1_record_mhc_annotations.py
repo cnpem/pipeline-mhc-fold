@@ -22,7 +22,7 @@ import requests
 # Configuration
 # =========================
 
-# NOVO: PIPELINE_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: PIPELINE_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 PIPELINE_DIR = Path(os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent)))
 FILTER_DIR = PIPELINE_DIR
 
@@ -298,7 +298,7 @@ def annotate_pdb_row(row: dict, index: int, total: int, logger: logging.Logger) 
     logger.info(f"[{index}/{total}] [PDB] {pdb_id}:{chain_id}")
 
     if target_length <= 0:
-        # NOVO: incluído res_start/res_end no registro de erro
+        # NEW: included res_start/res_end in the error record
         errors.append({"pdb_id": pdb_id, "chain": chain_id, 
                        "res_start": tstart, "res_end": tend,
                        "error": "invalid residue range"})
@@ -307,7 +307,7 @@ def annotate_pdb_row(row: dict, index: int, total: int, logger: logging.Logger) 
     mappings = get_sifts_mapping(pdb_id, logger)
 
     if not mappings:
-         # NOVO: incluído res_start/res_end no registro de erro
+         # NEW: included res_start/res_end in the error record
         errors.append({"pdb_id": pdb_id, "chain": chain_id, 
                        "res_start": tstart, "res_end": tend,
                        "target_length": target_length,
@@ -332,7 +332,7 @@ def annotate_pdb_row(row: dict, index: int, total: int, logger: logging.Logger) 
             meta = get_uniprot_metadata(uniprot_id, logger)
 
             if meta is None:
-                # NOVO: incluído res_start/res_end no registro de erro
+                # NEW: included res_start/res_end in the error record
                 errors.append({
                     "pdb_id": pdb_id,
                     "chain": chain_id,
@@ -367,7 +367,7 @@ def annotate_pdb_row(row: dict, index: int, total: int, logger: logging.Logger) 
             record["possibly_chimeric"] = "yes"
 
     if not records:
-        # NOVO: incluído res_start/res_end no registro de erro
+        # NEW: included res_start/res_end in the error record
         errors.append({"pdb_id": pdb_id, "chain": chain_id, 
                        "res_start": tstart, "res_end": tend,
                        "target_length": target_length,
@@ -414,7 +414,7 @@ def annotate_afdb_row(row: dict, index: int, total: int, logger: logging.Logger)
     return records, errors
 
 
-# NOVO: função agora recebe all_errors para poder anexar as cadeias com erro
+# NEW: function now receives all_errors so it can append the chains with error
 def write_pdb_edited_template_if_missing(annotation_csv: Path, all_errors: List[dict]) -> None:
     edited_csv = annotation_csv.with_name("pdb_mhc_annotations_edited.csv")
 
@@ -423,16 +423,16 @@ def write_pdb_edited_template_if_missing(annotation_csv: Path, all_errors: List[
 
     df = pd.read_csv(annotation_csv)
 
-    # NOVO: monta linhas de erro só com pdb_id/chain/res_start/res_end preenchidos,
-    # resto vazio, e anexa ao final do template editável.
+    # NEW: builds error rows with only pdb_id/chain/res_start/res_end filled in,
+    # the rest empty, and appends them to the end of the editable template.
     error_rows = pd.DataFrame([
         {
             "pdb_id": err["pdb_id"],
             "chain": err["chain"],
             "res_start": err.get("res_start", ""),
             "res_end": err.get("res_end", ""),
-            "target_length": err.get("target_length", ""),   # NOVO
-            "uniprot_id": err.get("uniprot_id", ""),          # NOVO
+            "target_length": err.get("target_length", ""),   # NEW
+            "uniprot_id": err.get("uniprot_id", ""),          # NEW
         }
         for err in all_errors
     ])
@@ -476,7 +476,7 @@ def annotate_database(database: str) -> None:
     pd.DataFrame(all_errors, columns=["pdb_id", "chain", "error"]).to_csv(err_csv, index=False)
 
     if database == "pdb":
-            # NOVO: passa all_errors para anexar as cadeias sem anotação
+            # NEW: passes all_errors to append the chains with no annotation
         write_pdb_edited_template_if_missing(ann_csv, all_errors)
 
     logger.info(f"[CSV] {ann_csv}")

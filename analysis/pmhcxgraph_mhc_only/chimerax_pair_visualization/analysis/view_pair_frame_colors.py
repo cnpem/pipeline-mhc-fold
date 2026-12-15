@@ -1,21 +1,20 @@
 """
-ChimeraX script (ANALISE): visualiza os contatos do grafo pairwise
-MHCXGraph entre duas estruturas, sobre as respectivas estruturas completas
-(5_mhc_complex) -- mas em vez de destacar tudo com a mesma cor (como
-view_pair_contacts.py), aqui cada combinacao (componente, frame) que passa
-no filtro MIN_COMP/MIN_FRAME recebe uma COR DIFERENTE, pra visualizar de
-onde vem cada contato.
+ChimeraX script (ANALYSIS): visualizes the contacts of the MHCXGraph
+pairwise graph between two structures, over their respective complete
+structures (5_mhc_complex) -- but instead of highlighting everything with
+the same color (like view_pair_contacts.py), here each (component, frame)
+combination that passes the MIN_COMP/MIN_FRAME filter gets a DIFFERENT
+COLOR, to visualize where each contact comes from.
 
-Como rodar:
+How to run:
   ChimeraX --script view_pair_frame_colors.py
-  (ou dentro do ChimeraX: open view_pair_frame_colors.py)
+  (or inside ChimeraX: open view_pair_frame_colors.py)
 
-Script separado (nao e o mesmo que view_pair_contacts.py, que fica na pasta
-acima) porque o objetivo aqui e analise por componente/frame, nao so
-visualizacao dos contatos conservados. Funcoes auxiliares duplicadas de
-proposito (convencao do projeto: scripts de analise nao importam uns dos
-outros).
-"""
+Separate script (not the same as view_pair_contacts.py, in the folder
+above) because the goal here is per-component/frame analysis, not just
+visualization of the conserved contacts. Helper functions duplicated on
+purpose (project convention: analysis scripts do not import from each
+other)."""
 
 import csv
 import json
@@ -25,30 +24,32 @@ from chimerax.core.commands import run
 
 # ============================== CONFIG ==================================
 
-MHC_COMPLEX_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex"
-MHC_ONLY_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only"
-STEP9_ANNOTATIONS_CSV = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv"
+MHC_COMPLEX_DIR = os.environ.get("MHC_COMPLEX_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex")
+MHC_ONLY_DIR = os.environ.get("MHC_ONLY_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only")
+STEP9_ANNOTATIONS_CSV = os.environ.get("STEP9_ANNOTATIONS_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv")
 
 STRUCT1_ID = "24st"
 STRUCT2_ID = "4pja"
 
+PMHCXGRAPH_DIR = os.environ.get("PMHCXGRAPH_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/")
+
 GRAPH_JSON = (
-    "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/"
+    PMHCXGRAPH_DIR +
     "output-pairwise-representatives/PAIRWISE/24ST_HLA-B_vs_4PJA_MR1/"
     "graph_representatives-pairwise_24ST_HLA-B_4PJA_MR1.json"
 )
 
-# filtro generico comp > MIN_COMP e frame > MIN_FRAME (0-based, igual ao
-# json) -- cada (comp, frame) que sobra vira um grupo com cor propria.
+# generic filter comp > MIN_COMP and frame > MIN_FRAME (0-based, same as
+# the json) -- each (comp, frame) left over becomes a group with its own color.
 MIN_COMP = 0
 MIN_FRAME = 0
 
-# Cadeia da MHC no mhc_only/json (sempre "A" nesse dataset) -- fallback se
-# find_mhc_chain nao achar o mhc_only ou nao bater com nenhuma cadeia.
+# MHC chain in the mhc_only/json (always "A" in this dataset) -- fallback if
+# find_mhc_chain does not find the mhc_only or does not match any chain.
 MHC_CHAIN = "A"
 
-CARTOON_TRANSPARENCY_BG_PCT = 85  # residuos NAO destacados
-CARTOON_TRANSPARENCY_HIGHLIGHT_PCT = 0  # residuos destacados (qualquer grupo)
+CARTOON_TRANSPARENCY_BG_PCT = 85  # residues NOT highlighted
+CARTOON_TRANSPARENCY_HIGHLIGHT_PCT = 0  # highlighted residues (any group)
 
 LIGAND_COLOR = "grey"
 LIGAND_ATOM_RADIUS_OFFSET = -0.5
@@ -57,8 +58,8 @@ LIGAND_MAX_RESIDUES = 30
 
 SHOW_BINDER = True
 
-# cores fixas por mapped_class, mesma paleta de COLOR_CLASS do projeto (ver
-# plot_scatter_universal.py) -- usada so pro cartoon base de cada estrutura.
+# fixed colors per mapped_class, same COLOR_CLASS palette as the project (see
+# plot_scatter_universal.py) -- used only for each structure's base cartoon.
 COLOR_CLASS = {
     "HLA Class Ia":     "#2878C8",
     "HLA Class Ib":     "#6BAEE0",
@@ -80,8 +81,8 @@ COLOR_CLASS = {
 }
 FALLBACK_COLOR = "#888888"
 
-# paleta qualitativa pros grupos (comp, frame) -- Okabe-Ito (colorblind-safe)
-# + Category10, ciclica se tiver mais grupos que cores.
+# qualitative palette for the (comp, frame) groups -- Okabe-Ito (colorblind-safe)
+# + Category10, cycles if there are more groups than colors.
 FRAME_COLOR_PALETTE = [
     "#E69F00", "#56B4E9", "#009E73", "#D55E00", "#CC79A7",
     "#0072B2", "#F0E442", "#999999",
@@ -98,8 +99,8 @@ SAVE_WIDTH = 4000
 SAVE_HEIGHT = 3200
 SAVE_SUPERSAMPLE = 4
 
-# mesma orientacao usada em view_pair_contacts.py (decisao do usuario:
-# todos os pares usam essa mesma referencia por enquanto)
+# same orientation used in view_pair_contacts.py (user decision:
+# all pairs use this same reference for now)
 SAVED_VIEWS = {
     "1T7V_1W0V": (
         "0.95664,0.2843,0.063278,9.9418,"
@@ -127,9 +128,9 @@ def load_ca_residues(pdb_path, chain=None):
 
 
 def find_mhc_chain(struct_id, mhc_complex_path, mhc_only_dir, default=MHC_CHAIN):
-    """Ver nota em view_pair_contacts.py: NAO usar a coluna 'chain' do csv
-    (nao confiavel, ex: 24ST). Aqui por identidade de sequencia contra o
-    mhc_only (sempre cadeia A)."""
+    """See note in view_pair_contacts.py: do NOT use the 'chain' column of the csv
+    (not reliable, e.g.: 24ST). Here by sequence identity against the
+    mhc_only (always chain A)."""
     mhc_only_path = os.path.join(mhc_only_dir, f"{struct_id}_mhc_groove.pdb")
     if not os.path.exists(mhc_only_path):
         return default
@@ -184,8 +185,8 @@ def get_mapped_class(struct_id, csv_path):
 
 
 def load_comp_frame_groups(graph_json_path, min_comp, min_frame):
-    """Le o grafo pairwise e retorna {(comp, frame): {protein_name:
-    set(resnum)}} pra cada combinacao que passa em comp > min_comp e
+    """Reads the pairwise graph and returns {(comp, frame): {protein_name:
+    set(resnum)}} for each combination that passes comp > min_comp and
     frame > min_frame."""
     with open(graph_json_path) as f:
         data = json.load(f)
@@ -224,12 +225,12 @@ def resnums_to_spec(model_num, chain, resnums):
 
 def main():
     groups = load_comp_frame_groups(GRAPH_JSON, MIN_COMP, MIN_FRAME)
-    print(f"Grupos (comp>{MIN_COMP}, frame>{MIN_FRAME}): {sorted(groups.keys())}")
+    print(f"Groups (comp>{MIN_COMP}, frame>{MIN_FRAME}): {sorted(groups.keys())}")
     if not groups:
         print(
-            "AVISO: nenhum (comp, frame) passou no filtro -- confira "
-            "MIN_COMP/MIN_FRAME contra os comps/frames que existem de fato "
-            "nesse GRAPH_JSON (ver print acima, ou inspecionar o json)."
+            "WARNING: no (comp, frame) passed the filter -- check "
+            "MIN_COMP/MIN_FRAME against the comps/frames that actually exist "
+            "in this GRAPH_JSON (see the print above, or inspect the json)."
         )
 
     struct1_path = f"{MHC_COMPLEX_DIR}/{STRUCT1_ID}_mhc_complex.pdb"
@@ -237,16 +238,16 @@ def main():
 
     mhc_chain1 = find_mhc_chain(STRUCT1_ID, struct1_path, MHC_ONLY_DIR)
     mhc_chain2 = find_mhc_chain(STRUCT2_ID, struct2_path, MHC_ONLY_DIR)
-    print(f"Cadeia MHC no 5_mhc_complex: {STRUCT1_ID}={mhc_chain1}, {STRUCT2_ID}={mhc_chain2}")
+    print(f"MHC chain in the 5_mhc_complex: {STRUCT1_ID}={mhc_chain1}, {STRUCT2_ID}={mhc_chain2}")
 
     mapped_class1 = get_mapped_class(STRUCT1_ID, STEP9_ANNOTATIONS_CSV)
     mapped_class2 = get_mapped_class(STRUCT2_ID, STEP9_ANNOTATIONS_CSV)
     struct1_color = COLOR_CLASS.get(mapped_class1, FALLBACK_COLOR)
     struct2_color = COLOR_CLASS.get(mapped_class2, FALLBACK_COLOR)
-    print(f"Cor base {STRUCT1_ID} -> mapped_class={mapped_class1} -> {struct1_color}")
-    print(f"Cor base {STRUCT2_ID} -> mapped_class={mapped_class2} -> {struct2_color}")
+    print(f"Base color {STRUCT1_ID} -> mapped_class={mapped_class1} -> {struct1_color}")
+    print(f"Base color {STRUCT2_ID} -> mapped_class={mapped_class2} -> {struct2_color}")
 
-    run(session, f"open {struct1_path}")  # noqa: F821 -- session e global do ChimeraX
+    run(session, f"open {struct1_path}")  # noqa: F821 -- session is a ChimeraX global
     run(session, f"open {struct2_path}")  # noqa: F821
 
     model1, model2 = "#1", "#2"
@@ -268,7 +269,7 @@ def main():
 
     run(session, f"hide {model1} {model2} atoms")
 
-    # ligante
+    # ligand
     lig_chain1 = find_ligand_chain(struct1_path, mhc_chain1)
     lig_chain2 = find_ligand_chain(struct2_path, mhc_chain2)
     for model_num, lig_chain in ((1, lig_chain1), (2, lig_chain2)):
@@ -287,16 +288,16 @@ def main():
     binder_specs = [f"#{n}/{c}" for n, chains in ((1, binder_chains1), (2, binder_chains2)) for c in chains]
     if binder_specs:
         binder_spec = " ".join(binder_specs)
-        print(f"Binder detectado: {binder_spec} (SHOW_BINDER={SHOW_BINDER})")
+        print(f"Binder detected: {binder_spec} (SHOW_BINDER={SHOW_BINDER})")
         if not SHOW_BINDER:
             run(session, f"hide {binder_spec} cartoons")
         run(session, f"alias binderon show {binder_spec} cartoons")
         run(session, f"alias binderoff hide {binder_spec} cartoons")
-        print("Digite 'binderon' / 'binderoff' pra mostrar/esconder o binder.")
+        print("Type 'binderon' / 'binderoff' to show/hide the binder.")
     else:
-        print("Nenhum binder detectado nesse par.")
+        print("No binder detected in this pair.")
 
-    # residuos de cada (comp, frame) -- uma cor por grupo
+    # residues of each (comp, frame) -- one color per group
     name_to_model = {}
     protein_names_seen = set()
     for group in groups.values():
@@ -327,13 +328,13 @@ def main():
             run(session, "show sel atoms")
             run(session, "style sel stick")
             run(session, "transparency sel 0 atoms")
-            run(session, f"color sel {color}")  # carbono = cor do grupo (comp,frame)
-            run(session, "color sel byhetero")  # heteroatomos (O/N/S...) mantem cor do elemento
+            run(session, f"color sel {color}")  # carbon = color of the (comp,frame) group
+            run(session, "color sel byhetero")  # heteroatoms (O/N/S...) keep the element color
             run(session, f"label sel residues height {LABEL_HEIGHT}")
 
     run(session, "select clear")
 
-    print("Legenda comp/frame -> cor:")
+    print("Legend comp/frame -> color:")
     for comp_idx, frame_idx, color in legend:
         print(f"  comp{comp_idx} frame{frame_idx} -> {color}")
 
@@ -341,7 +342,7 @@ def main():
     if highlight_spec:
         run(session, f"alias labelson label {highlight_spec} residues height {LABEL_HEIGHT}")
         run(session, f"alias labelsoff ~label {highlight_spec}")
-        print("Digite 'labelson' / 'labelsoff' pra ligar/desligar so a legenda dos residuos destacados.")
+        print("Type 'labelson' / 'labelsoff' to turn on/off only the labels of the highlighted residues.")
 
     os.makedirs(RENDER_DIR, exist_ok=True)
     run(
@@ -349,14 +350,14 @@ def main():
         f"alias savehi save {RENDER_DIR}/$1.png "
         f"width {SAVE_WIDTH} height {SAVE_HEIGHT} supersample {SAVE_SUPERSAMPLE}",
     )
-    print(f"Pronto -- digite 'savehi <nome>' pra salvar em {RENDER_DIR}/<nome>.png")
+    print(f"Ready -- type 'savehi <name>' to save to {RENDER_DIR}/<name>.png")
 
     run(session, "alias getview view matrix")
-    print("Depois de ajustar a orientacao na mao, digite 'getview' -- copia a "
-          "primeira linha ('view matrix camera ...') que aparecer no Log, "
-          "adiciona uma entrada nova em SAVED_VIEWS e aponta ACTIVE_VIEW pra ela.")
+    print("After adjusting the orientation by hand, type 'getview' -- copy the "
+          "first line ('view matrix camera ...') that appears in the Log, "
+          "add a new entry in SAVED_VIEWS and point ACTIVE_VIEW to it.")
 
-    # =========================== ORIENTAÇÃO ==============================
+    # =========================== ORIENTATION ==============================
     saved_matrix = SAVED_VIEWS.get(ACTIVE_VIEW)
     if saved_matrix:
         run(session, f"view matrix camera {saved_matrix}")

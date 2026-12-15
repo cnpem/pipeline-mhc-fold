@@ -1,22 +1,24 @@
-"""Distribuição de mapped_class dos PDBs excluídos na análise de redundância da Giovanna.
+"""Distribution of mapped_class of the PDBs excluded in Giovanna's redundancy analysis.
 
-Fonte dos excluídos: redundancy/removal_index.csv (PDB_ID, redundancy_group) —
-contém só os membros descartados de cada grupo redundante (o representante escolhido
-de cada grupo, listado em representatives.csv, NÃO aparece aqui).
-mapped_class vem de step9_annotations.csv (PIPELINE_DIR do CLAUDE.md).
+Source of the excluded ones: redundancy/removal_index.csv (PDB_ID, redundancy_group) —
+contains only the discarded members of each redundant group (the representative chosen
+for each group, listed in representatives.csv, does NOT appear here).
+mapped_class comes from step9_annotations.csv (PIPELINE_DIR from CLAUDE.md).
 """
 
 import argparse
+import os
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
-STEP9_ANNOTATIONS = (
-    "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv"
+STEP9_ANNOTATIONS = os.environ.get(
+    "STEP9_ANNOTATIONS_CSV",
+    "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv",
 )
 REMOVAL_INDEX = "redundancy/removal_index.csv"
 
-# Convenção visual do projeto (plot_scatter_universal.py é a fonte de verdade)
+# Project visual convention (plot_scatter_universal.py is the source of truth)
 COLOR_CLASS = {
     "HLA Class Ia":     "#2878C8",
     "HLA Class Ib":     "#6BAEE0",
@@ -104,7 +106,7 @@ def main():
 
     missing = excluded[excluded["mapped_class"].isin(["", None]) | excluded["mapped_class"].isna()]
     if not missing.empty:
-        raise SystemExit(f"mapped_class não encontrado para: {missing['pdb_id'].tolist()}")
+        raise SystemExit(f"mapped_class not found for: {missing['pdb_id'].tolist()}")
 
     counts = excluded["mapped_class"].value_counts()
     present = set(counts.index)
@@ -125,10 +127,10 @@ def main():
             str(int(value)), ha="center", va="bottom", fontsize=BASE_FONT_SIZE - 1,
         )
 
-    ax.set_ylabel("Número de PDBs excluídos")
+    ax.set_ylabel("Number of excluded PDBs")
     ax.set_title(
-        f"Distribuição por MHC family dos PDBs excluídos\n"
-        f"(análise de redundância, n={len(excluded)})",
+        f"Distribution by MHC family of the excluded PDBs\n"
+        f"(redundancy analysis, n={len(excluded)})",
         pad=10, loc="left",
     )
     ax.set_xticks(range(len(counts.index)))

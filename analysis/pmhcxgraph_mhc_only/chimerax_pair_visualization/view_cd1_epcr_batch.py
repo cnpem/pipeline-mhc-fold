@@ -1,18 +1,19 @@
 """
-ChimeraX script: visualiza, em sequencia (um render por par, modelos
-fechados entre um par e o proximo), os 4 pares CD1-EPCR do
-representatives-pairwise (4V3D_EPCR contra os 4 representantes CD1:
-6D64_CD1b, 6V7Y_CD1d, 7KP0_CD1a, 9OHT_CD1c). Nenhum dos dois lados tem TCR
-(4V3D tem binder, mas e o dominio CIDRa do PfEMP1 -- ligante de malaria, nao
-TCR/receptor imune -- ver _struct.title do cif original em
-step2/pdb/1_assemblies/4v3d-assembly1.cif). Comparacao puramente estrutural.
+ChimeraX script: visualizes, in sequence (one render per pair, models
+closed between one pair and the next), the 4 CD1-EPCR pairs of the
+representatives-pairwise (4V3D_EPCR against the 4 CD1 representatives:
+6D64_CD1b, 6V7Y_CD1d, 7KP0_CD1a, 9OHT_CD1c). Neither side has a TCR
+(4V3D has a binder, but it is the CIDRa domain of PfEMP1 -- a malaria
+ligand, not a TCR/immune receptor -- see _struct.title of the original cif at
+step2/pdb/1_assemblies/4v3d-assembly1.cif). Purely structural comparison.
 
-Reusa a mesma logica/convencoes de `view_pair_contacts.py` (mesma pasta),
-so que em loop sobre os 4 pares, com filtro generico comp>0/frame>0 (sem
-selecao explicita por par) e salvando um PNG por par (renders/) em vez de
-deixar a cena aberta pra ajuste manual -- pensado pra rodar sem interacao.
+Reuses the same logic/conventions of `view_pair_contacts.py` (same folder),
+except in a loop over the 4 pairs, with a generic comp>0/frame>0 filter (no
+explicit per-pair selection) and saving one PNG per pair (renders/) instead
+of leaving the scene open for manual adjustment -- designed to run without
+interaction.
 
-Como rodar:
+How to run:
   chimerax --nogui --offscreen --exit --script view_cd1_epcr_batch.py
 """
 
@@ -24,16 +25,17 @@ from chimerax.core.commands import run
 
 # ============================== CONFIG ==================================
 
-MHC_COMPLEX_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex"
-MHC_ONLY_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only"
-STEP9_ANNOTATIONS_CSV = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv"
+MHC_COMPLEX_DIR = os.environ.get("MHC_COMPLEX_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex")
+MHC_ONLY_DIR = os.environ.get("MHC_ONLY_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only")
+STEP9_ANNOTATIONS_CSV = os.environ.get("STEP9_ANNOTATIONS_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv")
 
-PAIRWISE_DIR = (
+PAIRWISE_DIR = os.environ.get(
+    "PAIRWISE_DIR",
     "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/"
-    "output-pairwise-representatives/PAIRWISE"
+    "output-pairwise-representatives/PAIRWISE",
 )
 
-# (struct1_id, struct2_id, pasta_no_PAIRWISE_DIR, sufixo_do_nome_do_json, nome_do_render)
+# (struct1_id, struct2_id, folder_in_PAIRWISE_DIR, json_name_suffix, render_name)
 PAIRS = [
     ("4v3d", "6d64", "4V3D_EPCR_vs_6D64_CD1b", "4V3D_EPCR_6D64_CD1b", "epcr_cd1b"),
     ("4v3d", "6v7y", "4V3D_EPCR_vs_6V7Y_CD1d", "4V3D_EPCR_6V7Y_CD1d", "epcr_cd1d"),
@@ -196,7 +198,7 @@ def render_pair(struct1_id, struct2_id, pairwise_folder, json_suffix, render_nam
 
     residues_by_protein = load_highlight_residues(graph_json, MIN_COMP, MIN_FRAME)
     for name, resnums in residues_by_protein.items():
-        print(f"  {name}: {len(resnums)} residuos -> {sorted(resnums)}")
+        print(f"  {name}: {len(resnums)} residues -> {sorted(resnums)}")
 
     protein_names = list(residues_by_protein.keys())
     name1 = next(n for n in protein_names if n.lower().startswith(struct1_id))
@@ -207,14 +209,14 @@ def render_pair(struct1_id, struct2_id, pairwise_folder, json_suffix, render_nam
 
     mhc_chain1 = find_mhc_chain(struct1_id, struct1_path, MHC_ONLY_DIR)
     mhc_chain2 = find_mhc_chain(struct2_id, struct2_path, MHC_ONLY_DIR)
-    print(f"Cadeia MHC no 5_mhc_complex: {struct1_id}={mhc_chain1}, {struct2_id}={mhc_chain2}")
+    print(f"MHC chain in the 5_mhc_complex: {struct1_id}={mhc_chain1}, {struct2_id}={mhc_chain2}")
 
     mapped_class1 = get_mapped_class(struct1_id, STEP9_ANNOTATIONS_CSV)
     mapped_class2 = get_mapped_class(struct2_id, STEP9_ANNOTATIONS_CSV)
     struct1_color = COLOR_CLASS.get(mapped_class1, FALLBACK_COLOR)
     struct2_color = COLOR_CLASS.get(mapped_class2, FALLBACK_COLOR)
 
-    run(session, f"open {struct1_path}")  # noqa: F821 -- session e global do ChimeraX
+    run(session, f"open {struct1_path}")  # noqa: F821 -- session is a ChimeraX global
     run(session, f"open {struct2_path}")  # noqa: F821
 
     model1, model2 = "#1", "#2"
@@ -253,13 +255,13 @@ def render_pair(struct1_id, struct2_id, pairwise_folder, json_suffix, render_nam
     binder_specs = [f"#{n}/{c}" for n, chains in ((1, binder_chains1), (2, binder_chains2)) for c in chains]
     if binder_specs:
         binder_spec = " ".join(binder_specs)
-        print(f"Binder detectado: {binder_spec} (SHOW_BINDER={SHOW_BINDER})")
+        print(f"Binder detected: {binder_spec} (SHOW_BINDER={SHOW_BINDER})")
         if SHOW_BINDER:
             pass
         else:
             run(session, f"hide {binder_spec} cartoons")
     else:
-        print("Nenhum binder detectado nesse par.")
+        print("No binder detected in this pair.")
 
     spec1 = resnums_to_spec(1, mhc_chain1, residues_by_protein[name1])
     spec2 = resnums_to_spec(2, mhc_chain2, residues_by_protein[name2])
@@ -284,7 +286,7 @@ def render_pair(struct1_id, struct2_id, pairwise_folder, json_suffix, render_nam
         f"save {RENDER_DIR}/{render_name}.png "
         f"width {SAVE_WIDTH} height {SAVE_HEIGHT} supersample {SAVE_SUPERSAMPLE}",
     )
-    print(f"Salvo em {RENDER_DIR}/{render_name}.png")
+    print(f"Saved to {RENDER_DIR}/{render_name}.png")
 
     run(session, "close session")
 

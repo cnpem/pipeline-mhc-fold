@@ -3,20 +3,20 @@
 """
 plot_afdb_vs_pdb_lowest_rmsd.py — AFDB models vs best-matching PDB structure of the same MHC class
 
-Para cada estrutura PDB cujo mapped_class é uma variante "single-chain" (SC) —
-HLA Class Ia SC, MR1 SC, CD SC — acha, dentro do CSV pairwise de TMalign
-(--tmalign, tm_score_avg/rmsd para TODOS os pares de estruturas do dataset
-mhc_only, PDB + AFDB), a comparação com o MENOR RMSD contra uma estrutura da
-sua classe base respectiva (HLA Class Ia, MR1, CD1). Plota um scatter de
-tm_score (y) vs rmsd (x), um ponto por estrutura SC, colorido pelo seu próprio
-mapped_class (a variante SC). Mesma lógica de uma análise anterior que fazia
-isso para "estrutura AFDB vs menor RMSD contra PDB da mesma mapped_class" —
-aqui adaptada para "estrutura SC vs menor RMSD contra a classe base".
+For each PDB structure whose mapped_class is a "single-chain" (SC) variant —
+HLA Class Ia SC, MR1 SC, CD SC — finds, within the TMalign pairwise CSV
+(--tmalign, tm_score_avg/rmsd for ALL pairs of structures in the
+mhc_only dataset, PDB + AFDB), the comparison with the LOWEST RMSD against a
+structure of its respective base class (HLA Class Ia, MR1, CD1). Plots a
+scatter of tm_score (y) vs rmsd (x), one point per SC structure, colored by its
+own mapped_class (the SC variant). Same logic as an earlier analysis that did
+this for "AFDB structure vs lowest RMSD against PDB of the same mapped_class" —
+here adapted for "SC structure vs lowest RMSD against the base class".
 
-O CSV de TMalign é upper-triangular (cada par aparece uma única vez, como
-file1 OU como file2, nunca as duas) — o script busca nas duas direções.
+The TMalign CSV is upper-triangular (each pair appears only once, as either
+file1 OR file2, never both) — the script searches in both directions.
 
-Uso:
+Usage:
     python plot_sc_vs_class_lowest_rmsd.py \\
         --tmalign "tmalign_result_db_mhc_only_afdb_reviewed_new 1.csv" \\
         --annotations-pdb  /path/step9_annotations.csv \\
@@ -27,6 +27,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 import warnings
@@ -41,15 +42,15 @@ warnings.filterwarnings("ignore")
 
 
 # ╔══════════════════════════════════════════════════════════════════════════════╗
-# ║   Convenção visual do projeto (ver CLAUDE.md, "Convenção visual única")      ║
+# ║   Project visual convention (see CLAUDE.md, "Single visual convention")      ║
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
-BASE_FONTSIZE = 14  # NOVO: aumentado de 9 (decisao do usuario, 2026-09-09, consistente com os violin plots)
+BASE_FONTSIZE = 14  # NEW: increased from 9 (user decision, 2026-09-09, consistent with the violin plots)
 FIG_W = 7
-FIG_H = 5.42  # NOVO: reduzido de 6.25 pra bater a altura dos violin plots (decisao do usuario, 2026-09-09)
+FIG_H = 5.42  # NEW: reduced from 6.25 to match the height of the violin plots (user decision, 2026-09-09)
 AXES_BBOX_LEGEND_OUT = (0.07, 0.13, 0.64, 0.82)
 
-# Mesmos hex de plot_scatter_universal.py::COLOR_CLASS.
+# Same hex values as plot_scatter_universal.py::COLOR_CLASS.
 COLOR_CLASS = {
     "HLA Class Ia":     "#2878C8",
     "HLA Class Ib":     "#6BAEE0",
@@ -71,7 +72,7 @@ COLOR_CLASS = {
 }
 FALLBACK_COLOR = "#888888"
 
-# Ordem canônica de família (ver CLAUDE.md).
+# Canonical family order (see CLAUDE.md).
 CLASS_ORDER_CANONICAL = [
     "HLA Class Ia", "HLA Class Ia SC",
     "HLA Class Ib",
@@ -96,8 +97,8 @@ def order_classes_canonical(classes) -> list:
     return ordered
 
 
-# NOVO: SC -> classe base respectiva (só as 3 com sufixo "SC" -- CD chimera
-# fica de fora, decisão explícita do usuário).
+# NEW: SC -> respective base class (only the 3 with the "SC" suffix -- CD chimera
+# is left out, explicit user decision).
 SC_TO_BASE_CLASS = {
     "HLA Class Ia SC": "HLA Class Ia",
     "MR1 SC":          "MR1",
@@ -162,14 +163,14 @@ def build_manual_legend(ax, sections, swatch_size=11, font_size=None, item_sep=5
 
 
 # ╔══════════════════════════════════════════════════════════════════════════════╗
-# ║                          Identificação de estrutura                          ║
+# ║                          Structure identification                           ║
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 AFDB_PATTERN = re.compile(r"AF[-_]([A-Z0-9]+)[-_]")
 
 
 def identify(filename: str) -> tuple[str, str]:
-    """('pdb', '13BR') ou ('afdb', 'P01889'), mesma convenção de
+    """('pdb', '13BR') or ('afdb', 'P01889'), same convention as
     helices/legacy_dssp/plots/violin.py::extract_key."""
     upper = filename.upper()
     m = AFDB_PATTERN.search(upper)
@@ -189,15 +190,15 @@ def parse_args():
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     p.add_argument("--tmalign", default="tmalign_result_db_mhc_only_afdb_reviewed_new 1.csv",
-        help="CSV pairwise de TMalign (colunas: file1, file2, tm_score_avg, rmsd, status).")
+        help="TMalign pairwise CSV (columns: file1, file2, tm_score_avg, rmsd, status).")
     p.add_argument("--annotations-pdb", "-a",
-        default="/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv",
-        help="step9_annotations.csv (PDB) -- colunas pdb_id, mapped_class.")
-    p.add_argument("--annotations-afdb", default="/home/rocio.maidana/Documents/pMHCfold/version6/afdb_pipeline_local/final_data/annotation/afdb_mhc_annotations_reviewed.csv",
-        help="Anotação AFDB opcional (colunas uniprot_id, mapped_class) -- se fornecida, "
-             "estruturas AFDB também entram como candidatas de match dentro da classe base.")
+        default=os.environ.get("ANNOTATIONS_PDB_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv"),
+        help="step9_annotations.csv (PDB) -- columns pdb_id, mapped_class.")
+    p.add_argument("--annotations-afdb", default=os.environ.get("ANNOTATIONS_AFDB_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/afdb_pipeline_local/final_data/annotation/afdb_mhc_annotations_reviewed.csv"),
+        help="Optional AFDB annotation (columns uniprot_id, mapped_class) -- if provided, "
+             "AFDB structures also become match candidates within the base class.")
     p.add_argument("--output-prefix", "-o", default="output/afdb_vs_pdb",
-        help="Prefixo dos arquivos de saída.")
+        help="Prefix for the output files.")
     return p.parse_args()
 
 
@@ -211,24 +212,24 @@ def main():
 
     for label, path in [("--tmalign", args.tmalign), ("--annotations-pdb", args.annotations_pdb)]:
         if not Path(path).is_file():
-            print(f"Erro: arquivo não encontrado para {label}: {path}", file=sys.stderr)
+            print(f"Error: file not found for {label}: {path}", file=sys.stderr)
             sys.exit(1)
 
     output_dir = Path(args.output_prefix).parent
     if str(output_dir) not in ("", "."):
         output_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"Carregando pares TMalign: {args.tmalign}")
+    print(f"Loading TMalign pairs: {args.tmalign}")
     tm = pd.read_csv(args.tmalign)
     tm = tm[tm["status"] == "ok"].copy()
 
-    print(f"Carregando anotações PDB: {args.annotations_pdb}")
+    print(f"Loading PDB annotations: {args.annotations_pdb}")
     ann_pdb = pd.read_csv(args.annotations_pdb)
     ann_pdb["pdb_id"] = ann_pdb["pdb_id"].str.upper()
     class_lookup = {("pdb", pid): cls for pid, cls in zip(ann_pdb["pdb_id"], ann_pdb["mapped_class"])}
 
     if args.annotations_afdb and Path(args.annotations_afdb).is_file():
-        print(f"Carregando anotações AFDB: {args.annotations_afdb}")
+        print(f"Loading AFDB annotations: {args.annotations_afdb}")
         ann_afdb = pd.read_csv(args.annotations_afdb)
         id_col = "uniprot_id" if "uniprot_id" in ann_afdb.columns else ann_afdb.columns[0]
         ann_afdb[id_col] = ann_afdb[id_col].str.upper()
@@ -236,9 +237,9 @@ def main():
             ("afdb", uid): cls for uid, cls in zip(ann_afdb[id_col], ann_afdb["mapped_class"])
         })
     else:
-        print("Nenhuma anotação AFDB fornecida -- candidatas de match ficam restritas ao PDB.")
+        print("No AFDB annotation provided -- match candidates are restricted to PDB.")
 
-    # NOVO: identifica tipo/id de file1 e file2, mapeia mapped_class.
+    # NEW: identifies type/id of file1 and file2, maps mapped_class.
     id1 = tm["file1"].apply(identify)
     id2 = tm["file2"].apply(identify)
     tm["type1"], tm["id1"] = zip(*id1)
@@ -248,9 +249,9 @@ def main():
     tm["class2"] = list(zip(tm["type2"], tm["id2"]))
     tm["class2"] = tm["class2"].map(class_lookup)
 
-    # NOVO: matriz é upper-triangular (cada par só aparece uma vez) -- monta a
-    # versão "longa" simétrica (cada estrutura vista como "self", buscando nas
-    # duas direções) antes de filtrar por SC -> classe base.
+    # NEW: the matrix is upper-triangular (each pair appears only once) -- builds the
+    # symmetric "long" version (each structure seen as "self", searching in both
+    # directions) before filtering by SC -> base class.
     cols = ["id_self", "class_self", "type_self", "id_other", "class_other", "type_other", "tm_score_avg", "rmsd"]
     a = tm.rename(columns={
         "id1": "id_self", "class1": "class_self", "type1": "type_self",
@@ -262,17 +263,17 @@ def main():
     })[cols]
     long_df = pd.concat([a, b], ignore_index=True)
 
-    # NOVO: pra cada modelo AFDB, menor RMSD contra uma estrutura PDB da mesma mapped_class.
+    # NEW: for each AFDB model, lowest RMSD against a PDB structure of the same mapped_class.
     candidates = long_df[
         (long_df["type_self"] == "afdb") & (long_df["type_other"] == "pdb")
         & (long_df["class_self"] == long_df["class_other"]) & long_df["class_self"].notna()
     ]
     best = candidates.loc[candidates.groupby("id_self")["rmsd"].idxmin()]
     rows = [best]
-    print(f"AFDB: {best['id_self'].nunique()} modelos com match PDB na mesma classe")
+    print(f"AFDB: {best['id_self'].nunique()} models with a PDB match in the same class")
 
     if not rows:
-        print("Erro: nenhuma correspondência SC -> classe base encontrada. Abortando.", file=sys.stderr)
+        print("Error: no SC -> base class correspondence found. Aborting.", file=sys.stderr)
         sys.exit(1)
 
     result = pd.concat(rows, ignore_index=True)
@@ -284,10 +285,10 @@ def main():
 
     csv_path = f"{args.output_prefix}_measurements.csv"
     result.to_csv(csv_path, index=False)
-    print(f"\nMedições salvas: {csv_path}")
+    print(f"\nMeasurements saved: {csv_path}")
     print(f"\n{result.to_string(index=False)}")
 
-    # ── Scatter: tm_score (y) vs rmsd (x), 1 ponto por estrutura SC ──────────
+    # ── Scatter: tm_score (y) vs rmsd (x), 1 point per SC structure ──────────
     classes_ordered = order_classes_canonical(result["mapped_class"].unique())
 
     fig = plt.figure(figsize=(FIG_W, FIG_H))
@@ -305,7 +306,7 @@ def main():
 
     legend_entries = [
         {
-            "label": cls,  # NOVO: removido "(n=...)" da legenda (decisao do usuario, 2026-09-09)
+            "label": cls,  # NEW: removed "(n=...)" from the legend (user decision, 2026-09-09)
             "fill": COLOR_CLASS.get(cls, FALLBACK_COLOR),
             "edge": COLOR_CLASS.get(cls, FALLBACK_COLOR),
         }
@@ -318,7 +319,7 @@ def main():
     fig.savefig(f"{out}.png", dpi=300)
     fig.savefig(f"{out}.pdf")
     plt.close(fig)
-    print(f"\nFigura salva: {out}.png / .pdf")
+    print(f"\nFigure saved: {out}.png / .pdf")
 
 
 if __name__ == "__main__":

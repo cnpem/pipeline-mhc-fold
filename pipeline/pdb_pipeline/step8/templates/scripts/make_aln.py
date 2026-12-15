@@ -54,7 +54,7 @@ def fetch_seqres(full_pdb, chain_id):
     for rec in SeqIO.parse(full_pdb, "pdb-seqres"):
         if rec.annotations.get("chain") == chain_id:
             return str(rec.seq)
-    raise RuntimeError("SEQRES não encontrada")
+    raise RuntimeError("SEQRES not found")
 
 def get_chain_seqres(cif_file, chain_id):
     cif = MMCIF2Dict(cif_file)
@@ -257,7 +257,7 @@ def score_alignment(aln, breaks, segments):
 
 def main(clean_pdb, full_pdb, fasta_out, chain="A", chain_clean=None):
 
-    # 👉 permite chain separado para o clean (extra que você pediu)
+    # 👉 allows a separate chain for the clean (extra that you asked for)
     chain_to_use = chain_clean if chain_clean else chain
 
     clean_chain = load_chain(clean_pdb, chain_to_use)
@@ -278,7 +278,7 @@ def main(clean_pdb, full_pdb, fasta_out, chain="A", chain_clean=None):
         full_seq = get_chain_seqres(full_pdb, chain)
 
     else:
-        raise ValueError(f"Formato não suportado: {full_pdb}")
+        raise ValueError(f"Unsupported format: {full_pdb}")
 
     aligner = PairwiseAligner()
     aligner.mode = "global"

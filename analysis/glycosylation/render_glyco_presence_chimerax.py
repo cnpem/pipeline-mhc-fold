@@ -1,21 +1,21 @@
 """
-Variante de render_glyco_freq_chimerax.py: colore cada site so por
-presenca/ausencia de glicosilacao (matiz = tipo de acucar dominante,
-igual ao script original), descartando a variacao de intensidade por
-frequencia (decisao do usuario, 2026-09-17) -- todo site presente usa a
-mesma saturacao maxima da cor da categoria; sem site = cinza, igual antes.
+Variant of render_glyco_freq_chimerax.py: colors each site only by
+presence/absence of glycosylation (hue = dominant sugar type,
+same as the original script), discarding the intensity variation by
+frequency (user decision, 2026-09-17) -- every present site uses the
+same maximum saturation of the category color; no site = gray, same as before.
 
-Mesma logica de alinhamento/orientacao/legenda de tipo de acucar do
-script original -- ver header de render_glyco_freq_chimerax.py pros
-detalhes que nao mudaram aqui (matchmaker contra 3H7B, SAVED_VIEWS, etc).
+Same alignment/orientation/sugar-type-legend logic as the original
+script -- see the header of render_glyco_freq_chimerax.py for the
+details that did not change here (matchmaker against 3H7B, SAVED_VIEWS, etc).
 
-Saidas (pasta separada, nao sobrescreve a rodada por frequencia):
+Outputs (separate folder, does not overwrite the frequency-based run):
   output_representative_renders_presence/<gene>_glyco_presence.png
   output_representative_renders_presence/all_genes_glyco_presence_grid.png (via assemble_grid_presence.py)
   output_representative_renders_presence/legend.png
   output_representative_renders_presence/interactive/*.cxc
 
-Uso:
+Usage:
     python3 render_glyco_presence_chimerax.py
     chimerax --nogui --offscreen --script output_representative_renders_presence/_batch_render_all.cxc --exit
     python3 assemble_grid_presence.py
@@ -23,11 +23,12 @@ Uso:
 
 import csv
 import json
+import os
 from pathlib import Path
 from collections import defaultdict
 
-ANALYSIS_DIR = Path("/home/rocio.maidana/Documents/pMHCfold/version6/analysis/glycosylation")
-MHC_ONLY_DIR = Path("/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only")
+ANALYSIS_DIR = Path(os.environ.get("ANALYSIS_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/glycosylation"))
+MHC_ONLY_DIR = Path(os.environ.get("MHC_ONLY_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only"))
 OUT_DIR = ANALYSIS_DIR / "output_representative_renders_presence"
 INTERACTIVE_DIR = OUT_DIR / "interactive"
 OUT_DIR.mkdir(exist_ok=True)
@@ -47,7 +48,7 @@ BASE_COLOR = {
     "High-mannose/branched": (36, 163, 66),       # green (SNFG Mannose)
     "Other extension": (196, 141, 15),            # gold
 }
-GRAY = (215, 215, 215)  # residuos sem glicosilacao
+GRAY = (215, 215, 215)  # residues with no glycosylation
 
 
 def hexcol(base):
@@ -75,11 +76,11 @@ gene_to_model = {}
 for gene in genes:
     rep = gene_rep.get(gene)
     if rep is None:
-        print(f"skip {gene}: sem representante")
+        print(f"skip {gene}: no representative")
         continue
     pdb_path = MHC_ONLY_DIR / f"{rep.lower()}_mhc_groove.pdb"
     if not pdb_path.exists():
-        print(f"skip {gene}: pdb nao encontrado {pdb_path}")
+        print(f"skip {gene}: pdb not found {pdb_path}")
         continue
 
     items = by_gene[gene]
@@ -99,7 +100,7 @@ for gene in genes:
         resnum = r["ref_resnum"]
         cat = r["dominant_category"]
         base = BASE_COLOR.get(cat, (128, 128, 128))
-        col = hexcol(base)  # saturacao maxima sempre -- so presenca/ausencia
+        col = hexcol(base)  # always maximum saturation -- presence/absence only
         open_color_lines.append(f"color {m}/A:{resnum} {col}")
         open_color_lines.append(f"show {m}/A:{resnum} atoms")
         open_color_lines.append(f"style {m}/A:{resnum} stick")
@@ -133,7 +134,7 @@ batch_lines.append("close all")
 
 batch_path = OUT_DIR / "_batch_render_all.cxc"
 batch_path.write_text("\n".join(batch_lines) + "\n")
-print(f"wrote {batch_path} ({n_models} modelos alinhados contra a ancora {ORIENTATION_ANCHOR_PDB})")
+print(f"wrote {batch_path} ({n_models} models aligned against the anchor {ORIENTATION_ANCHOR_PDB})")
 
 interactive_all_lines = list(open_color_lines) + common_header
 interactive_all_lines.append(f"tile {all_spec} independentRotation false columns 4 spacingFactor 1.3")
@@ -150,10 +151,10 @@ for gene, mnum in gene_to_model.items():
     lines.append("view")
     (INTERACTIVE_DIR / f"{gene}_glyco_presence_interactive.cxc").write_text("\n".join(lines) + "\n")
 
-print(f"wrote {n_models} arquivos interativos individuais + 1 combinado em {INTERACTIVE_DIR}")
+print(f"wrote {n_models} individual interactive files + 1 combined in {INTERACTIVE_DIR}")
 
 # ----------------------------------------------------------------------
-# legenda -- so categoria de acucar (matiz), sem barra de intensidade
+# legend -- sugar category only (hue), no intensity bar
 # ----------------------------------------------------------------------
 
 import matplotlib
@@ -162,10 +163,10 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 CATEGORY_LABELS = {
-    "NAG only (truncated)": "NAG only (truncated) -- só a raiz do glicano foi modelada",
-    "Fucosylated": "Fucosylated -- árvore contém FUC (core-fucosilação)",
-    "High-mannose/branched": "High-mannose/branched -- contém MAN/BMA, sem FUC",
-    "Other extension": "Other extension -- outras extensões (GLC/NDG)",
+    "NAG only (truncated)": "NAG only (truncated) -- only the glycan root was modeled",
+    "Fucosylated": "Fucosylated -- tree contains FUC (core fucosylation)",
+    "High-mannose/branched": "High-mannose/branched -- contains MAN/BMA, no FUC",
+    "Other extension": "Other extension -- other extensions (GLC/NDG)",
 }
 
 fig, ax = plt.subplots(figsize=(6.5, 2.3))
@@ -181,12 +182,12 @@ for cat, label in CATEGORY_LABELS.items():
 
 ax.add_patch(mpatches.Rectangle((0.02, y - 0.09), 0.08, 0.15,
                                  transform=ax.transAxes, color=hexcol(GRAY)))
-ax.text(0.13, y, "Sem glicosilação nesse site (nenhuma estrutura do gene)",
+ax.text(0.13, y, "No glycosylation at this site (no structure of the gene)",
         transform=ax.transAxes, va="center", fontsize=11)
 
 ax.set_xlim(0, 1)
 ax.set_ylim(0, 1)
-fig.suptitle("Legenda -- presença/ausência de glicosilação por posição (sem intensidade por frequência)",
+fig.suptitle("Legend -- presence/absence of glycosylation by position (no intensity by frequency)",
              fontsize=11, y=0.98)
 fig.tight_layout()
 legend_path = OUT_DIR / "legend.png"
@@ -195,8 +196,8 @@ plt.close(fig)
 print(f"wrote {legend_path}")
 
 print()
-print("Este script so ESCREVE os .cxc -- nao roda o ChimeraX sozinho.")
-print("Pra gerar os PNGs (batch, offscreen), rodar a parte:")
+print("This script only WRITES the .cxc files -- it does not run ChimeraX by itself.")
+print("To generate the PNGs (batch, offscreen), run the part:")
 print(f'    chimerax --nogui --offscreen --script "{batch_path}" --exit')
-print("Pra abrir interativo (GUI normal), abrir/arrastar qualquer .cxc de:")
+print("To open interactively (normal GUI), open/drag any .cxc from:")
 print(f"    {INTERACTIVE_DIR}")

@@ -1,22 +1,22 @@
 """
 MHC Groove Cavity Characterization (mhc_only) — v6
 
-Portado de version3_09-07-2026/plots/mhc_groove_analysis.py, mantendo só a
-Parte 1 (caracterização de cavidade do groove vazio, mhc_only). A Parte 2
-(fill ratio mhc_only vs mhc_all) foi portada separadamente para
-pykvfinder-ligands/mhc_groove_fill_ratio.py, já com resultados de mhc_all
-rodados (ver pykvfinder-ligands/kvfinder_results_all/).
+Ported from version3_09-07-2026/plots/mhc_groove_analysis.py, keeping only
+Part 1 (empty-groove cavity characterization, mhc_only). Part 2
+(fill ratio mhc_only vs mhc_all) was ported separately to
+pykvfinder-ligands/mhc_groove_fill_ratio.py, already with mhc_all results
+run (see pykvfinder-ligands/kvfinder_results_all/).
 
-Gera:
-  - _depth_vs_volume_by_class:  volume vs avg_depth, cor = mapped_class
-  - _depth_vs_volume_by_status: volume vs avg_depth, cor = binding_status
-  - _depth_vs_volume_by_gene:   volume vs avg_depth, cor = gene_name
+Generates:
+  - _depth_vs_volume_by_class:  volume vs avg_depth, color = mapped_class
+  - _depth_vs_volume_by_status: volume vs avg_depth, color = binding_status
+  - _depth_vs_volume_by_gene:   volume vs avg_depth, color = gene_name
   - _volume_vs_helix:  volume vs Inter-Helix Mean Nearest-Neighbor Distance
-    (opcional, requer --helices)
+    (optional, requires --helices)
 
-Suporta apenas PDB (sem AFDB, ao contrário do script original).
+Supports PDB only (no AFDB, unlike the original script).
 
-Uso:
+Usage:
     python mhc_groove_cavity_characterization.py \\
         --cavities   kvfinder_results/mhc_only_groove_cavities_summary.csv \\
         --annotations /home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv \\
@@ -42,15 +42,15 @@ import plotly.graph_objects as go
 from matplotlib.offsetbox import AnchoredOffsetbox, DrawingArea, HPacker, TextArea, VPacker
 
 
-# ── Estilo global (Nature-style, igual ao violin.py) ─────────────────────────
+# ── Global style (Nature-style, same as violin.py) ─────────────────────────
 
-BASE_FONT_SIZE = 14  # NOVO: aumentado de 9 (decisao do usuario, 2026-09-09, consistente com os violin plots)
+BASE_FONT_SIZE = 14  # NEW: increased from 9 (user decision, 2026-09-09, consistent with the violin plots)
 
 
 def apply_nature_style(base_font_size=BASE_FONT_SIZE):
-    # NOVO: rcParams alinhados a plot_scatter_universal.py (fonte, legenda sem
-    # moldura, PDF com texto editável) para manter o mesmo estilo visual entre
-    # os dois scripts de scatter do projeto.
+    # NEW: rcParams aligned with plot_scatter_universal.py (font, legend with no
+    # frame, PDF with editable text) to keep the same visual style between
+    # the project's two scatter scripts.
     plt.rcParams.update({
         "figure.dpi": 120,
         "savefig.dpi": 300,
@@ -93,39 +93,39 @@ def parse_args():
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--cavities", required=True, metavar="CSV",
-        help="groove_cavities_summary.csv da pasta mhc_only (groove vazio).")
+        help="groove_cavities_summary.csv from the mhc_only folder (empty groove).")
     parser.add_argument("--annotations", "-a", required=True, metavar="CSV",
-        help="CSV de anotações (colunas: pdb_id, mapped_class, mapped_superclass, "
-             "binder, ligand, gene_name) — ex: step9_annotations.csv.")
+        help="Annotations CSV (columns: pdb_id, mapped_class, mapped_superclass, "
+             "binder, ligand, gene_name) — e.g.: step9_annotations.csv.")
     parser.add_argument("--helices", metavar="CSV", default=None,
-        help="Output do get_mhc_helices_v*.py, com colunas 'file', 'status', "
-             "'helix_mean_nn_ca_dist'. Se fornecido, gera o scatterplot "
+        help="Output of get_mhc_helices_v*.py, with columns 'file', 'status', "
+             "'helix_mean_nn_ca_dist'. If provided, generates the scatterplot "
              "volume vs helix_mean_nn_ca_dist.")
     parser.add_argument("--output-prefix", "-o", default="output/mhc_groove_cavity", metavar="PREFIX",
-        help="Prefixo para os arquivos de saída (default: pasta output/).")
+        help="Prefix for the output files (default: output/ folder).")
     parser.add_argument("--outlier-threshold", type=float, default=2500.0, metavar="FLOAT",
-        help="Volume (Å³) acima do qual o ponto é outlier nos plots.")
+        help="Volume (Å³) above which the point is an outlier in the plots.")
     parser.add_argument("--no-html", action="store_true",
-        help="Pular geração dos HTMLs interativos (Plotly).")
+        help="Skip generating the interactive HTMLs (Plotly).")
     parser.add_argument("--no-static", action="store_true",
-        help="Pular geração dos arquivos estáticos (PNG).")
+        help="Skip generating the static files (PNG).")
     parser.add_argument("--no-gene-plot", action="store_true",
-        help="Pular geração do plot colorido por gene_name.")
-    # NOVO: exclusão de outliers confirmados manualmente (mesmo padrão de violin.py)
+        help="Skip generating the plot colored by gene_name.")
+    # NEW: exclusion of manually confirmed outliers (same pattern as violin.py)
     parser.add_argument("--exclude_ids", default=None,
-        help="Lista de pdb_id separados por vírgula a excluir antes dos plots/estatísticas.")
-    # NOVO: exclusão de classes inteiras (mesmo padrão de violin.py)
+        help="Comma-separated list of pdb_id to exclude before plots/statistics.")
+    # NEW: exclusion of entire classes (same pattern as violin.py)
     parser.add_argument("--exclude_class", default=None,
-        help="Lista de mapped_class separados por vírgula a excluir antes dos plots/estatísticas "
-             "(ex: 'CD SC,CD chimera').")
+        help="Comma-separated list of mapped_class to exclude before plots/statistics "
+             "(e.g.: 'CD SC,CD chimera').")
     return parser.parse_args()
 
 
-# NOVO: ordem canônica de classe/família MHC para legenda e z-order dos
-# scatters (ver CLAUDE.md, "Convenções de código" -> "Ordem canônica de
-# classe/família MHC em plots"). Classes presentes no CSV que não estejam
-# nesta lista são acrescentadas em ordem alfabética ao final (mesmo padrão
-# de fallback usado em plot_scatter_universal.py::order_classes).
+# NEW: canonical MHC class/family order for the legend and z-order of the
+# scatters (see CLAUDE.md, "Code conventions" -> "Canonical
+# MHC class/family order in plots"). Classes present in the CSV that are not
+# in this list are appended in alphabetical order at the end (same fallback
+# pattern used in plot_scatter_universal.py::order_classes).
 CLASS_ORDER_CANONICAL = [
     "HLA Class Ia", "HLA Class Ia SC",
     "HLA Class Ib",
@@ -150,9 +150,9 @@ def order_classes_canonical(classes) -> list:
     return ordered
 
 
-# NOVO: ordem canônica por gene individual (mesma lista de
-# plot_scatter_universal.py::GENE_ORDER), usada no plot by_gene em vez da
-# ordem por frequência. "unknown" sempre fica por último.
+# NEW: canonical order by individual gene (same list as
+# plot_scatter_universal.py::GENE_ORDER), used in the by_gene plot instead of
+# the order by frequency. "unknown" always comes last.
 GENE_ORDER_CANONICAL = [
     "HLA-A", "HLA-B", "HLA-C", "HLA-E", "HLA-F", "HLA-G",
     "MR1",
@@ -180,7 +180,7 @@ def order_genes_canonical(genes) -> list:
     return ordered
 
 
-# ── Paletas ──────────────────────────────────────────────────────────────────
+# ── Palettes ──────────────────────────────────────────────────────────────────
 
 COLOR_CLASS = {
     "HLA Class Ia":     "#2878C8",
@@ -216,11 +216,11 @@ SOURCE = "PDB"
 SOURCE_MARKER = "o"
 SOURCE_PLOTLY_SYMBOL = "circle"
 
-# NOVO: figura quadrada + bbox de eixos com espaço reservado pra legenda à
-# direita, mesmo layout de plot_scatter_universal.py (mantém apenas a forma;
-# título dos eixos/legenda continuam os originais deste script).
+# NEW: square figure + axes bbox with space reserved for the legend on the
+# right, same layout as plot_scatter_universal.py (keeps only the shape;
+# the axis/legend titles remain this script's originals).
 FIG_W = 7
-FIG_H = 5.42  # NOVO: reduzido de 6.25 pra bater a altura dos violin plots (decisao do usuario, 2026-09-09)
+FIG_H = 5.42  # NEW: reduced from 6.25 to match the height of the violin plots (user decision, 2026-09-09)
 AXES_BBOX_LEGEND_OUT = (0.07, 0.13, 0.64, 0.82)
 
 SUPTITLE_FONTSIZE = BASE_FONT_SIZE + 4
@@ -229,9 +229,9 @@ AXIS_LABEL_FONTSIZE = BASE_FONT_SIZE + 1
 
 def build_gene_palette(genes_ordered: list) -> dict:
     """
-    Gera cores dinamicamente para uma lista de genes (já ordenada, ex: por
-    frequência). Usa tab20 até 20 genes; acima disso usa gist_ncar.
-    "unknown" sempre recebe cinza fixo.
+    Dynamically generates colors for a list of genes (already ordered, e.g.: by
+    frequency). Uses tab20 for up to 20 genes; above that uses gist_ncar.
+    "unknown" always gets a fixed gray.
     """
     genes = [g for g in genes_ordered if g != "unknown"]
     n = max(len(genes), 1)
@@ -258,24 +258,24 @@ def classify_binding(row) -> str:
     return "unknown"
 
 
-# ── Extração de ID ────────────────────────────────────────────────────────────
+# ── ID extraction ────────────────────────────────────────────────────────────
 
 def extract_pdb_id(structure_col: pd.Series) -> pd.Series:
-    """Token antes do primeiro underscore, maiúsculo (funciona para
+    """Token before the first underscore, uppercase (works for
     _mhc_groove_aligned, _mhc_groove.pdb etc.)."""
     return structure_col.str.extract(r"^([^_]+)")[0].str.upper()
 
 
-# ── Agregação de cavidades por estrutura ─────────────────────────────────────
+# ── Cavity aggregation per structure ─────────────────────────────────────
 
 def aggregate_cavities(df: pd.DataFrame, id_col: str) -> pd.DataFrame:
     """
-    Agrega múltiplos cavity_id da mesma estrutura numa linha só:
-      volume, area              -> soma
-      max_depth                  -> máximo
-      avg_depth, avg_hydropathy  -> média ponderada por volume
-      min_dist_to_peptide_ca     -> mínimo
-      cavity_id                  -> concatenado
+    Aggregates multiple cavity_id of the same structure into a single row:
+      volume, area              -> sum
+      max_depth                  -> maximum
+      avg_depth, avg_hydropathy  -> volume-weighted average
+      min_dist_to_peptide_ca     -> minimum
+      cavity_id                  -> concatenated
     """
     def _weighted_avg(sub, col):
         w = sub["volume"]
@@ -318,17 +318,17 @@ def load_annotations(path: str) -> pd.DataFrame:
 
 def load_helices(path: str) -> pd.DataFrame:
     """
-    Carrega o CSV de saída do get_mhc_helices_v*.py.
-    - Descarta linhas com status != 'OK'.
-    - pdb_id extraído da coluna 'file' (mesma convenção usada em 'structure').
-    - Se um pdb_id tiver mais de uma linha válida (ex: múltiplas cadeias),
-      helix_mean_nn_ca_dist é a média entre elas.
+    Loads the output CSV of get_mhc_helices_v*.py.
+    - Drops rows with status != 'OK'.
+    - pdb_id extracted from the 'file' column (same convention used in 'structure').
+    - If a pdb_id has more than one valid row (e.g.: multiple chains),
+      helix_mean_nn_ca_dist is the average across them.
     """
     hx = pd.read_csv(path)
     if "status" in hx.columns:
         n_before = len(hx)
         hx = hx[hx["status"] == "OK"].copy()
-        print(f"[helices] mantidas {len(hx)}/{n_before} linhas com status == 'OK'")
+        print(f"[helices] kept {len(hx)}/{n_before} rows with status == 'OK'")
     hx["pdb_id"] = extract_pdb_id(hx["file"])
     agg = (
         hx.groupby("pdb_id", as_index=False)["helix_mean_nn_ca_dist"]
@@ -338,7 +338,7 @@ def load_helices(path: str) -> pd.DataFrame:
 
 
 # ══════════════════════════════════════════════════════════════════════════
-# Caracterização de cavidade (mhc_only), volume vs avg_depth
+# Cavity characterization (mhc_only), volume vs avg_depth
 # ══════════════════════════════════════════════════════════════════════════
 
 def compute_cavity_stats(agg: pd.DataFrame) -> pd.DataFrame:
@@ -383,8 +383,8 @@ def compute_cavity_stats(agg: pd.DataFrame) -> pd.DataFrame:
     return stats.sort_values("mapped_class")
 
 
-# NOVO: legenda manual via offsetbox, mesma técnica de plot_scatter_universal.py
-# (quadrados de cor, sem moldura) -- substitui o ax.legend()/mpatches.Patch antigo.
+# NEW: manual legend via offsetbox, same technique as plot_scatter_universal.py
+# (color squares, no frame) -- replaces the old ax.legend()/mpatches.Patch.
 def build_manual_legend(ax, sections, swatch_size=11, font_size=None, item_sep=5,
                          loc="upper left", bbox_to_anchor=(1.02, 1.0)):
     fontsize = font_size or plt.rcParams["font.size"]
@@ -450,8 +450,8 @@ def _plot_static_generic(agg, outlier_threshold, output_prefix, *, group_col,
 
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
-    # NOVO: título loc="left", mesmo padrão de plot_scatter_universal.py
-    # (tamanho/peso já vêm de axes.titlesize/axes.titleweight via rcParams).
+    # NEW: title loc="left", same pattern as plot_scatter_universal.py
+    # (size/weight already come from axes.titlesize/axes.titleweight via rcParams).
     ax.set_title(f"{title_prefix} — {title_suffix}", pad=10, loc="left")
     if xlim is not None:
         ax.set_xlim(*xlim)
@@ -460,7 +460,7 @@ def _plot_static_generic(agg, outlier_threshold, output_prefix, *, group_col,
 
     legend_entries = [
         {
-            "label": grp,  # NOVO: removido "(n=...)" da legenda (decisao do usuario, 2026-09-09)
+            "label": grp,  # NEW: removed "(n=...)" from the legend (user decision, 2026-09-09)
             "fill": palette.get(grp, "#888888"),
             "edge": palette.get(grp, "#888888"),
         }
@@ -473,7 +473,7 @@ def _plot_static_generic(agg, outlier_threshold, output_prefix, *, group_col,
     plt.savefig(f"{out}.png", dpi=300, bbox_inches="tight",
                 bbox_extra_artists=(leg1,))
     plt.close()
-    print(f"Figura salva: {out}.png")
+    print(f"Figure saved: {out}.png")
 
 
 def plot_static_by_class(agg: pd.DataFrame, outlier_threshold: float, output_prefix: str) -> None:
@@ -509,7 +509,7 @@ def _plot_html_generic(agg, outlier_threshold, output_prefix, *, group_col,
                         out_suffix, x_col="avg_depth", y_col="volume",
                         xaxis_title="mean depth (Å)", yaxis_title="cavity volume (Å³)",
                         xrange=(0, 12), outlier_col="volume",
-                        hover_x_label="Profundidade média", hover_x_unit="Å", hover_x_fmt=".2f",
+                        hover_x_label="Mean depth", hover_x_unit="Å", hover_x_fmt=".2f",
                         title_prefix="MHC groove cavity characterization (mhc_only)"):
     agg = agg.copy()
     agg["is_outlier"] = agg[outlier_col] > outlier_threshold
@@ -549,12 +549,12 @@ def _plot_html_generic(agg, outlier_threshold, output_prefix, *, group_col,
                 ]].values,
                 hovertemplate=(
                     "<b>%{customdata[0]}</b><br>"
-                    "Classe: %{customdata[1]}<br>"
-                    "Superclasse: %{customdata[2]}<br>"
+                    "Class: %{customdata[1]}<br>"
+                    "Superclass: %{customdata[2]}<br>"
                     "Protein: %{customdata[5]}<br>"
                     "Volume: %{y:.1f} Å³<br>"
                     f"{hover_x_label}: " + "%{x:" + hover_x_fmt + "} " + f"{hover_x_unit}<br>"
-                    "Nº cavidades: %{customdata[3]}<br>"
+                    "No. cavities: %{customdata[3]}<br>"
                     "Binding status: %{customdata[4]}<extra></extra>"
                 ),
             ))
@@ -578,7 +578,7 @@ def _plot_html_generic(agg, outlier_threshold, output_prefix, *, group_col,
 
     out = f"{output_prefix}_{out_suffix}.html"
     fig.write_html(out)
-    print(f"HTML interativo salvo: {out}")
+    print(f"Interactive HTML saved: {out}")
 
 
 def plot_html_by_class(agg: pd.DataFrame, outlier_threshold: float, output_prefix: str) -> None:
@@ -621,44 +621,44 @@ def save_cavity_outputs(agg: pd.DataFrame, stats: pd.DataFrame, output_prefix: s
 
     csv_path = f"{output_prefix}_cavity_measurements.csv"
     measurements.to_csv(csv_path, index=False)
-    print(f"Medições de cavidade salvas (CSV): {csv_path}")
+    print(f"Cavity measurements saved (CSV): {csv_path}")
 
     txt_path = f"{output_prefix}_cavity_measurements.txt"
     with open(txt_path, "w") as f:
-        f.write("# MHC Groove Cavity Measurements (mhc_only — groove vazio)\n")
-        f.write("# volume_A3: soma do volume das cavidades (Å³)\n")
-        f.write("# area_A2: soma da área das cavidades (Å²)\n")
-        f.write("# avg_depth_A: média ponderada por volume da profundidade das cavidades (Å)\n")
-        f.write("# n_cavities: número de cavidades detectadas\n")
-        f.write("# gene_name: gene associado à estrutura ('unknown' se não anotado)\n")
+        f.write("# MHC Groove Cavity Measurements (mhc_only — empty groove)\n")
+        f.write("# volume_A3: sum of the cavity volumes (Å³)\n")
+        f.write("# area_A2: sum of the cavity areas (Å²)\n")
+        f.write("# avg_depth_A: volume-weighted average of the cavity depths (Å)\n")
+        f.write("# n_cavities: number of cavities detected\n")
+        f.write("# gene_name: gene associated with the structure ('unknown' if not annotated)\n")
         f.write("# binding_status: binder + ligand | binder only | ligand only | no contacts | unknown\n")
         f.write("#\n")
         f.write(measurements.to_string(index=False))
         f.write("\n\n")
-        f.write("# ── Estatísticas por classe ──\n")
+        f.write("# ── Statistics by class ──\n")
         f.write(stats.to_string())
         f.write("\n")
-    print(f"Medições de cavidade salvas (TXT): {txt_path}")
+    print(f"Cavity measurements saved (TXT): {txt_path}")
 
 
 def plot_volume_vs_helix(df: pd.DataFrame, outlier_threshold: float, output_prefix: str,
                           static=True, html=True):
     """
-    Scatter Inter-Helix Mean Nearest-Neighbor Distance (x) vs Total Cavity
-    Volume, groove vazio (y). Mesma estética do plot de profundidade vs
-    volume (_plot_static_generic / _plot_html_generic): outliers de volume
-    destacados/anotados, mesmo estilo de título/legenda/grade. Só estruturas
-    com helix_mean_nn_ca_dist não nulo são plotadas.
+    Scatter of Inter-Helix Mean Nearest-Neighbor Distance (x) vs Total Cavity
+    Volume, empty groove (y). Same aesthetic as the depth vs volume plot
+    (_plot_static_generic / _plot_html_generic): volume outliers
+    highlighted/annotated, same title/legend/grid style. Only structures
+    with non-null helix_mean_nn_ca_dist are plotted.
     """
     sub = df.dropna(subset=["helix_mean_nn_ca_dist", "volume"])
     if sub.empty:
-        print("Aviso: nenhuma estrutura com helix_mean_nn_ca_dist disponível; "
-              "pulando o plot volume vs helix_mean_nn_ca_dist.")
+        print("Warning: no structure with helix_mean_nn_ca_dist available; "
+              "skipping the volume vs helix_mean_nn_ca_dist plot.")
         return
 
     classes_ordered = order_classes_canonical(sub["mapped_class"].dropna().unique())
 
-    # NOVO: também por proteína (gene_name), como depth_vs_helix
+    # NEW: also by protein (gene_name), like depth_vs_helix
     genes_ordered = order_genes_canonical(sub["gene_name"].dropna().unique())
     gene_palette = build_gene_palette(genes_ordered)
 
@@ -697,20 +697,20 @@ def plot_volume_vs_helix(df: pd.DataFrame, outlier_threshold: float, output_pref
 
 def plot_depth_vs_helix(df: pd.DataFrame, output_prefix: str, static=True, html=True):
     """
-    Scatter Inter-Helix Mean Nearest-Neighbor Distance (x) vs Mean Depth
-    (y), groove vazio -- mesma estetica dos outros scatters (volume_vs_helix,
-    depth_vs_volume_by_class/gene). Sem anotacao de outlier (nao ha threshold de
-    profundidade definido no projeto) -- outlier_threshold bem alto garante
-    que nenhum ponto caia no ramo "outlier" de _plot_static_generic/
-    _plot_html_generic. Plotado por familia (mapped_class) e por gene.
+    Scatter of Inter-Helix Mean Nearest-Neighbor Distance (x) vs Mean Depth
+    (y), empty groove -- same aesthetic as the other scatters (volume_vs_helix,
+    depth_vs_volume_by_class/gene). No outlier annotation (there is no depth
+    threshold defined in the project) -- a very high outlier_threshold ensures
+    that no point falls into the "outlier" branch of _plot_static_generic/
+    _plot_html_generic. Plotted by family (mapped_class) and by gene.
     """
     sub = df.dropna(subset=["helix_mean_nn_ca_dist", "avg_depth"])
     if sub.empty:
-        print("Aviso: nenhuma estrutura com helix_mean_nn_ca_dist disponível; "
-              "pulando o plot depth vs helix_mean_nn_ca_dist.")
+        print("Warning: no structure with helix_mean_nn_ca_dist available; "
+              "skipping the depth vs helix_mean_nn_ca_dist plot.")
         return
 
-    NO_OUTLIER_THRESHOLD = 1e9  # avg_depth nunca chega nem perto disso
+    NO_OUTLIER_THRESHOLD = 1e9  # avg_depth never comes close to this
     classes_ordered = order_classes_canonical(sub["mapped_class"].dropna().unique())
     genes_ordered = order_genes_canonical(sub["gene_name"].dropna().unique())
     gene_palette = build_gene_palette(genes_ordered)
@@ -756,35 +756,35 @@ def main():
     required = [("--cavities", args.cavities), ("--annotations", args.annotations)]
     for label, path in required:
         if not Path(path).is_file():
-            print(f"Erro: arquivo não encontrado para {label}: {path}", file=sys.stderr)
+            print(f"Error: file not found for {label}: {path}", file=sys.stderr)
             sys.exit(1)
 
     if args.helices is not None and not Path(args.helices).is_file():
-        print(f"Erro: arquivo não encontrado para --helices: {args.helices}", file=sys.stderr)
+        print(f"Error: file not found for --helices: {args.helices}", file=sys.stderr)
         sys.exit(1)
 
-    # NOVO: garante que a pasta de saída (ex: output/) exista
+    # NEW: ensures the output folder (e.g.: output/) exists
     output_dir = Path(args.output_prefix).parent
     if str(output_dir) not in ("", "."):
         output_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"Carregando cavidades (mhc_only): {args.cavities}")
+    print(f"Loading cavities (mhc_only): {args.cavities}")
     agg = load_cavities(args.cavities)
-    print(f"Carregando anotações: {args.annotations}")
+    print(f"Loading annotations: {args.annotations}")
     ann = load_annotations(args.annotations)
 
     df = agg.merge(ann, on="pdb_id", how="left")
     n_no_ann = df["mapped_class"].isna().sum()
     if n_no_ann:
-        print(f"Aviso: {n_no_ann} estruturas sem anotação correspondente (mapped_class NaN)")
+        print(f"Warning: {n_no_ann} structures with no matching annotation (mapped_class NaN)")
     df["binding_status"] = df["binding_status"].fillna("unknown")
     if "gene_name" not in df.columns:
         df["gene_name"] = "unknown"
     else:
         df["gene_name"] = df["gene_name"].fillna("unknown")
 
-    # NOVO: exclusão de outliers confirmados manualmente (ver
-    # helices/helix_outlier_excluded_pdbs.csv no CLAUDE.md)
+    # NEW: exclusion of manually confirmed outliers (see
+    # helices/helix_outlier_excluded_pdbs.csv in CLAUDE.md)
     if args.exclude_ids:
         ids_to_drop = {i.strip().upper() for i in args.exclude_ids.split(",")}
         mask = df["pdb_id"].isin(ids_to_drop)
@@ -792,7 +792,7 @@ def main():
             print(f"Excluding {mask.sum()} row(s) matching --exclude_ids: {sorted(ids_to_drop & set(df.loc[mask, 'pdb_id']))}")
         df = df[~mask]
 
-    # NOVO: exclusão de classes inteiras (decisão do supervisor, ver CLAUDE.md)
+    # NEW: exclusion of entire classes (supervisor decision, see CLAUDE.md)
     if args.exclude_class:
         classes_to_drop = {c.strip() for c in args.exclude_class.split(",")}
         mask = df["mapped_class"].isin(classes_to_drop)
@@ -800,27 +800,27 @@ def main():
             print(f"Excluding {mask.sum()} row(s) matching --exclude_class: {sorted(classes_to_drop)}")
         df = df[~mask]
 
-    # Mesmo filtro do script original: descarta linhas sem avg_depth válido
-    # ou com volume <= 0.
+    # Same filter as the original script: drops rows without a valid avg_depth
+    # or with volume <= 0.
     cavity_df = df[(df["avg_depth"].notna()) & (df["volume"] > 0)].copy()
 
-    print(f"\nEstruturas com cavidade válida em mhc_only: {len(cavity_df)}")
-    print(f"\nPor classe:\n{cavity_df['mapped_class'].value_counts().to_string()}")
-    print(f"\nPor binding status:\n{cavity_df['binding_status'].value_counts().to_string()}")
-    print(f"\nPor gene:\n{cavity_df['gene_name'].value_counts().to_string()}")
+    print(f"\nStructures with valid cavity in mhc_only: {len(cavity_df)}")
+    print(f"\nBy class:\n{cavity_df['mapped_class'].value_counts().to_string()}")
+    print(f"\nBy binding status:\n{cavity_df['binding_status'].value_counts().to_string()}")
+    print(f"\nBy gene:\n{cavity_df['gene_name'].value_counts().to_string()}")
 
     cavity_out = cavity_df[cavity_df["volume"] > args.outlier_threshold]
-    print(f"\nOutliers de volume (>{args.outlier_threshold} Å³): {len(cavity_out)}")
+    print(f"\nVolume outliers (>{args.outlier_threshold} Å³): {len(cavity_out)}")
     if not cavity_out.empty:
         print(cavity_out[["pdb_id", "mapped_class",
                           "binding_status", "gene_name", "volume", "avg_depth"]].to_string(index=False))
 
     cavity_stats = compute_cavity_stats(cavity_df)
-    print(f"\nEstatísticas de cavidade (mhc_only) por classe:\n{cavity_stats.to_string()}\n")
+    print(f"\nCavity statistics (mhc_only) by class:\n{cavity_stats.to_string()}\n")
 
     gene_available = (cavity_df["gene_name"] != "unknown").any()
     if not gene_available:
-        print("Aviso: gene_name ausente/vazio em todas as linhas — plot depth_vs_volume_by_gene pulado.")
+        print("Warning: gene_name absent/empty in all rows — depth_vs_volume_by_gene plot skipped.")
 
     if not args.no_static:
         plot_static_by_class(cavity_df, args.outlier_threshold, args.output_prefix)
@@ -835,11 +835,11 @@ def main():
             plot_html_by_gene(cavity_df, args.outlier_threshold, args.output_prefix)
 
     if args.helices is not None:
-        print(f"Carregando hélices: {args.helices}")
+        print(f"Loading helices: {args.helices}")
         helices = load_helices(args.helices)
         n_matched = cavity_df["pdb_id"].isin(helices["pdb_id"]).sum()
         cavity_df = cavity_df.merge(helices, on="pdb_id", how="left")
-        print(f"[helices] helix_mean_nn_ca_dist casado para {n_matched} de {len(cavity_df)} estruturas")
+        print(f"[helices] helix_mean_nn_ca_dist matched for {n_matched} of {len(cavity_df)} structures")
         if not args.no_static or not args.no_html:
             plot_volume_vs_helix(cavity_df, args.outlier_threshold, args.output_prefix,
                                   static=not args.no_static, html=not args.no_html)

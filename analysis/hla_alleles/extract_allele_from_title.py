@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Fase 1 da analise de distribuicao de alelos HLA: minerar o alelo diretamente
-do _struct.title dos .cif brutos (step2/pdb/1_assemblies), restrito as
-estruturas classicas HLA-A/B/C/E/F/G (step9_annotations.csv).
+Phase 1 of the HLA allele distribution analysis: mine the allele directly
+from the _struct.title of the raw .cif files (step2/pdb/1_assemblies),
+restricted to the classical HLA-A/B/C/E/F/G structures (step9_annotations.csv).
 
-Uso:
+Usage:
     python3 extract_allele_from_title.py \
         --annotations ../../pdb_data/filter/step9/pdb/step9_annotations.csv \
         --cif_dir ../../pdb_data/filter/step2/pdb/1_assemblies \
@@ -19,34 +19,34 @@ from collections import Counter
 
 CLASSICAL_GENES = {"HLA-A", "HLA-B", "HLA-C", "HLA-E", "HLA-F", "HLA-G"}
 
-# Letra do gene classico, usada tanto para ancorar o match quanto para
-# resolver notacoes sem a letra escrita (ex: "HLA*1101" -> usa a letra
-# conhecida do gene_name em vez de adivinhar do texto).
+# Letter of the classical gene, used both to anchor the match and to
+# resolve notations without the letter written out (e.g.: "HLA*1101" -> uses
+# the known letter from gene_name instead of guessing from the text).
 GENE_LETTERS = "ABCEFG"
 
-# Padrao 1: "HLA" (opcional "-"/" ") + letra do gene (opcional) + "*"/" " (opcional) + digitos (+ ":" + digitos opcional)
+# Pattern 1: "HLA" (optional "-"/" ") + gene letter (optional) + "*"/" " (optional) + digits (+ ":" + optional digits)
 PATTERN_WITH_HLA = re.compile(
     r"HLA[\s\-]?([A-G])?\s*\*?\s*(\d{1,4})(?:\s*:\s*(\d{2,3}))?",
     re.IGNORECASE,
 )
 
-# Padrao 2: bare "LETRA*digitos(:digitos)?" sem prefixo HLA (ex: "B*4405", "B*3508")
-# exige "*" para reduzir falso positivo (evita "B2M", "A2" solto fora de contexto).
+# Pattern 2: bare "LETTER*digits(:digits)?" with no HLA prefix (e.g.: "B*4405", "B*3508")
+# requires "*" to reduce false positives (avoids "B2M", loose "A2" out of context).
 PATTERN_BARE_STAR = re.compile(
     r"\b([A-G])\s*\*\s*(\d{1,4})(?:\s*:\s*(\d{2,3}))?\b",
 )
 
-# Padrao 3: bare "LETRAdd" ou "LETRAdddd" sem "*" e sem HLA, mas com word boundary
-# nos dois lados, digito nao seguido de letra (evita "B2M", "G12D" de KRAS-G12D),
-# e NAO precedido por "<letra>-" (evita falso positivo em nomes de antigeno tipo
-# "MAGE-A10", "MAGE-A3" sendo lidos como alelo HLA-A10/A03).
+# Pattern 3: bare "LETTERdd" or "LETTERdddd" with no "*" and no HLA, but with a word
+# boundary on both sides, digit not followed by a letter (avoids "B2M", "G12D" from
+# KRAS-G12D), and NOT preceded by "<letter>-" (avoids false positives in antigen
+# names like "MAGE-A10", "MAGE-A3" being read as HLA-A10/A03 allele).
 PATTERN_BARE_PLAIN = re.compile(
     r"(?<!\w-)\b([A-G])(\d{2}|\d{4})\b(?![A-Za-z])",
 )
 
 
 def normalize_digits(gene_letter, digits, subtype):
-    """Retorna (allele_normalizado, resolucao) a partir dos digitos capturados."""
+    """Returns (normalized_allele, resolution) from the captured digits."""
     digits = digits.strip()
     if subtype:
         subtype = subtype.strip()
@@ -62,21 +62,21 @@ def normalize_digits(gene_letter, digits, subtype):
     if len(digits) in (1, 2):
         group = digits.zfill(2)
         if group == "00":
-            # grupo "00" nao existe na nomenclatura HLA -> provavel erro de
-            # digitacao no titulo original (ex: "HLA-A0e" em vez de "A02").
-            # Rejeita em vez de inventar um alelo.
+            # group "00" does not exist in HLA nomenclature -> likely typo
+            # in the original title (e.g.: "HLA-A0e" instead of "A02").
+            # Rejects instead of inventing an allele.
             return None, None
         return f"{gene_letter}*{group}", "2-digit"
 
     if len(digits) == 3:
-        # ambiguo: poderia ser 2+1 truncado ou typo. Nao resolver, so sinalizar.
+        # ambiguous: could be a truncated 2+1 or a typo. Do not resolve, just flag.
         return f"{gene_letter}*{digits}?", "ambiguous_3digit"
 
     return None, None
 
 
 def extract_candidates(title, known_letter):
-    """Varre o titulo com os 3 padroes e retorna lista de (allele_norm, resolucao, raw_match)."""
+    """Scans the title with the 3 patterns and returns a list of (allele_norm, resolution, raw_match)."""
     candidates = []
 
     for m in PATTERN_WITH_HLA.finditer(title):
@@ -86,9 +86,9 @@ def extract_candidates(title, known_letter):
             if letter not in GENE_LETTERS:
                 continue
             if letter != known_letter:
-                # titulo menciona outro gene HLA classico que nao o anotado
-                # para este pdb_id -> provavelmente outra molecula mencionada
-                # na mesma frase (ex: comparacao). Nao usar, mas registrar.
+                # title mentions another classical HLA gene, not the one annotated
+                # for this pdb_id -> probably another molecule mentioned
+                # in the same sentence (e.g.: a comparison). Do not use, but record.
                 candidates.append((None, "conflict_gene_letter", m.group(0).strip()))
                 continue
         else:
@@ -161,8 +161,8 @@ def main():
         real_hits = [c for c in candidates if c[1] != "conflict_gene_letter"]
         conflicts = [c for c in candidates if c[1] == "conflict_gene_letter"]
 
-        # agrupa por grupo de 2 digitos (ex: "A*02" e "A*02:01" sao o MESMO
-        # alelo em resolucoes diferentes, nao uma ambiguidade real)
+        # groups by 2-digit group (e.g.: "A*02" and "A*02:01" are the SAME
+        # allele at different resolutions, not a real ambiguity)
         distinct_groups = sorted(set(c[0].split(":")[0].rstrip("?") for c in real_hits))
 
         if not real_hits:
@@ -170,7 +170,7 @@ def main():
             allele_final, resolution = "", "none"
         elif len(distinct_groups) == 1:
             status = "hit"
-            # prefere a resolucao mais fina entre hits repetidos do mesmo alelo
+            # prefers the finest resolution among repeated hits of the same allele
             allele_final, resolution = real_hits[0][0], real_hits[0][1]
             for a, r, _raw in real_hits:
                 if r == "4-digit":
@@ -203,15 +203,15 @@ def main():
         writer.writerows(rows_out)
 
     total = len(rows_out)
-    print(f"Total de estruturas HLA classico processadas: {total}")
+    print(f"Total classical HLA structures processed: {total}")
     print()
-    print("Distribuicao por resolucao (status do match):")
+    print("Distribution by resolution (match status):")
     for res, count in resolution_counter.most_common():
         print(f"  {res:20s} {count:4d}  ({count/total:.1%})")
     print()
-    print(f"CSV salvo em: {args.out}")
+    print(f"CSV saved to: {args.out}")
     print()
-    print("Top 20 alelos (nivel 2 digitos, agregando 4-digitos pelo grupo):")
+    print("Top 20 alleles (2-digit level, aggregating 4-digits by group):")
     for allele, count in allele_2digit_counter.most_common(20):
         print(f"  {allele:10s} {count:4d}")
 

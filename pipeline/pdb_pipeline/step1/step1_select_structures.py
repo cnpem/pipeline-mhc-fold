@@ -14,9 +14,9 @@ import pandas as pd
 # Configuration
 # =========================
 
-# NOVO: PIPELINE_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
-# Atenção: aqui PIPELINE_DIR aponta para pdb_data/ (não pdb_data/filter/ como nos demais steps) —
-# inconsistência pré-existente no script original, mantida para não mudar o comportamento atual.
+# NEW: PIPELINE_DIR configurable via env var, with a fallback relative to the script (portable across machines).
+# Note: here PIPELINE_DIR points to pdb_data/ (not pdb_data/filter/ like in the other steps) —
+# pre-existing inconsistency in the original script, kept so as not to change the current behavior.
 PIPELINE_DIR = Path(os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent.parent)))
 
 DATASET = "pdb"  # "pdb" or "afdb"

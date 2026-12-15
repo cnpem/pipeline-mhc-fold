@@ -36,7 +36,7 @@ from Bio.PDB import PDBIO, PDBParser, Select, is_aa
 # Configuration
 # =========================================================
 
-# NOVO: PIPELINE_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: PIPELINE_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 PIPELINE_DIR = Path(
     os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent))
 )

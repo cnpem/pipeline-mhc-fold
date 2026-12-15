@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
 """
-Monta a grade combinada dos renders de glicosilacao por gene (variante
-presenca/ausencia -- ver render_glyco_presence_chimerax.py), com o nome
-do gene/classe escrito embaixo de cada estrutura. Copia direta da logica
-de assemble_grid_with_labels.py, so trocando os paths pra pasta/sufixo
-"_presence".
+Assembles the combined grid of per-gene glycosylation renders (presence/
+absence variant -- see render_glyco_presence_chimerax.py), with the
+gene/class name written below each structure. Direct copy of the logic
+of assemble_grid_with_labels.py, only swapping the paths for the
+"_presence" folder/suffix.
 
-Pre-requisito: rodar render_glyco_presence_chimerax.py e depois o batch
+Prerequisite: run render_glyco_presence_chimerax.py and then the batch
 render (`chimerax --nogui --offscreen --script _batch_render_all.cxc --exit`)
-pra gerar os PNGs individuais antes de rodar este script.
+to generate the individual PNGs before running this script.
 
-Uso:
+Usage:
     python3 assemble_grid_presence.py
 """
 
 import csv
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
-ANALYSIS_DIR = Path("/home/rocio.maidana/Documents/pMHCfold/version6/analysis/glycosylation")
+ANALYSIS_DIR = Path(os.environ.get("ANALYSIS_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/glycosylation"))
 OUT_DIR = ANALYSIS_DIR / "output_representative_renders_presence"
 
 COLUMNS = 4
@@ -28,12 +29,12 @@ PADDING = 4
 LABEL_HEIGHT = 170
 FONT_SIZE = 72
 FONT_SIZE_SUB = 56
-AUTOCROP_MARGIN = 20  # px de respiro mantido em volta da estrutura apos recortar o fundo branco
+AUTOCROP_MARGIN = 20  # px of breathing room kept around the structure after cropping the white background
 
 
 def autocrop_whitespace(im, margin=AUTOCROP_MARGIN):
-    # NOVO: recorta a margem branca em torno da estrutura (mesma escala,
-    # nao redimensiona) pra reduzir o espaco vazio entre as estruturas na grade
+    # NEW: crops the white margin around the structure (same scale,
+    # no resizing) to reduce the empty space between structures in the grid
     bg = Image.new(im.mode, im.size, (255, 255, 255))
     diff = ImageChops.difference(im, bg)
     bbox = diff.getbbox()
@@ -73,12 +74,12 @@ for entry in order:
     gene, rep = entry["gene"], entry["rep"]
     path = OUT_DIR / f"{gene}_glyco_presence.png"
     if not path.exists():
-        print(f"AVISO: {path} nao existe -- rodar o batch render primeiro. Pulando {gene}.")
+        print(f"WARNING: {path} does not exist -- run the batch render first. Skipping {gene}.")
         continue
     images.append((gene, rep, autocrop_whitespace(Image.open(path).convert("RGB"))))
 
 if not images:
-    raise SystemExit("Nenhum PNG individual encontrado -- rodar o batch render primeiro.")
+    raise SystemExit("No individual PNG found -- run the batch render first.")
 
 cell_w = max(im.width for _, _, im in images)
 cell_h = max(im.height for _, _, im in images)
@@ -103,7 +104,7 @@ for i, (gene, rep, im) in enumerate(images):
     cell_x = PADDING + col * (cell_w + PADDING)
     cell_y = PADDING + row * (cell_h + LABEL_HEIGHT + PADDING)
     x = cell_x + (cell_w - im.width) // 2
-    y = cell_y + (cell_h - im.height)  # alinhado embaixo, pra rotulo ficar na mesma linha
+    y = cell_y + (cell_h - im.height)  # bottom-aligned, so the label stays on the same line
     canvas.paste(im, (x, y))
 
     label = f"{gene} ({rep})"
@@ -118,4 +119,4 @@ for i, (gene, rep, im) in enumerate(images):
 
 out_path = OUT_DIR / "all_genes_glyco_presence_grid.png"
 canvas.save(out_path)
-print(f"wrote {out_path} ({len(images)} genes, {COLUMNS} colunas x {rows} linhas)")
+print(f"wrote {out_path} ({len(images)} genes, {COLUMNS} columns x {rows} rows)")

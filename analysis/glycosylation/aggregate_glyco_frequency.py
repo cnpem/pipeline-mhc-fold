@@ -1,35 +1,36 @@
 #!/usr/bin/env python3
 """
-Agrega os sites de glicosilacao ja mapeados pra numeracao da representante
-de cada gene (saida de map_glyco_to_representatives.py) numa tabela de
-frequencia por posicao, com o tipo de acucar dominante naquele site.
+Aggregates the glycosylation sites already mapped to the numbering of the
+representative of each gene (output of map_glyco_to_representatives.py) into
+a frequency-per-position table, with the dominant sugar type at that site.
 
-Classificacao do "tipo de acucar" por site (motivo: a raiz de todo
-N-glicano e sempre NAG -- ver glyco_trees.csv/scan_glycosylation_pre_cleaning.py
--- entao colorir/agrupar pelo resname da raiz nunca varia; o que varia de
-verdade e a composicao da arvore completa naquele site):
-  Fucosylated             -- arvore contem FUC (core-fucosilacao)
-  High-mannose/branched   -- contem MAN/BMA, sem FUC
-  NAG only (truncated)    -- so o NAG raiz foi modelado (glicano truncado
-                              na densidade eletronica, ou biologicamente
-                              minimo)
-  Other extension         -- outras extensoes (GLC/NDG) sem FUC/MAN/BMA
+Classification of the "sugar type" per site (reason: the root of every
+N-glycan is always NAG -- see glyco_trees.csv/scan_glycosylation_pre_cleaning.py
+-- so coloring/grouping by the root resname never varies; what actually
+varies is the composition of the full tree at that site):
+  Fucosylated             -- tree contains FUC (core fucosylation)
+  High-mannose/branched   -- contains MAN/BMA, no FUC
+  NAG only (truncated)    -- only the root NAG was modeled (glycan truncated
+                              in the electron density, or biologically
+                              minimal)
+  Other extension         -- other extensions (GLC/NDG) with no FUC/MAN/BMA
 
-Frequencia por (gene, posicao) -- formula exata:
-    n_structures = nº de estruturas UNICAS desse gene com glicosilacao
-                   confirmada naquela posicao (dedupe: 2+ glicanos da
-                   mesma estrutura mapeados pro mesmo residuo contam 1 so)
-    gene_total   = nº TOTAL de estruturas desse gene no dataset inteiro
-                   (glicosiladas ou nao -- gene_totals.json, vindo de
-                   step9_annotations.csv)
+Frequency per (gene, position) -- exact formula:
+    n_structures = number of UNIQUE structures of that gene with confirmed
+                   glycosylation at that position (dedupe: 2+ glycans from
+                   the same structure mapped to the same residue count as 1
+                   only)
+    gene_total   = TOTAL number of structures of that gene in the entire
+                   dataset (glycosylated or not -- gene_totals.json, coming
+                   from step9_annotations.csv)
     frequency    = n_structures / gene_total
-Ex.: EPCR pos 22 -> 6/11 = 0.5455 (6 das 11 estruturas de EPCR no dataset
-tem glicano ali). NOTA: essa frequencia bruta (0-1, comparavel entre genes)
-e diferente da intensidade de cor usada no render -- ver header de
-render_glyco_freq_chimerax.py, que normaliza por dentro de cada gene
-(senao genes grandes tipo HLA-A/B nunca ficariam saturados).
+E.g.: EPCR pos 22 -> 6/11 = 0.5455 (6 of the 11 EPCR structures in the
+dataset have a glycan there). NOTE: this raw frequency (0-1, comparable
+across genes) is different from the color intensity used in the render --
+see the header of render_glyco_freq_chimerax.py, which normalizes within
+each gene (otherwise large genes like HLA-A/B would never saturate).
 
-Inputs (pasta desta analise):
+Inputs (this analysis folder):
   glyco_mapped_to_representatives.csv  (map_glyco_to_representatives.py)
   glyco_trees.csv                      (scan_glycosylation_pre_cleaning.py)
   gene_totals.json                     (scan_glycosylation_pre_cleaning.py)
@@ -37,16 +38,17 @@ Inputs (pasta desta analise):
 Output:
   glyco_frequency_by_gene_representative.csv
 
-Uso:
+Usage:
     python3 aggregate_glyco_frequency.py
 """
 
 import csv
 import json
+import os
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ANALYSIS_DIR = Path("/home/rocio.maidana/Documents/pMHCfold/version6/analysis/glycosylation")
+ANALYSIS_DIR = Path(os.environ.get("ANALYSIS_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/glycosylation"))
 
 
 def categorize(composition: str) -> str:
@@ -61,7 +63,7 @@ def categorize(composition: str) -> str:
 
 
 def main():
-    # site (pdb_id, attach_resseq na cadeia A) -> categoria de composicao
+    # site (pdb_id, attach_resseq on chain A) -> composition category
     trees = {
         (t["pdb_id"], int(t["attach_resseq"])): categorize(t["composition"])
         for t in csv.DictReader(open(ANALYSIS_DIR / "glyco_trees.csv"))
@@ -109,7 +111,7 @@ def main():
 
     genes = sorted(set(r["gene"] for r in out_rows))
     print(f"DONE. {len(out_rows)} sites -> {out_path}")
-    print(f"Genes com glicosilacao confirmada na cadeia A: {genes}")
+    print(f"Genes with confirmed glycosylation on chain A: {genes}")
 
 
 if __name__ == "__main__":

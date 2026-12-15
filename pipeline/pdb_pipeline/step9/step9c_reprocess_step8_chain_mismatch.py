@@ -1,46 +1,46 @@
 #!/usr/bin/env python3
 """
-NOVO: reconcilia cirurgicamente 3 estruturas onde o arquivo remodelado do
-step8 (ferramenta externa, sem script no repo) diverge do conjunto de
-cadeias binder/ligante ja classificado pelo step6/step7 -- reportado pela
-Giovanna (7Q15, 7OKV) e achado numa varredura sistematica das 85 estruturas
-remodeladas comparando cadeias step7 vs step8 (9OHX).
+NEW: surgically reconciles 3 structures where the remodeled file from
+step8 (external tool, no script in the repo) diverges from the set of
+binder/ligand chains already classified by step6/step7 -- reported by
+Giovanna (7Q15, 7OKV) and found in a systematic scan of the 85 remodeled
+structures comparing step7 vs step8 chains (9OHX).
 
-Casos (nenhum tem entrada em binder_removals.csv, ou seja, nenhuma das 3
-divergencias e uma remocao manual intencional):
+Cases (none has an entry in binder_removals.csv, i.e. none of the 3
+divergences is an intentional manual removal):
 
-  - 7Q15: step7 tem cadeia C (binder, step7_binders.csv). O arquivo do
-    step8 (7q15_modeled_loop.pdb) so tem cadeia A -- a cadeia C sumiu.
-  - 9OHX: step7 tem cadeia C (ligante EKG, step7_ligands.csv). O arquivo
-    do step8 nao tem essa cadeia C, mas tem uma cadeia E nova com um
-    ligante DIFERENTE (R16) que nunca passou pela classificacao do
-    step6/step7.
-  - 7OKV: do step5 ao step7 so existe cadeia A (MHC), nunca houve
-    ligante/binder registrado. O arquivo do step8 introduziu uma cadeia B
-    nova com ligante R16.
+  - 7Q15: step7 has chain C (binder, step7_binders.csv). The step8 file
+    (7q15_modeled_loop.pdb) only has chain A -- chain C disappeared.
+  - 9OHX: step7 has chain C (ligand EKG, step7_ligands.csv). The step8
+    file does not have this chain C, but has a new chain E with a
+    DIFFERENT ligand (R16) that never went through step6/step7
+    classification.
+  - 7OKV: from step5 to step7 only chain A (MHC) exists, there was never
+    a registered ligand/binder. The step8 file introduced a new chain B
+    with ligand R16.
 
-R16 esta na blacklist do step6 (step6/residue_removal_list.csv) -- aditivo
-de cristalizacao, nao ligante real. Como o step8 roda fora do pipeline
-(depois do ponto onde o filtro de blacklist age), essas atomos de R16
-nunca foram filtrados. EKG e um ligante real, corretamente classificado
-pelo step7 -- so foi perdido porque o step8 nao preservou essa cadeia ao
-remodelar.
+R16 is on the step6 blacklist (step6/residue_removal_list.csv) --
+crystallization additive, not a real ligand. Since step8 runs outside the
+pipeline (after the point where the blacklist filter acts), those R16
+atoms were never filtered. EKG is a real ligand, correctly classified
+by step7 -- it was only lost because step8 did not preserve that chain
+while remodeling.
 
-Fix: para cada uma das 3, reconstroi um "modified_pdbs/<pdb>_mhc_complex.pdb"
-= cadeia A do step8 (MHC remodelada) + cadeias nao-A do step7 que estavam
-registradas em step7_binders.csv/step7_ligands.csv (nunca as cadeias
-novas/nao registradas do step8, ex: R16). Isso restaura o binder/ligante
-perdido e garante que nenhum residuo de blacklist introduzido pelo step8
-sobreviva no complexo final. step7_binders.csv/step7_ligands.csv/
-step9_annotations.csv ja estavam corretos (baseados no step7); nenhuma
-dessas CSVs precisa de patch, so o conteudo fisico do PDB final.
+Fix: for each of the 3, rebuilds a "modified_pdbs/<pdb>_mhc_complex.pdb"
+= step8's chain A (remodeled MHC) + step7's non-A chains that were
+registered in step7_binders.csv/step7_ligands.csv (never the new/
+unregistered chains from step8, e.g.: R16). This restores the lost
+binder/ligand and guarantees that no blacklisted residue introduced by
+step8 survives in the final complex. step7_binders.csv/step7_ligands.csv/
+step9_annotations.csv were already correct (based on step7); none of
+those CSVs need a patch, only the physical content of the final PDB.
 
-Depois disso, reprocessa step9_separate_mhc_complexes.process_one() para as
-3 (resolve_pdb_path vai pegar o modified_pdbs regenerado com prioridade),
-regenerando 5_mhc_complex/6_mhc_binder/1_mhc_only/2_binders/3_mhc_all/
-4_mhc_ligands + merge em step9_residues.csv.
+After this, reprocesses step9_separate_mhc_complexes.process_one() for the
+3 (resolve_pdb_path will pick up the regenerated modified_pdbs with
+priority), regenerating 5_mhc_complex/6_mhc_binder/1_mhc_only/2_binders/
+3_mhc_all/4_mhc_ligands + merging into step9_residues.csv.
 
-Backups dos arquivos sobrescritos em .backup_step8_mismatch_fix/.
+Backups of the overwritten files in .backup_step8_mismatch_fix/.
 """
 
 import importlib.util
@@ -50,12 +50,12 @@ from pathlib import Path
 
 from Bio.PDB import PDBIO, PDBParser
 
-# NOVO: FILTER_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: FILTER_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 FILTER_DIR = Path(os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent)))
 
 # pdb_id -> (chains to keep from step7 filtered structure, in addition to
 # step8's chain A)
-# NOVO: 2026-09-03 - user reverted the 7Q15/9OHX fixes (those splice a real
+# NEW: 2026-09-03 - user reverted the 7Q15/9OHX fixes (those splice a real
 # binder/ligand chain that step8 lost entirely from step7 into the step8
 # file - a merge of biological content across pipeline stages, which the
 # user does not want done automatically). 7OKV (pure removal of an
@@ -109,8 +109,8 @@ def main():
 
         step8_path = FILTER_DIR / "step8" / "pdb" / "1_mhc_remodeled" / f"{pdb_lower}_modeled_loop.pdb"
         step7_path = FILTER_DIR / "step7" / "pdb" / "1_filtered_structures" / f"{pdb_lower}_mhc_complex.pdb"
-        assert step8_path.is_file(), f"nao encontrado: {step8_path}"
-        assert step7_path.is_file(), f"nao encontrado: {step7_path}"
+        assert step8_path.is_file(), f"not found: {step8_path}"
+        assert step7_path.is_file(), f"not found: {step7_path}"
 
         step8_structure = parser.get_structure(pdb_id, str(step8_path))
         step8_model = step8_structure[0]
@@ -125,7 +125,7 @@ def main():
             step7_structure = parser.get_structure(pdb_id, str(step7_path))
             step7_model = step7_structure[0]
             for chain_id in case["keep_from_step7"]:
-                assert chain_id in step7_model, f"{pdb_id}: cadeia {chain_id} nao encontrada no step7"
+                assert chain_id in step7_model, f"{pdb_id}: chain {chain_id} not found in step7"
                 chain = step7_model[chain_id]
                 step7_model.detach_child(chain_id)
                 step8_model.add(chain)
@@ -182,7 +182,7 @@ def main():
         rows = step9.process_one(pdb_path=step7_pdb_path, binders=binders, ligands=ligands)
         assert rows is not None, f"{pdb_id}: process_one retornou None"
         all_rows.extend(rows)
-        print(f"[OK] {pdb_id}: {len(rows)} linhas de residuo flagado")
+        print(f"[OK] {pdb_id}: {len(rows)} flagged-residue rows")
 
     backup(step9.RESIDUES_CSV)
     cols = ["pdb_id", "resname", "resid", "type", "nonstandard", "in_ptm_dict"]
@@ -206,7 +206,7 @@ def main():
             shutil.copy2(binder_src, binder_dst)
             print(f"[RECOPIED] {binder_dst}")
 
-    print(f"\n[DONE] Reconciliacao step8/step7 concluida para {', '.join(CASES)}.")
+    print(f"\n[DONE] step8/step7 reconciliation complete for {', '.join(CASES)}.")
 
 
 if __name__ == "__main__":

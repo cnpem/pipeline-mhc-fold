@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-plot_scatter.py — Scatter plot universal (versão FULL: eixos + legenda)
+plot_scatter.py — Universal scatter plot (FULL version: axes + legend)
 
-Derivado de `pca_mhc_analysis_video.ipynb`. Mantém o mesmo estilo visual
-(Nature-like, spines com alpha, sem ticks, legenda externa com contagem n).
+Derived from `pca_mhc_analysis_video.ipynb`. Keeps the same visual style
+(Nature-like, spines with alpha, no ticks, external legend with n count).
 
-Uso mínimo:
+Minimal usage:
     python plot_scatter.py --csv dados.csv --x PC1 --y PC2 --title "PCA — MHC-I"
 
-Outros exemplos:
+Other examples:
     python plot_scatter.py --csv umap.csv --x UMAP1 --y UMAP2 \
         --title "UMAP" --xlabel "UMAP 1" --ylabel "UMAP 2" --prefix umap
 
-    # destacar classes específicas (as demais ficam cinza)
+    # highlight specific classes (the rest stay gray)
     python plot_scatter.py --csv dados.csv --x PC1 --y PC2 --title "MR1 focus" \
         --highlight "MR1" "MR1 SC"
 
-    # rótulos de centróide por classe
+    # centroid labels per class
     python plot_scatter.py --csv dados.csv --x PC1 --y PC2 --title "PCA" --centroids
 
-Os valores no bloco SETUP abaixo são os *defaults*; qualquer flag de CLI
-sobrescreve o default correspondente.
+The values in the SETUP block below are the *defaults*; any CLI flag
+overrides the corresponding default.
 """
 
 from __future__ import annotations
@@ -51,17 +51,17 @@ except ImportError:
 
 
 # ╔══════════════════════════════════════════════════════════════════════════════╗
-# ║                       S E T U P  —  defaults, edite aqui                     ║
+# ║                       S E T U P  —  defaults, edit here                      ║
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
-# ── Entrada ───────────────────────────────────────────────────────────────────
+# ── Input ─────────────────────────────────────────────────────────────────────
 CSV_PATH      = "pca_coordinates.csv"
 X_COLUMN      = "PC1"
 Y_COLUMN      = "PC2"
-TITLE         = ""                 # "" = sem título
-LABEL_COLUMN  = "mapped_class"     # coluna das classes (fixa no projeto)
+TITLE         = ""                 # "" = no title
+LABEL_COLUMN  = "mapped_class"     # class column (fixed in the project)
 
-# ── Saída ─────────────────────────────────────────────────────────────────────
+# ── Output ────────────────────────────────────────────────────────────────────
 OUTPUT_DIR    = Path("figures")
 PREFIX        = "scatter"
 SAVE_PDF      = True
@@ -72,29 +72,29 @@ DPI           = 300
 FIG_W         = 7
 FIG_H         = 6.25
 
-# ── Moldura do gráfico (spines) ───────────────────────────────────────────────
-# Spines top/right sempre ocultas (via rcParams); só bottom/left são desenhadas.
-AXES_FRAME_ALPHA = 1.0    # 0.0 = invisível · 1.0 = totalmente opaco
+# ── Plot frame (spines) ──────────────────────────────────────────────────────
+# Top/right spines always hidden (via rcParams); only bottom/left are drawn.
+AXES_FRAME_ALPHA = 1.0    # 0.0 = invisible · 1.0 = fully opaque
 SPINE_LW         = 0.8
 SPINE_COLOR      = "black"
-SHOW_TICKS       = True   # True = mostra ticks e números nos eixos
+SHOW_TICKS       = True   # True = shows ticks and numbers on the axes
 
-# ── Pontos ────────────────────────────────────────────────────────────────────
-# Marcadores sólidos (fill = edge, mesma cor), sem transparência -- igual ao
-# scatter de afdb_similarities/script.py.
+# ── Points ────────────────────────────────────────────────────────────────────
+# Solid markers (fill = edge, same color), no transparency -- same as the
+# scatter in afdb_similarities/script.py.
 POINT_SIZE      = 32
-ALPHA_FULL      = 1.0     # alpha padrão (sem highlight)
-ALPHA_HIGHLIGHT = 1.0     # alpha das classes destacadas
-ALPHA_GREY      = 0.18    # alpha das classes não-destacadas
+ALPHA_FULL      = 1.0     # default alpha (no highlight)
+ALPHA_HIGHLIGHT = 1.0     # alpha of the highlighted classes
+ALPHA_GREY      = 0.18    # alpha of the non-highlighted classes
 MARKER          = "o"
 EDGE_LW         = 1.0
-RASTERIZED      = True    # pontos rasterizados no PDF (arquivo mais leve)
+RASTERIZED      = True    # rasterized points in the PDF (lighter file)
 
-# ── Destaque de classes ───────────────────────────────────────────────────────
-HIGHLIGHT_CLASSES = None  # None = todas coloridas · ["MR1", "CD1"] = destaca só essas
+# ── Class highlighting ───────────────────────────────────────────────────────
+HIGHLIGHT_CLASSES = None  # None = all colored · ["MR1", "CD1"] = highlight only these
 GREY_COLOR        = "#C0C0C0"
 
-# ── Rótulos de centróide ──────────────────────────────────────────────────────
+# ── Centroid labels ──────────────────────────────────────────────────────────
 SHOW_CENTROID_LABELS = False
 CENTROID_FONTSIZE    = 8.5
 CENTROID_FONTWEIGHT  = "bold"
@@ -102,9 +102,9 @@ CENTROID_LABEL_PAD   = 0.04
 CENTROID_BBOX        = True
 CENTROID_BBOX_ALPHA  = 0.55
 CENTROID_BBOX_PAD    = 2
-CENTROID_STAT        = "median"   # "median" ou "mean"
+CENTROID_STAT        = "median"   # "median" or "mean"
 
-# ── Paleta de cores — mesma usada nos outros scripts do projeto ───────────────
+# ── Color palette — same used in the other scripts of the project ────────────
 COLOR_CLASS = {
     "HLA Class Ia":     "#2878C8",
     "HLA Class Ib":     "#6BAEE0",
@@ -126,10 +126,10 @@ COLOR_CLASS = {
 }
 FALLBACK_COLOR = "#888888"
 
-# NOVO: ordem canônica por gene (mesma ordem usada em
+# NEW: canonical order by gene (same order used in
 # helices/legacy_dssp/plots/plot_heatmap.py::GENE_ORDER) -- HLA -> MR1 -> CD1 -> EPCR ->
-# ZAG -> HFE -> FcRn -> MIC -> ULBP -> UL18 -> OMCP -> 2L. Usada por
-# --class-order gene_order (tipicamente combinado com --label-column gene_name).
+# ZAG -> HFE -> FcRn -> MIC -> ULBP -> UL18 -> OMCP -> 2L. Used by
+# --class-order gene_order (typically combined with --label-column gene_name).
 GENE_ORDER = [
     "HLA-A", "HLA-B", "HLA-C", "HLA-E", "HLA-F", "HLA-G",
     "MR1",
@@ -145,11 +145,11 @@ GENE_ORDER = [
     "2L",
 ]
 
-# NOVO: ordem canônica de classe/família MHC (agregada, não por gene
-# individual -- ver GENE_ORDER acima para isso) para legenda e z-order.
-# Ver CLAUDE.md, "Convenções de código" -> "Ordem canônica de classe/família
-# MHC em plots". Usada por --class-order family_order (tipicamente combinado
-# com --label-column mapped_class, o default).
+# NEW: canonical MHC class/family order (aggregated, not by individual
+# gene -- see GENE_ORDER above for that) for legend and z-order.
+# See CLAUDE.md, "Code conventions" -> "Canonical MHC class/family
+# order in plots". Used by --class-order family_order (typically combined
+# with --label-column mapped_class, the default).
 FAMILY_ORDER = [
     "HLA Class Ia", "HLA Class Ia SC",
     "HLA Class Ib",
@@ -167,41 +167,41 @@ FAMILY_ORDER = [
 ]
 
 # ── Grid ──────────────────────────────────────────────────────────────────────
-# O grid sutil (alpha 0.25, cinza) fica sempre ativo via rcParams (axes.grid),
-# igual a afdb_similarities/script.py.
+# The subtle grid (alpha 0.25, gray) is always active via rcParams (axes.grid),
+# same as afdb_similarities/script.py.
 
-# ── Legenda ───────────────────────────────────────────────────────────────────
-# Legenda manual (offsetbox) com quadrados de cor, igual a
-# afdb_similarities/script.py -- não usa mais ax.legend()/Patch.
+# ── Legend ────────────────────────────────────────────────────────────────────
+# Manual legend (offsetbox) with color squares, same as
+# afdb_similarities/script.py -- no longer uses ax.legend()/Patch.
 SHOW_LEGEND      = True
 LEGEND_OUTSIDE   = True
 LEGEND_TITLE     = "MHC family"
-LEGEND_SHOW_N    = True     # mostra "(n=123)" ao lado do nome da classe
+LEGEND_SHOW_N    = True     # shows "(n=123)" next to the class name
 LEGEND_FONTSIZE  = 8
 
-# ── Layout / limites ──────────────────────────────────────────────────────────
+# ── Layout / limits ──────────────────────────────────────────────────────────
 PADDING_FRAC    = 0.06
 AXES_BBOX_LEGEND_OUT = (0.07, 0.13, 0.64, 0.82)
 AXES_BBOX_NO_LEGEND  = (0.09, 0.13, 0.87, 0.82)
 
-# ── Título ────────────────────────────────────────────────────────────────────
-# Tamanho = base_fontsize + 1 (igual a axes.titlesize em afdb_similarities/script.py)
+# ── Title ─────────────────────────────────────────────────────────────────────
+# Size = base_fontsize + 1 (same as axes.titlesize in afdb_similarities/script.py)
 TITLE_FONTWEIGHT = "bold"
 TITLE_PAD        = 10
 TITLE_LOC        = "left"   # "left" | "center" | "right"
 
-# ── Ordenação das classes na legenda / z-order ────────────────────────────────
-# "x_desc" = média de X decrescente (comportamento do notebook)
+# ── Class ordering in the legend / z-order ────────────────────────────────────
+# "x_desc" = decreasing mean X (notebook behavior)
 # "x_asc" | "alpha" | "count_desc" | "count_asc" | "palette"
 CLASS_ORDER = "x_desc"
 
-# ── Fonte ─────────────────────────────────────────────────────────────────────
+# ── Font ──────────────────────────────────────────────────────────────────────
 FONT_FAMILY   = ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"]
 BASE_FONTSIZE = 9
 
 
 # ╔══════════════════════════════════════════════════════════════════════════════╗
-# ║                              rcParams — estilo Nature                        ║
+# ║                              rcParams — Nature style                         ║
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 def apply_rcparams(cfg):
@@ -229,7 +229,7 @@ def apply_rcparams(cfg):
         "legend.frameon":    False,
         "legend.fontsize":   cfg.legend_fontsize,
         "savefig.bbox":      "tight",
-        "pdf.fonttype":      42,      # texto editável em PDF
+        "pdf.fonttype":      42,      # editable text in PDF
         "ps.fonttype":       42,
         "svg.fonttype":      "none",
         "figure.facecolor":  "white",
@@ -242,7 +242,7 @@ def apply_rcparams(cfg):
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 def make_qualitative_palette(n):
-    """n cores distintas via tab20 + tab20b + tab20c (60); completa com HSV."""
+    """n distinct colors via tab20 + tab20b + tab20c (60); fills in with HSV."""
     colors = []
     for cmap_name in ("tab20", "tab20b", "tab20c"):
         cmap = plt.get_cmap(cmap_name)
@@ -257,7 +257,7 @@ def make_qualitative_palette(n):
 
 
 def build_auto_palette(classes):
-    """Cor automática determinística para classes sem cor manual em COLOR_CLASS."""
+    """Deterministic automatic color for classes with no manual color in COLOR_CLASS."""
     uncovered = sorted(c for c in classes if c not in COLOR_CLASS)
     return dict(zip(uncovered, make_qualitative_palette(len(uncovered))))
 
@@ -281,7 +281,7 @@ def col_to_label(col: str) -> str:
 
 
 def order_classes(df, cfg):
-    """Ordem das classes conforme CLASS_ORDER."""
+    """Order of the classes according to CLASS_ORDER."""
     mode = cfg.class_order
     if mode == "alpha":
         return sorted(df[LABEL_COLUMN].dropna().unique().tolist())
@@ -322,7 +322,7 @@ def compute_data_limits(df, cfg):
 
 
 def get_centroids(df, cfg):
-    """DataFrame com centróides por classe."""
+    """DataFrame with centroids per class."""
     grp = df.groupby(LABEL_COLUMN)[[cfg.x, cfg.y]]
     cen = grp.median() if CENTROID_STAT == "median" else grp.mean()
     return cen.reset_index().rename(columns={LABEL_COLUMN: "class"})
@@ -338,10 +338,10 @@ def bbox_style(color):
 
 
 def compute_label_positions(df, cfg, bbox):
-    """Roda adjustText uma vez e devolve {classe: {'anchor':(x,y), 'pos':(x,y)}}.
+    """Runs adjustText once and returns {class: {'anchor':(x,y), 'pos':(x,y)}}.
 
-    A posição não depende do highlight (só a cor depende), então é calculada
-    uma vez só — labels não "tremem" entre variantes.
+    The position does not depend on the highlight (only the color does), so it is
+    computed only once — labels do not "shake" between variants.
     """
     fig = plt.figure(figsize=(cfg.fig_w, cfg.fig_h))
     ax = fig.add_axes(bbox)
@@ -369,7 +369,7 @@ def compute_label_positions(df, cfg, bbox):
 
 
 def draw_centroid_labels(ax, positions, get_color, highlight=None):
-    """Desenha labels em posições já calculadas (sem re-rodar adjustText)."""
+    """Draws labels at already-computed positions (without re-running adjustText)."""
     for cls, info in positions.items():
         x, y = info["pos"]
         ax0, ay0 = info["anchor"]
@@ -390,7 +390,7 @@ def draw_centroid_labels(ax, positions, get_color, highlight=None):
 
 
 def resolve_highlight(cls, get_color, highlight):
-    """(color, alpha, zorder) para uma classe dado o highlight atual."""
+    """(color, alpha, zorder) for a class given the current highlight."""
     if highlight is None:
         return get_color(cls), ALPHA_FULL, 3
     if cls in highlight:
@@ -399,8 +399,8 @@ def resolve_highlight(cls, get_color, highlight):
 
 
 # ╔══════════════════════════════════════════════════════════════════════════════╗
-# ║        Legenda manual via matplotlib.offsetbox -- mesma técnica de           ║
-# ║        afdb_similarities/script.py (quadrados de cor, sem moldura)           ║
+# ║        Manual legend via matplotlib.offsetbox -- same technique as          ║
+# ║        afdb_similarities/script.py (color squares, no frame)                ║
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 def build_manual_legend(ax, sections, swatch_size=11, font_size=None, item_sep=5,
@@ -504,56 +504,56 @@ def make_full_figure(df, cfg, classes_ordered, get_color, centroid_pos=None):
 
 def parse_args():
     p = argparse.ArgumentParser(
-        description="Scatter plot universal (estilo Nature) colorido por classe.",
+        description="Universal scatter plot (Nature style) colored by class.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    p.add_argument("--csv", default=CSV_PATH, help="CSV de entrada")
-    p.add_argument("--x", default=X_COLUMN, help="coluna do eixo X")
-    p.add_argument("--y", default=Y_COLUMN, help="coluna do eixo Y")
-    p.add_argument("--title", default=TITLE, help="título da figura")
+    p.add_argument("--csv", default=CSV_PATH, help="input CSV")
+    p.add_argument("--x", default=X_COLUMN, help="X axis column")
+    p.add_argument("--y", default=Y_COLUMN, help="Y axis column")
+    p.add_argument("--title", default=TITLE, help="figure title")
     p.add_argument("--xlabel", default=None,
-                   help="label do eixo X (default: derivado do nome da coluna)")
+                   help="X axis label (default: derived from the column name)")
     p.add_argument("--ylabel", default=None,
-                   help="label do eixo Y (default: derivado do nome da coluna)")
+                   help="Y axis label (default: derived from the column name)")
 
     p.add_argument("--label-column", default=LABEL_COLUMN,
-                   help="coluna categórica usada para colorir/agrupar os pontos "
-                        "(default: mapped_class; use gene_name para plots por gene)")
+                   help="categorical column used to color/group the points "
+                        "(default: mapped_class; use gene_name for per-gene plots)")
     p.add_argument("--legend-title", default=None,
-                   help="título da legenda (default: 'Binder class', ou o nome "
-                        "de --label-column quando este não for mapped_class)")
-    p.add_argument("--outdir", default=str(OUTPUT_DIR), help="pasta de saída")
-    p.add_argument("--prefix", default=PREFIX, help="prefixo dos arquivos de saída")
+                   help="legend title (default: 'Binder class', or the name "
+                        "of --label-column when it is not mapped_class)")
+    p.add_argument("--outdir", default=str(OUTPUT_DIR), help="output folder")
+    p.add_argument("--prefix", default=PREFIX, help="prefix for the output files")
     p.add_argument("--dpi", type=int, default=DPI)
     p.add_argument("--fig-w", type=float, default=FIG_W)
     p.add_argument("--fig-h", type=float, default=FIG_H)
-    p.add_argument("--no-pdf", action="store_true", help="não salvar PDF")
-    p.add_argument("--no-png", action="store_true", help="não salvar PNG")
+    p.add_argument("--no-pdf", action="store_true", help="do not save a PDF")
+    p.add_argument("--no-png", action="store_true", help="do not save a PNG")
     p.add_argument("--transparent", action="store_true",
-                   default=SAVE_PNG_TRANSPARENT, help="PNG com fundo transparente")
+                   default=SAVE_PNG_TRANSPARENT, help="PNG with a transparent background")
 
     p.add_argument("--highlight", nargs="*", default=HIGHLIGHT_CLASSES,
-                   help="classes a destacar; as demais ficam cinza")
+                   help="classes to highlight; the rest stay gray")
     p.add_argument("--centroids", action="store_true", default=SHOW_CENTROID_LABELS,
-                   help="mostrar rótulos de centróide por classe")
-    p.add_argument("--no-legend", action="store_true", help="omitir a legenda")
+                   help="show centroid labels per class")
+    p.add_argument("--no-legend", action="store_true", help="omit the legend")
     p.add_argument("--legend-inside", action="store_true",
-                   help="legenda dentro do eixo (default: fora, à direita)")
+                   help="legend inside the axes (default: outside, to the right)")
     p.add_argument("--legend-fontsize", type=float, default=LEGEND_FONTSIZE)
     p.add_argument("--base-fontsize", type=float, default=BASE_FONTSIZE)
     p.add_argument("--padding-frac", type=float, default=PADDING_FRAC)
     p.add_argument("--class-order", default=CLASS_ORDER,
                    choices=["x_desc", "x_asc", "alpha", "count_desc",
                             "count_asc", "palette", "gene_order", "family_order"],
-                   help="ordem das classes na legenda e no z-order "
-                        "('gene_order' = ordem canônica por gene, ver GENE_ORDER; "
-                        "'family_order' = ordem canônica por família/classe agregada, ver FAMILY_ORDER)")
-    p.add_argument("--show", action="store_true", help="abrir a figura na tela")
+                   help="order of the classes in the legend and in the z-order "
+                        "('gene_order' = canonical order by gene, see GENE_ORDER; "
+                        "'family_order' = canonical order by aggregated family/class, see FAMILY_ORDER)")
+    p.add_argument("--show", action="store_true", help="open the figure on screen")
     return p.parse_args()
 
 
 class Config:
-    """Agrupa os parâmetros resolvidos (defaults do SETUP + overrides da CLI)."""
+    """Groups the resolved parameters (SETUP defaults + CLI overrides)."""
 
     def __init__(self, args):
         self.csv = args.csv
@@ -595,13 +595,13 @@ def main():
     cfg = Config(args)
     apply_rcparams(cfg)
 
-    # ── Carrega e valida ─────────────────────────────────────────────────────
+    # ── Load and validate ────────────────────────────────────────────────────
     df = pd.read_csv(cfg.csv)
     missing = [c for c in (cfg.x, cfg.y, LABEL_COLUMN) if c not in df.columns]
     if missing:
         raise SystemExit(
-            f"ERRO: coluna(s) ausente(s) no CSV: {missing}\n"
-            f"Colunas disponíveis: {list(df.columns)}"
+            f"ERROR: missing column(s) in the CSV: {missing}\n"
+            f"Available columns: {list(df.columns)}"
         )
 
     df = df.dropna(subset=[cfg.x, cfg.y, LABEL_COLUMN]).copy()
@@ -610,8 +610,8 @@ def main():
     auto_palette = build_auto_palette(df[LABEL_COLUMN].unique().tolist())
     get_color = make_color_getter(auto_palette)
 
-    print(f"n = {len(df)} pontos  |  {cfg.x} × {cfg.y}")
-    print(f"Classes ({LABEL_COLUMN}): {len(classes_ordered)} categorias")
+    print(f"n = {len(df)} points  |  {cfg.x} × {cfg.y}")
+    print(f"Classes ({LABEL_COLUMN}): {len(classes_ordered)} categories")
     for c in classes_ordered:
         n = int((df[LABEL_COLUMN] == c).sum())
         src = "manual" if c in COLOR_CLASS else "auto"
@@ -619,12 +619,12 @@ def main():
     if cfg.highlight:
         unknown = cfg.highlight - set(classes_ordered)
         if unknown:
-            print(f"⚠  classes de --highlight ausentes no CSV: {sorted(unknown)}")
+            print(f"⚠  --highlight classes absent from the CSV: {sorted(unknown)}")
     if cfg.show_centroids and not HAS_ADJUSTTEXT:
-        print("⚠  adjustText não instalado — labels podem sobrepor "
+        print("⚠  adjustText not installed — labels may overlap "
               "(pip install adjustText)")
 
-    # ── Posições dos centróides (calculadas uma única vez) ───────────────────
+    # ── Centroid positions (computed only once) ──────────────────────────────
     centroid_pos = None
     if cfg.show_centroids:
         axes_bbox = (AXES_BBOX_LEGEND_OUT if (cfg.show_legend and cfg.legend_outside)

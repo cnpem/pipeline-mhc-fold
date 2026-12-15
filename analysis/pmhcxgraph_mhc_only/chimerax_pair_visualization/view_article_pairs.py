@@ -1,22 +1,22 @@
 """
-ChimeraX script: abre os 4 pares CONFIRMADOS pro artigo (ver
-`ARTICLE_PAIRS.md`, mesma pasta) na MESMA sessao, um par por grupo de
-submodelos (#1.1/#1.2, #2.1/#2.2, #3.1/#3.2, #4.1/#4.2), com o comando
-nativo `tile` do ChimeraX pra mostrar os 4 lado a lado.
+ChimeraX script: opens the 4 CONFIRMED pairs for the article (see
+`ARTICLE_PAIRS.md`, same folder) in the SAME session, one pair per
+submodel group (#1.1/#1.2, #2.1/#2.2, #3.1/#3.2, #4.1/#4.2), with ChimeraX's
+native `tile` command to show the 4 side by side.
 
-Diferenca principal pra `view_pair_contacts.py`: aqui cada (componente,
-frame) definido em PAIRS[i]["frame_groups"] vira um OBJETO LIGAVEL/
-DESLIGAVEL a parte -- um alias `<par>_c<comp>f<frame>_on` / `_off` por
-grupo, em vez de uma selecao unica fundida. Todos os grupos comecam
-LIGADOS (visiveis); digite o alias `_off` de um grupo especifico pra
-escondê-lo (ex: `mr1_hla_b_c1f2_off`), ou `_on` pra reexibir.
+Main difference from `view_pair_contacts.py`: here each (component,
+frame) defined in PAIRS[i]["frame_groups"] becomes a separate TOGGLEABLE
+OBJECT -- one `<pair>_c<comp>f<frame>_on` / `_off` alias per
+group, instead of a single merged selection. All groups start
+ON (visible); type the `_off` alias of a specific group to
+hide it (e.g.: `mr1_hla_b_c1f2_off`), or `_on` to show it again.
 
-Como rodar:
+How to run:
   ChimeraX --script view_article_pairs.py
-  (ou dentro do ChimeraX: open view_article_pairs.py)
+  (or inside ChimeraX: open view_article_pairs.py)
 
-Depois de aberto: `tile` de novo se a janela for redimensionada e o layout
-desarrumar; clique num tile pra ativa-lo e girar/zoom so aquele.
+After opening: run `tile` again if the window is resized and the layout
+gets messed up; click a tile to activate it and rotate/zoom just that one.
 """
 
 import csv
@@ -27,18 +27,19 @@ from chimerax.core.commands import run
 
 # ============================== CONFIG ==================================
 
-MHC_COMPLEX_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex"
-MHC_ONLY_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only"
-STEP9_ANNOTATIONS_CSV = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv"
+MHC_COMPLEX_DIR = os.environ.get("MHC_COMPLEX_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex")
+MHC_ONLY_DIR = os.environ.get("MHC_ONLY_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only")
+STEP9_ANNOTATIONS_CSV = os.environ.get("STEP9_ANNOTATIONS_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv")
 
-PAIRWISE_DIR = (
+PAIRWISE_DIR = os.environ.get(
+    "PAIRWISE_DIR",
     "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/"
-    "output-pairwise-representatives/PAIRWISE"
+    "output-pairwise-representatives/PAIRWISE",
 )
 
-# Os 4 pares confirmados pro artigo (ver ARTICLE_PAIRS.md) -- "name" vira o
-# prefixo dos aliases on/off, "frame_groups" e a lista de (comp, frame)
-# 0-based (igual ao json) que aparecem como objetos separados nesse par.
+# The 4 pairs confirmed for the article (see ARTICLE_PAIRS.md) -- "name" becomes the
+# prefix of the on/off aliases, "frame_groups" is the list of (comp, frame)
+# 0-based (same as the json) that appear as separate objects in this pair.
 PAIRS = [
     {
         "name": "hla_a_cd1d",
@@ -183,7 +184,7 @@ def get_mapped_class(struct_id, csv_path):
 
 
 def load_frame_group_residues(graph_json_path, comp_idx, frame_idx):
-    """{protein_name: set(resnum)} so pro (comp_idx, frame_idx) exato."""
+    """{protein_name: set(resnum)} only for the exact (comp_idx, frame_idx)."""
     with open(graph_json_path) as f:
         data = json.load(f)
     original_graphs = data["original_graphs"]
@@ -214,7 +215,7 @@ def setup_pair(pair_idx, pair):
         PAIRWISE_DIR, pair["pairwise_folder"],
         f"graph_representatives-pairwise_{pair['json_suffix']}.json",
     )
-    print(f"\n===== grupo #{pair_idx} ({pair['name']}): "
+    print(f"\n===== group #{pair_idx} ({pair['name']}): "
           f"{struct1_id.upper()} vs {struct2_id.upper()} =====")
 
     struct1_path = f"{MHC_COMPLEX_DIR}/{struct1_id}_mhc_complex.pdb"
@@ -222,7 +223,7 @@ def setup_pair(pair_idx, pair):
 
     mhc_chain1 = find_mhc_chain(struct1_id, struct1_path, MHC_ONLY_DIR)
     mhc_chain2 = find_mhc_chain(struct2_id, struct2_path, MHC_ONLY_DIR)
-    print(f"Cadeia MHC no 5_mhc_complex: {struct1_id}={mhc_chain1}, {struct2_id}={mhc_chain2}")
+    print(f"MHC chain in the 5_mhc_complex: {struct1_id}={mhc_chain1}, {struct2_id}={mhc_chain2}")
 
     mapped_class1 = get_mapped_class(struct1_id, STEP9_ANNOTATIONS_CSV)
     mapped_class2 = get_mapped_class(struct2_id, STEP9_ANNOTATIONS_CSV)
@@ -231,7 +232,7 @@ def setup_pair(pair_idx, pair):
 
     m1_id = f"{pair_idx}.1"
     m2_id = f"{pair_idx}.2"
-    run(session, f"open {struct1_path} id {m1_id}")  # noqa: F821 -- session e global do ChimeraX
+    run(session, f"open {struct1_path} id {m1_id}")  # noqa: F821 -- session is a ChimeraX global
     run(session, f"open {struct2_path} id {m2_id}")  # noqa: F821
 
     model1, model2 = f"#{m1_id}", f"#{m2_id}"
@@ -270,15 +271,15 @@ def setup_pair(pair_idx, pair):
         for c in chains
     ]
     if binder_specs:
-        print(f"Binder detectado: {' '.join(binder_specs)}")
+        print(f"Binder detected: {' '.join(binder_specs)}")
         if not SHOW_BINDER:
             run(session, f"hide {' '.join(binder_specs)} cartoons")
     else:
-        print("Nenhum binder detectado nesse par.")
+        print("No binder detected in this pair.")
 
-    # cada (comp, frame) definido em frame_groups vira um objeto on/off a
-    # parte -- comeca visivel (stick, byhetero, label), com alias
-    # <name>_c<comp>f<frame>_on / _off pra reexibir/esconder so esse grupo
+    # each (comp, frame) defined in frame_groups becomes a separate on/off
+    # object -- starts visible (stick, byhetero, label), with alias
+    # <name>_c<comp>f<frame>_on / _off to re-show/hide only this group
     for comp_idx, frame_idx in pair["frame_groups"]:
         residues_by_protein = load_frame_group_residues(graph_json, comp_idx, frame_idx)
         protein_names = list(residues_by_protein.keys())
@@ -289,7 +290,7 @@ def setup_pair(pair_idx, pair):
         spec2 = resnums_to_spec(model2, mhc_chain2, residues_by_protein[name2])
         specs = [s for s in (spec1, spec2) if s is not None]
         if not specs:
-            print(f"  AVISO: comp{comp_idx} frame{frame_idx} sem residuos mapeados, pulado.")
+            print(f"  WARNING: comp{comp_idx} frame{frame_idx} has no mapped residues, skipped.")
             continue
         group_spec = " ".join(specs)
 
@@ -320,10 +321,10 @@ def main():
         setup_pair(i, pair)
 
     run(session, "tile")
-    print("\n4 pares do artigo abertos lado a lado. Cada grupo comp/frame "
-          "tem um alias `<par>_c<comp>f<frame>_on`/`_off` pra ligar/desligar "
-          "individualmente -- ver a lista impressa acima pra cada par. "
-          "Digite 'tile' de novo se redimensionar a janela.")
+    print("\n4 article pairs opened side by side. Each comp/frame group "
+          "has a `<pair>_c<comp>f<frame>_on`/`_off` alias to toggle "
+          "individually -- see the list printed above for each pair. "
+          "Type 'tile' again if you resize the window.")
 
 
 main()

@@ -40,17 +40,17 @@ def extract_pdbid_from_filename(filename: str):
         return None
 
 # ---------------------------------------------------------
-# Remoção de hidrogênios
+# Hydrogen removal
 # ---------------------------------------------------------
 
 class NonHydrogenSelect(Select):
-    """Aceita todos os átomos EXCETO hidrogênios (element H ou nomes começando com H)."""
+    """Accepts all atoms EXCEPT hydrogens (element H or names starting with H)."""
 
     def accept_atom(self, atom):
         element = atom.element.strip().upper() if atom.element else ""
         if element == "H":
             return False
-        # fallback: nomes de átomo que começam com H (para PDBs sem campo element preenchido)
+        # fallback: atom names starting with H (for PDBs without the element field filled in)
         name = atom.get_name().strip().upper()
         if not element and name.startswith("H"):
             return False
@@ -59,8 +59,8 @@ class NonHydrogenSelect(Select):
 
 def strip_hydrogens(pdb_path: Path, tmp_dir: Path) -> Path:
     """
-    Lê pdb_path, remove hidrogênios e salva em um arquivo temporário dentro de tmp_dir.
-    Retorna o caminho do arquivo sem hidrogênios.
+    Reads pdb_path, removes hydrogens and saves to a temporary file inside tmp_dir.
+    Returns the path of the file without hydrogens.
     """
     parser = PDBParser(QUIET=True)
     structure = parser.get_structure("mob", str(pdb_path))
@@ -77,15 +77,15 @@ def strip_hydrogens(pdb_path: Path, tmp_dir: Path) -> Path:
 
 def fix_mse_selenium(pdb_path: Path) -> Path:
     """
-    Cria uma cópia temporária do PDB corrigindo o espaçamento entre o
-    tempFactor (col 66) e o elemento nas linhas do átomo SE do resíduo
-    MSE (selenometionina): nessas linhas falta 1 espaço no gap, o que
-    empurra o elemento 'SE' para fora da coluna 77-78 esperada pelo
-    pyKVFinder (causa do KeyError: 'E').
+    Creates a temporary copy of the PDB fixing the spacing between the
+    tempFactor (col 66) and the element on the SE atom lines of the
+    MSE residue (selenomethionine): on those lines 1 space is missing in
+    the gap, which pushes the 'SE' element out of the 77-78 column
+    expected by pyKVFinder (cause of KeyError: 'E').
 
-    Retorna o Path a usar (temporário, se algo foi corrigido; o
-    original, se nada precisou mudar). Quem chamar apaga o temporário
-    depois.
+    Returns the Path to use (temporary, if something was fixed; the
+    original, if nothing needed to change). The caller deletes the
+    temporary file afterwards.
     """
     fixed_lines = []
     changed = False
@@ -144,16 +144,16 @@ def run_one(
         return "skip", str(results_toml), str(cavity_pdb)
 
     with tempfile.TemporaryDirectory() as tmp_dir_str:
-        # 1) Remove hidrogênios primeiro (reescreve o arquivo via Biopython).
+        # 1) Remove hydrogens first (rewrites the file via Biopython).
         if remove_hydrogens:
             working_path = strip_hydrogens(pdb_path, Path(tmp_dir_str))
         else:
             working_path = pdb_path
 
-        # 2) Corrige o MSE/selênio por ÚLTIMO, sobre o arquivo que de fato vai
-        #    para o pyKVFinder. Isso é necessário porque o PDBIO do Biopython
-        #    reescreve a linha inteira com seu próprio layout de colunas,
-        #    o que desfaz qualquer patch de coluna feito antes dele.
+        # 2) Fix the MSE/selenium issue LAST, on the file that actually goes
+        #    to pyKVFinder. This is necessary because Biopython's PDBIO
+        #    rewrites the entire line with its own column layout,
+        #    which undoes any column patch made before it.
         fixed_path = fix_mse_selenium(working_path)
         is_temp_fixed = fixed_path != working_path
 
@@ -211,9 +211,9 @@ def main():
     ap.add_argument("--hydrophobicity-scale", default="EisenbergWeiss")
 
     ap.add_argument("--remove-hydrogens", action="store_true", default=True,
-                    help="Remove átomos de hidrogênio antes de rodar o pyKVFinder (default: True).")
+                    help="Remove hydrogen atoms before running pyKVFinder (default: True).")
     ap.add_argument("--keep-hydrogens", action="store_false", dest="remove_hydrogens",
-                    help="Mantém os hidrogênios do arquivo de entrada (desativa a remoção default).")
+                    help="Keeps the hydrogens from the input file (disables the default removal).")
 
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--fail-fast", action="store_true")

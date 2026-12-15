@@ -1,13 +1,13 @@
 """
-Para cada estrutura sem binder e sem ligante (step9_annotations.csv,
-binder=no e ligand=no), acha a estrutura do MESMO gene (gene_name) COM
-ligante (ligand=yes) que tem o maior tm_score_avg contra ela, usando o
-CSV all-vs-all ja existente em analysis/representatives/.
+For each structure with no binder and no ligand (step9_annotations.csv,
+binder=no and ligand=no), finds the structure of the SAME gene (gene_name)
+WITH ligand (ligand=yes) that has the highest tm_score_avg against it, using
+the all-vs-all CSV already existing in analysis/representatives/.
 
-Nao roda TMalign de novo -- consulta o pairwise ja calculado.
-Candidatas restritas ao dataset PDB (exclui estruturas AFDB "af-*").
+Does not run TMalign again -- queries the already-computed pairwise data.
+Candidates restricted to the PDB dataset (excludes AFDB "af-*" structures).
 
-Uso:
+Usage:
     python3 find_best_match_with_ligand.py
 """
 import csv
@@ -64,8 +64,8 @@ def main():
     no_ligand_rows, ligand_bearing_by_gene = load_annotations()
     pairwise = load_pairwise_index()
 
-    print(f"Estruturas sem binder/ligante: {len(no_ligand_rows)}")
-    print(f"Pares carregados do all-vs-all (PDB-only): {len(pairwise)}")
+    print(f"Structures with no binder/ligand: {len(no_ligand_rows)}")
+    print(f"Pairs loaded from all-vs-all (PDB-only): {len(pairwise)}")
 
     summary_rows = []
     all_pairs_rows = []
@@ -151,8 +151,8 @@ def main():
         writer.writeheader()
         writer.writerows(all_pairs_rows)
 
-    print(f"Resumo salvo em: {OUT_SUMMARY}")
-    print(f"Todos os pares candidatos salvos em: {OUT_ALL_PAIRS}")
+    print(f"Summary saved to: {OUT_SUMMARY}")
+    print(f"All candidate pairs saved to: {OUT_ALL_PAIRS}")
 
 
 if __name__ == "__main__":

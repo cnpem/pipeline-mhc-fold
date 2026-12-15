@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Verifica os 557 casos em que o titulo ja dava 4 digitos (nunca
-comparados contra sequencia ate agora). Roda a mesma logica de match
-(exato -> closest) contra IMGT/HLA e compara o resultado com o alelo
-dito no titulo. Reporta concordancia/discordancia explicitamente, sem
-resolver nada arbitrariamente."""
+"""Checks the 557 cases where the title already gave 4 digits (never
+compared against sequence until now). Runs the same match logic
+(exact -> closest) against IMGT/HLA and compares the result with the
+allele stated in the title. Reports agreement/disagreement explicitly,
+without resolving anything arbitrarily."""
 
 import csv
 import os
@@ -24,9 +24,9 @@ def main():
     with open(TITLE_CSV, newline="") as fh:
         rows = list(csv.DictReader(fh))
     targets = [r for r in rows if r["status"] == "hit" and r["resolution"] == "4-digit"]
-    print(f"Estruturas com 4 digitos no titulo, a cruzar contra sequencia: {len(targets)}")
+    print(f"Structures with 4 digits in the title, to cross-check against sequence: {len(targets)}")
 
-    print("Carregando base IMGT/HLA...")
+    print("Loading the IMGT/HLA database...")
     ref_by_gene = m.load_imgt_reference(IMGT_FASTA)
 
     aligner = PairwiseAligner()
@@ -65,9 +65,9 @@ def main():
             match_type = "closest"
 
         groups2 = sorted(set(n.split(":")[0] for n in all_names))
-        # nomes do IMGT tem 4 campos (ex: "A*02:01:01:01"); o titulo so
-        # declara 2 campos (ex: "A*02:01") -- compara no nivel de 2 campos,
-        # nao string exata completa
+        # IMGT names have 4 fields (e.g.: "A*02:01:01:01"); the title only
+        # declares 2 fields (e.g.: "A*02:01") -- compares at the 2-field
+        # level, not the full exact string
         groups4_2field = set(":".join(n.split(":")[:2]) for n in all_names)
         title_in_tie = title_allele in groups4_2field
         unique_2field = sorted(groups4_2field)
@@ -92,10 +92,10 @@ def main():
         })
 
         if verdict == "GROUP_MISMATCH":
-            print(f"[{i}/{len(targets)}] {pdb_id}: GROUP MISMATCH titulo={title_allele} seq_groups={groups2}")
+            print(f"[{i}/{len(targets)}] {pdb_id}: GROUP MISMATCH title={title_allele} seq_groups={groups2}")
 
         if i % 100 == 0:
-            print(f"[{i}/{len(targets)}] processado")
+            print(f"[{i}/{len(targets)}] processed")
 
     with open(OUT_CSV, "w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(out_rows[0].keys()))
@@ -104,13 +104,13 @@ def main():
 
     total = len(out_rows)
     print()
-    print(f"confirmed_unique (seq bate exatamente E sem empate)   : {n_confirmed:4d} ({n_confirmed/total:.1%})")
-    print(f"tie_includes_title (empate, titulo esta entre eles)   : {n_tie_includes_title:4d} ({n_tie_includes_title/total:.1%})")
-    print(f"tie_excludes_title_same_group (empate, titulo NAO esta): {n_tie_excludes_title:4d} ({n_tie_excludes_title/total:.1%})")
-    print(f"GROUP_MISMATCH (grupo de 2 digitos diferente!)        : {n_group_mismatch:4d} ({n_group_mismatch/total:.1%})")
+    print(f"confirmed_unique (seq matches exactly AND no tie)     : {n_confirmed:4d} ({n_confirmed/total:.1%})")
+    print(f"tie_includes_title (tie, title is among them)         : {n_tie_includes_title:4d} ({n_tie_includes_title/total:.1%})")
+    print(f"tie_excludes_title_same_group (tie, title is NOT)      : {n_tie_excludes_title:4d} ({n_tie_excludes_title/total:.1%})")
+    print(f"GROUP_MISMATCH (different 2-digit group!)             : {n_group_mismatch:4d} ({n_group_mismatch/total:.1%})")
     print(f"no_structure_file                                      : {n_fail:4d}")
     print()
-    print(f"CSV salvo em: {OUT_CSV}")
+    print(f"CSV saved to: {OUT_CSV}")
 
 
 if __name__ == "__main__":

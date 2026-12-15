@@ -1,20 +1,19 @@
 """
-ChimeraX script (ANALISE): igual a view_pair_frame_colors.py (residuos
-destacados coloridos por grupo comp/frame), mas ADICIONA linhas tracejadas
-(distance monitors do ChimeraX) entre os atomos exatos que fazem contato
-all-atom (<= CUTOFF_A) entre cada residuo destacado e o binder/TCR daquela
-mesma estrutura -- so desenha quando ha contato de verdade, nao um por
-residuo destacado.
+ChimeraX script (ANALYSIS): same as view_pair_frame_colors.py (highlighted
+residues colored by comp/frame group), but ADDS dashed lines
+(ChimeraX distance monitors) between the exact atoms that make all-atom
+contact (<= CUTOFF_A) between each highlighted residue and the binder/TCR of
+that same structure -- only draws when there is a real contact, not one per
+highlighted residue.
 
-Como rodar:
+How to run:
   ChimeraX --script view_tcr_contacts.py
-  (ou dentro do ChimeraX: open view_tcr_contacts.py)
+  (or inside ChimeraX: open view_tcr_contacts.py)
 
-Reusa a logica de deteccao de contato de check_tcr_contacts.py (mesma pasta),
-so que aqui alem de reportar a distancia, tambem desenha ela na cena via
-`distance atom1 atom2`. Funcoes duplicadas de proposito (convencao do
-projeto: scripts de analise nao importam uns dos outros).
-"""
+Reuses the contact detection logic of check_tcr_contacts.py (same folder),
+except that here, besides reporting the distance, it also draws it in the
+scene via `distance atom1 atom2`. Functions duplicated on purpose (project
+convention: analysis scripts do not import from each other)."""
 
 import csv
 import json
@@ -25,15 +24,17 @@ from chimerax.core.commands import run
 
 # ============================== CONFIG ==================================
 
-MHC_COMPLEX_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex"
-MHC_ONLY_DIR = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only"
-STEP9_ANNOTATIONS_CSV = "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv"
+MHC_COMPLEX_DIR = os.environ.get("MHC_COMPLEX_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/5_mhc_complex")
+MHC_ONLY_DIR = os.environ.get("MHC_ONLY_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only")
+STEP9_ANNOTATIONS_CSV = os.environ.get("STEP9_ANNOTATIONS_CSV", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/step9_annotations.csv")
 
 STRUCT1_ID = "24st"
 STRUCT2_ID = "4pja"
 
+PMHCXGRAPH_DIR = os.environ.get("PMHCXGRAPH_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/")
+
 GRAPH_JSON = (
-    "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/pmhcxgraph_mhc_only/"
+    PMHCXGRAPH_DIR +
     "output-pairwise-representatives/PAIRWISE/24ST_HLA-B_vs_4PJA_MR1/"
     "graph_representatives-pairwise_24ST_HLA-B_4PJA_MR1.json"
 )
@@ -83,9 +84,9 @@ FRAME_COLOR_PALETTE = [
 CARTOON_WIDTH = 2.5
 CARTOON_THICKNESS = 1
 
-LABEL_HEIGHT = 1.0  # so residuos EM CONTATO com o TCR tem label (destacado + residuo do TCR)
+LABEL_HEIGHT = 1.0  # only residues IN CONTACT with the TCR have a label (highlighted + TCR residue)
 
-# contato all-atom entre residuo destacado e o binder/TCR da mesma estrutura
+# all-atom contact between the highlighted residue and the binder/TCR of the same structure
 CUTOFF_A = 5.0
 CONTACT_LINE_COLOR = "black"
 CONTACT_LINE_RADIUS = 0.06
@@ -229,8 +230,8 @@ def dist3(a, b):
 
 
 def closest_atom_pair(atoms, chain, resnum, target_chains, cutoff):
-    """Par de atomos (residuo destacado, atomo do binder) com menor distancia,
-    se <= cutoff. Retorna None se nao houver contato dentro do cutoff."""
+    """Pair of atoms (highlighted residue, binder atom) with the lowest distance,
+    if <= cutoff. Returns None if there is no contact within the cutoff."""
     res_atoms = [a for a in atoms if a["chain"] == chain and a["resnum"] == resnum]
     target_atoms = [a for a in atoms if a["chain"] in target_chains]
     best = None
@@ -248,21 +249,21 @@ def closest_atom_pair(atoms, chain, resnum, target_chains, cutoff):
 
 def main():
     groups = load_comp_frame_groups(GRAPH_JSON, MIN_COMP, MIN_FRAME)
-    print(f"Grupos (comp>{MIN_COMP}, frame>{MIN_FRAME}): {sorted(groups.keys())}")
+    print(f"Groups (comp>{MIN_COMP}, frame>{MIN_FRAME}): {sorted(groups.keys())}")
 
     struct1_path = f"{MHC_COMPLEX_DIR}/{STRUCT1_ID}_mhc_complex.pdb"
     struct2_path = f"{MHC_COMPLEX_DIR}/{STRUCT2_ID}_mhc_complex.pdb"
 
     mhc_chain1 = find_mhc_chain(STRUCT1_ID, struct1_path, MHC_ONLY_DIR)
     mhc_chain2 = find_mhc_chain(STRUCT2_ID, struct2_path, MHC_ONLY_DIR)
-    print(f"Cadeia MHC no 5_mhc_complex: {STRUCT1_ID}={mhc_chain1}, {STRUCT2_ID}={mhc_chain2}")
+    print(f"MHC chain in the 5_mhc_complex: {STRUCT1_ID}={mhc_chain1}, {STRUCT2_ID}={mhc_chain2}")
 
     mapped_class1 = get_mapped_class(STRUCT1_ID, STEP9_ANNOTATIONS_CSV)
     mapped_class2 = get_mapped_class(STRUCT2_ID, STEP9_ANNOTATIONS_CSV)
     struct1_color = COLOR_CLASS.get(mapped_class1, FALLBACK_COLOR)
     struct2_color = COLOR_CLASS.get(mapped_class2, FALLBACK_COLOR)
 
-    run(session, f"open {struct1_path}")  # noqa: F821 -- session e global do ChimeraX
+    run(session, f"open {struct1_path}")  # noqa: F821 -- session is a ChimeraX global
     run(session, f"open {struct2_path}")  # noqa: F821
 
     model1, model2 = "#1", "#2"
@@ -284,7 +285,7 @@ def main():
 
     run(session, f"hide {model1} {model2} atoms")
 
-    # ligante
+    # ligand
     lig_chain1 = find_ligand_chain(struct1_path, mhc_chain1)
     lig_chain2 = find_ligand_chain(struct2_path, mhc_chain2)
     for model_num, lig_chain in ((1, lig_chain1), (2, lig_chain2)):
@@ -308,7 +309,7 @@ def main():
         run(session, f"alias binderon show {binder_spec} cartoons")
         run(session, f"alias binderoff hide {binder_spec} cartoons")
 
-    # residuos destacados, uma cor por (comp, frame)
+    # highlighted residues, one color per (comp, frame)
     protein_names_seen = set()
     for group in groups.values():
         protein_names_seen.update(group.keys())
@@ -320,11 +321,11 @@ def main():
     if name2:
         name_to_model[name2] = (2, mhc_chain2)
 
-    # todos os residuos destacados ficam visiveis (stick, cor por comp/frame),
-    # mas SEM LABEL nenhum por padrao -- so os que tiverem contato de verdade
-    # com o TCR (loop de contatos abaixo) ganham label, em LABEL_HEIGHT.
-    # (pedido do usuario, 2026-09-08: antes era so fonte menor, agora e
-    # remover o label dos que nao interagem por completo.)
+    # all highlighted residues stay visible (stick, color by comp/frame),
+    # but with NO LABEL at all by default -- only the ones with a real contact
+    # with the TCR (contacts loop below) get a label, at LABEL_HEIGHT.
+    # (user request, 2026-09-08: before it was just a smaller font, now it is
+    # to remove the label of the ones that do not interact entirely.)
     no_contact_label_specs = []
     for i, (comp_frame, group) in enumerate(sorted(groups.items())):
         color = FRAME_COLOR_PALETTE[i % len(FRAME_COLOR_PALETTE)]
@@ -345,10 +346,10 @@ def main():
             run(session, "color sel byhetero")
     run(session, "select clear")
 
-    # linhas tracejadas so entre quem tem contato de verdade (<= CUTOFF_A) --
-    # residuo destacado COM contato tem o label reaumentado pra LABEL_HEIGHT
-    # (comeca pequeno, LABEL_HEIGHT_NO_CONTACT, no loop anterior); residuo do
-    # TCR em contato tambem entra com LABEL_HEIGHT (nunca teve label pequeno).
+    # dashed lines only between those with a real contact (<= CUTOFF_A) --
+    # highlighted residue WITH contact has its label enlarged to LABEL_HEIGHT
+    # (starts small, LABEL_HEIGHT_NO_CONTACT, in the previous loop); the TCR
+    # residue in contact also gets LABEL_HEIGHT (never had a small label).
     contacts_drawn = []
     contact_label_specs = []
     for struct_id, model_num, mhc_chain, binder_chains, pdb_path, protein_name in (
@@ -368,11 +369,11 @@ def main():
             spec2 = f"#{model_num}/{ta['chain']}:{ta['resnum']}@{ta['atom']}"
             mhc_res_spec = f"#{model_num}/{ra['chain']}:{ra['resnum']}"
             tcr_res_spec = f"#{model_num}/{ta['chain']}:{ta['resnum']}"
-            # o atomo do lado do binder/TCR nunca foi mostrado (so o cartoon
-            # dele fica visivel) -- sem os dois atomos exibidos o ChimeraX
-            # nao desenha a linha de distancia. Mostra o residuo do TCR
-            # inteiro como stick (nao so o atomo de contato), colorido por
-            # heteroatomo, igual aos residuos destacados da MHC.
+            # the atom on the binder/TCR side was never shown (only its
+            # cartoon stays visible) -- without both atoms displayed ChimeraX
+            # does not draw the distance line. Shows the whole TCR
+            # residue as stick (not just the contact atom), colored by
+            # heteroatom, same as the highlighted MHC residues.
             run(session, f"show {spec1} atoms")
             run(session, f"show {tcr_res_spec} atoms")
             run(session, f"style {tcr_res_spec} stick")
@@ -390,32 +391,32 @@ def main():
             f"distance style radius {CONTACT_LINE_RADIUS} color {CONTACT_LINE_COLOR} "
             f"dashes {CONTACT_LINE_DASHES}",
         )
-        # "contactsoff" some as linhas; "contactson" redesenha todas de novo
-        # (~distance apaga TODAS as distancias existentes, entao nao da pra
-        # simplesmente "reexibir" -- recriar e o jeito).
+        # "contactsoff" removes the lines; "contactson" redraws all of them again
+        # (~distance erases ALL existing distances, so it is not possible to
+        # simply "re-show" them -- recreating is the way).
         distance_cmds = "; ".join(f"distance {s1} {s2}" for _, _, _, _, s1, s2 in contacts_drawn)
         run(session, "alias contactsoff ~distance")
         run(session, f"alias contactson {distance_cmds}")
-        print(f"Contatos desenhados (<= {CUTOFF_A} A):")
+        print(f"Contacts drawn (<= {CUTOFF_A} A):")
         for struct_id, ra, ta, d, _, _ in contacts_drawn:
             print(
                 f"  {struct_id}: {ra['resname']}{ra['resnum']}@{ra['atom']} ({ra['chain']}) -- "
                 f"{ta['resname']}{ta['resnum']}@{ta['atom']} ({ta['chain']}) = {d:.2f} A"
             )
-        print("Digite 'contactsoff' / 'contactson' pra esconder/reexibir as linhas de contato.")
+        print("Type 'contactsoff' / 'contactson' to hide/re-show the contact lines.")
     else:
-        print(f"Nenhum contato <= {CUTOFF_A} A encontrado -- nada desenhado.")
+        print(f"No contact <= {CUTOFF_A} A found -- nothing drawn.")
 
-    # alias "labelson"/"labelsoff" -- liga/desliga as legendas SO dos
-    # residuos que tem contato de verdade com o TCR (destacado + residuo do
-    # TCR). Os destacados sem contato ficam sem label o tempo todo (pedido
-    # do usuario, 2026-09-08) -- continuam visiveis como stick colorido, so
-    # sem texto.
+    # "labelson"/"labelsoff" alias -- turns on/off the labels ONLY of the
+    # residues that have a real contact with the TCR (highlighted + TCR
+    # residue). The highlighted ones with no contact stay with no label the
+    # whole time (user request, 2026-09-08) -- they remain visible as colored
+    # stick, just with no text.
     if contact_label_specs:
         label_spec = " ".join(contact_label_specs)
         run(session, f"alias labelson label {label_spec} residues height {LABEL_HEIGHT}")
         run(session, f"alias labelsoff ~label {label_spec}")
-        print("Digite 'labelson' / 'labelsoff' pra ligar/desligar as legendas dos residuos em contato com o TCR.")
+        print("Type 'labelson' / 'labelsoff' to turn on/off the labels of the residues in contact with the TCR.")
 
     os.makedirs(RENDER_DIR, exist_ok=True)
     run(
@@ -423,11 +424,11 @@ def main():
         f"alias savehi save {RENDER_DIR}/$1.png "
         f"width {SAVE_WIDTH} height {SAVE_HEIGHT} supersample {SAVE_SUPERSAMPLE}",
     )
-    print(f"Pronto -- digite 'savehi <nome>' pra salvar em {RENDER_DIR}/<nome>.png")
+    print(f"Ready -- type 'savehi <name>' to save to {RENDER_DIR}/<name>.png")
 
     run(session, "alias getview view matrix")
 
-    # =========================== ORIENTAÇÃO ==============================
+    # =========================== ORIENTATION ==============================
     saved_matrix = SAVED_VIEWS.get(ACTIVE_VIEW)
     if saved_matrix:
         run(session, f"view matrix camera {saved_matrix}")

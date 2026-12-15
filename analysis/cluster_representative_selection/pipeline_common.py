@@ -20,7 +20,7 @@ def metric_output_suffix(metric):
     try:
         return suffixes[metric]
     except KeyError as exc:
-        raise ValueError(f"Metrica sem sufixo de saida: {metric}") from exc
+        raise ValueError(f"Metric with no output suffix: {metric}") from exc
 
 
 def representatives_filename(metric):
@@ -30,7 +30,7 @@ def representatives_filename(metric):
 def require_columns(df, columns, source):
     missing = sorted(set(columns) - set(df.columns))
     if missing:
-        raise ValueError(f"{source}: colunas ausentes: {', '.join(missing)}")
+        raise ValueError(f"{source}: missing columns: {', '.join(missing)}")
 
 
 def normalize_ids(series):
@@ -40,13 +40,13 @@ def normalize_ids(series):
 def safe_name(value):
     name = re.sub(r"[^A-Za-z0-9]+", "_", str(value)).strip("_")
     if not name:
-        raise ValueError(f"Nome de grupo invalido: {value!r}")
+        raise ValueError(f"Invalid group name: {value!r}")
     return name
 
 
 def add_analysis_group(metadata):
     metadata = metadata.copy()
-    require_columns(metadata, {"pdb_id", "mapped_class", "gene_name"}, "metadados UMAP")
+    require_columns(metadata, {"pdb_id", "mapped_class", "gene_name"}, "UMAP metadata")
 
     metadata["pdb_id"] = normalize_ids(metadata["pdb_id"])
     metadata["mapped_class"] = metadata["mapped_class"].astype("string").str.strip()
@@ -54,14 +54,14 @@ def add_analysis_group(metadata):
 
     if metadata["pdb_id"].duplicated().any():
         duplicated = metadata.loc[metadata["pdb_id"].duplicated(), "pdb_id"].tolist()
-        raise ValueError(f"PDBs duplicados nos metadados: {duplicated[:5]}")
+        raise ValueError(f"Duplicate PDBs in the metadata: {duplicated[:5]}")
     if metadata["mapped_class"].isna().any():
-        raise ValueError("Existem estruturas sem mapped_class nos metadados")
+        raise ValueError("There are structures with no mapped_class in the metadata")
 
     split_mask = metadata["mapped_class"].isin(GENE_SPLIT_CLASSES)
     if metadata.loc[split_mask, "gene_name"].isna().any():
         missing = metadata.loc[split_mask & metadata["gene_name"].isna(), "pdb_id"].tolist()
-        raise ValueError(f"Estruturas de classes subdivididas sem gene_name: {missing[:5]}")
+        raise ValueError(f"Structures of split classes with no gene_name: {missing[:5]}")
 
     metadata["analysis_group"] = metadata["mapped_class"]
     metadata.loc[split_mask, "analysis_group"] = (
@@ -86,7 +86,7 @@ def structure_id_from_filename(value):
 
 def add_pair_ids(pairs):
     pairs = pairs.copy()
-    require_columns(pairs, {"file1", "file2"}, "resultado TM-align")
+    require_columns(pairs, {"file1", "file2"}, "TM-align result")
     pairs["pdb1"] = normalize_ids(pairs["file1"].map(structure_id_from_filename))
     pairs["pdb2"] = normalize_ids(pairs["file2"].map(structure_id_from_filename))
     return pairs
@@ -102,7 +102,7 @@ def separate_by_analysis_group(metric_dir, classes_dir):
 
     unmapped = pairs["analysis_group1"].isna() | pairs["analysis_group2"].isna()
     if unmapped.any():
-        raise ValueError(f"{int(unmapped.sum())} pares possuem PDB sem metadados")
+        raise ValueError(f"{int(unmapped.sum())} pairs have a PDB with no metadata")
 
     same_group = pairs[pairs["analysis_group1"] == pairs["analysis_group2"]].copy()
     pairs_dir = classes_dir / "pairs"
@@ -115,7 +115,7 @@ def separate_by_analysis_group(metric_dir, classes_dir):
     for group, members in metadata.groupby("analysis_group", sort=True):
         filename = f"{safe_name(group)}.csv"
         if filename in filenames and filenames[filename] != group:
-            raise ValueError(f"Colisao de nomes entre {filenames[filename]!r} e {group!r}")
+            raise ValueError(f"Name collision between {filenames[filename]!r} and {group!r}")
         filenames[filename] = group
 
         group_pairs = same_group[same_group["analysis_group1"] == group]
@@ -127,11 +127,11 @@ def separate_by_analysis_group(metric_dir, classes_dir):
         member_rows["class_file"] = filename
         member_rows["n_structures"] = len(member_rows)
         manifest_parts.append(member_rows)
-        print(f"{group}: {len(member_rows)} estruturas, {len(group_pairs)} pares")
+        print(f"{group}: {len(member_rows)} structures, {len(group_pairs)} pairs")
 
     manifest = pd.concat(manifest_parts, ignore_index=True)
     manifest.to_csv(pairs_dir / "class_members.csv", index=False)
-    print(f"\nManifesto salvo: {pairs_dir / 'class_members.csv'}")
+    print(f"\nManifest saved: {pairs_dir / 'class_members.csv'}")
 
 
 def select_representatives(classes_dir, metric, higher_is_better, singleton_value):
@@ -172,7 +172,7 @@ def select_representatives(classes_dir, metric, higher_is_better, singleton_valu
             class_pairs = add_pair_ids(pd.read_csv(pairs_dir / class_file))
             require_columns(class_pairs, {metric}, class_file)
             if class_pairs[metric].isna().any():
-                raise ValueError(f"{class_file}: valores ausentes em {metric}")
+                raise ValueError(f"{class_file}: missing values in {metric}")
 
             observed_pairs = {
                 tuple(sorted(pair))
@@ -181,10 +181,10 @@ def select_representatives(classes_dir, metric, higher_is_better, singleton_valu
             expected_pairs = n_structures * (n_structures - 1) // 2
             if len(observed_pairs) != expected_pairs:
                 raise ValueError(
-                    f"{class_file}: esperados {expected_pairs} pares unicos, encontrados {len(observed_pairs)}"
+                    f"{class_file}: expected {expected_pairs} unique pairs, found {len(observed_pairs)}"
                 )
             if len(class_pairs) != expected_pairs:
-                raise ValueError(f"{class_file}: existem pares duplicados")
+                raise ValueError(f"{class_file}: there are duplicate pairs")
 
             endpoints = pd.concat(
                 [
@@ -200,7 +200,7 @@ def select_representatives(classes_dir, metric, higher_is_better, singleton_valu
                 .rename(columns={"count": "n_pairs", "mean": mean_column})
             )
             if set(summary["pdb"]) != member_ids:
-                raise ValueError(f"{class_file}: membros do manifesto e dos pares nao coincidem")
+                raise ValueError(f"{class_file}: manifest members and pair members do not match")
 
         source_map = members.set_index("pdb_id")["source"].astype(str).str.lower()
         class_map = members.set_index("pdb_id")["mapped_class"].astype(str)
@@ -223,11 +223,11 @@ def select_representatives(classes_dir, metric, higher_is_better, singleton_valu
         summary.to_csv(results_dir / f"{stem}_{mean_column}_per_pdb.csv", index=False)
 
         unit = " A" if metric == "rmsd" else ""
-        direction = "menor" if not higher_is_better else "maior"
+        direction = "lowest" if not higher_is_better else "highest"
         with (
             results_dir / f"{stem}_top10_representatives_{output_suffix}.txt"
         ).open("w") as handle:
-            handle.write(f"Top 10 estruturas com {direction} {metric} medio\n")
+            handle.write(f"Top 10 structures with {direction} mean {metric}\n")
             handle.write("=" * 48 + "\n\n")
             for rank, row in enumerate(eligible.head(10).itertuples(), start=1):
                 handle.write(f"{rank}. {row.pdb} {mean_column}={getattr(row, mean_column):.4f}{unit}\n")
@@ -236,11 +236,11 @@ def select_representatives(classes_dir, metric, higher_is_better, singleton_valu
             skipped_groups.append(
                 {
                     "analysis_group": group,
-                    "reason": "grupo sem estrutura elegivel; AFDB, SC e chimera nao podem representar",
+                    "reason": "group with no eligible structure; AFDB, SC and chimera cannot represent",
                     "n_structures": n_structures,
                 }
             )
-            print(f"{group}: sem representante PDB elegivel")
+            print(f"{group}: no eligible PDB representative")
             continue
 
         top = eligible.iloc[0]
@@ -269,7 +269,7 @@ def select_representatives(classes_dir, metric, higher_is_better, singleton_valu
         results_dir / f"groups_without_representative_{output_suffix}.csv",
         index=False,
     )
-    print(f"\nRepresentantes salvos: {results_dir / top1_filename}")
+    print(f"\nRepresentatives saved: {results_dir / top1_filename}")
 
 
 def representative_pairs(classes_dir, metric_dir, metric, output_name, plot_name, metric_label):
@@ -286,14 +286,14 @@ def representative_pairs(classes_dir, metric_dir, metric, output_name, plot_name
     coords = umap.set_index("pdb_id")[["UMAP1", "UMAP2"]]
     missing_coords = sorted(representative_ids - set(coords.index))
     if missing_coords:
-        raise ValueError(f"Representantes sem coordenadas UMAP: {missing_coords}")
+        raise ValueError(f"Representatives with no UMAP coordinates: {missing_coords}")
 
     pairs = add_pair_ids(pd.read_csv(metric_dir / PAIR_FILE))
     require_columns(pairs, {metric}, PAIR_FILE)
     pairs = pairs[pairs["pdb1"].isin(representative_ids) & pairs["pdb2"].isin(representative_ids)].copy()
     expected = len(representative_ids) * (len(representative_ids) - 1) // 2
     if len(pairs) != expected:
-        raise ValueError(f"Esperados {expected} pares entre representantes, encontrados {len(pairs)}")
+        raise ValueError(f"Expected {expected} pairs between representatives, found {len(pairs)}")
 
     xy1 = coords.loc[pairs["pdb1"]].to_numpy()
     xy2 = coords.loc[pairs["pdb2"]].to_numpy()
@@ -302,7 +302,7 @@ def representative_pairs(classes_dir, metric_dir, metric, output_name, plot_name
 
     pearson_r, pearson_p = pearsonr(pairs["dist_umap"], pairs[metric])
     spearman_rho, spearman_p = spearmanr(pairs["dist_umap"], pairs[metric])
-    print(f"Pares entre representantes: {len(pairs)}")
+    print(f"Pairs between representatives: {len(pairs)}")
     print(f"Pearson r={pearson_r:.4f}, p={pearson_p:.4e}")
     print(f"Spearman rho={spearman_rho:.4f}, p={spearman_p:.4e}")
 
@@ -318,9 +318,9 @@ def representative_pairs(classes_dir, metric_dir, metric, output_name, plot_name
         line_kws={"color": "red"},
         ax=ax,
     )
-    ax.set_xlabel("Distancia UMAP")
+    ax.set_xlabel("UMAP distance")
     ax.set_ylabel(metric_label)
-    ax.set_title(f"Representantes dos grupos\n{metric_label} vs distancia UMAP")
+    ax.set_title(f"Group representatives\n{metric_label} vs UMAP distance")
     ax.text(
         0.05,
         0.95,
@@ -368,7 +368,7 @@ def representative_heatmap(
         matrix.loc[row.analysis_group2, row.analysis_group1] = value
     if matrix.isna().any().any():
         missing = int(matrix.isna().sum().sum() / 2)
-        raise ValueError(f"Matriz incompleta: {missing} pares ausentes")
+        raise ValueError(f"Incomplete matrix: {missing} missing pairs")
     matrix.to_csv(results_dir / matrix_filename)
 
     distance_matrix = 1.0 - matrix if similarity else matrix
@@ -391,7 +391,7 @@ def representative_heatmap(
         cbar_kws={"label": metric_label},
         **kwargs,
     )
-    grid.fig.suptitle("Similaridade estrutural entre grupos representativos", y=1.02, fontsize=16)
+    grid.fig.suptitle("Structural similarity between representative groups", y=1.02, fontsize=16)
     grid.ax_heatmap.set_xlabel("")
     grid.ax_heatmap.set_ylabel("")
     grid.savefig(results_dir / plot_filename, dpi=300, bbox_inches="tight")
@@ -414,7 +414,7 @@ def plot_umap_representatives(classes_dir, metric_dir):
     representatives = umap[umap["representative_group"].notna()].copy()
     missing = sorted(set(top1["pdb"]) - set(representatives["pdb_id"]))
     if missing:
-        raise ValueError(f"Representantes ausentes no UMAP: {missing}")
+        raise ValueError(f"Representatives missing from the UMAP: {missing}")
 
     import matplotlib.pyplot as plt
     import plotly.express as px
@@ -457,7 +457,7 @@ def plot_umap_representatives(classes_dir, metric_dir):
     ax.set_xlabel("UMAP1")
     ax.set_ylabel("UMAP2")
     ax.set_title(
-        f"UMAP de estruturas MHC-like\nRepresentantes selecionados por {metric_title}"
+        f"UMAP of MHC-like structures\nRepresentatives selected by {metric_title}"
     )
     fig.savefig(
         results_dir / f"umap_representatives_{output_suffix}.png",
@@ -504,8 +504,8 @@ def plot_umap_representatives(classes_dir, metric_dir):
         height=1000,
         legend_title="analysis_group",
         title=(
-            "UMAP de estruturas MHC-like<br>"
-            f"Representantes selecionados por {metric_title}"
+            "UMAP of MHC-like structures<br>"
+            f"Representatives selected by {metric_title}"
         ),
     )
     interactive.write_html(

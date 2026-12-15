@@ -1,31 +1,32 @@
 #!/usr/bin/env python3
 """
-Perfil de estrutura secundaria por posicao (N-terminal -> C-terminal), por
-familia (mapped_class), para o dataset mhc_only (cadeia A, so a cadeia MHC).
+Secondary structure profile by position (N-terminal -> C-terminal), by
+family (mapped_class), for the mhc_only dataset (chain A, MHC chain only).
 
-Metodo (reusa a infraestrutura de alinhamento ja estabelecida no projeto em
-helices/current/get_mhc_helices_alignment_based.py):
-  1. Referencia fixa: 3H7B (mhc_only, cadeia A) -- mesma referencia usada na
-     deteccao de helix1/helix2 por homologia estrutural.
-  2. Cada estrutura do dataset (step9/pdb/1_mhc_only) e alinhada contra a
-     referencia via TMalign; a correspondencia residuo-a-residuo usa o proprio
-     mapeamento do bloco de alinhamento do TMalign (nao cutoff de distancia).
-  3. DSSP (v4.5.7, binario cacheado) classifica a estrutura secundaria de cada
-     residuo da estrutura alvo (codigo DSSP de 1 letra bruto).
-  4. Para cada par (residuo_alvo, residuo_referencia) alinhado, registra-se
-     uma linha (pdb_id, ref_position, ss_code) -- ref_position e a posicao no
-     alvo PROPRIO da referencia (numeracao do 3H7B), nao do alvo. Isso torna
-     posicoes comparaveis entre estruturas/familias divergentes (CD1, MR1,
-     EPCR, etc contra HLA), mesmo com indels.
-  5. Sem exclusao de redundancia nem de classe SC/chimera nesta rodada
-     (decisao do usuario, 2026-11-16) -- usa as 1267 estruturas inteiras do
-     mhc_only (pos remocao fisica de 9C96/9LLU).
+Method (reuses the alignment infrastructure already established in the
+project at helices/current/get_mhc_helices_alignment_based.py):
+  1. Fixed reference: 3H7B (mhc_only, chain A) -- same reference used in the
+     structural-homology detection of helix1/helix2.
+  2. Each structure of the dataset (step9/pdb/1_mhc_only) is aligned against
+     the reference via TMalign; the residue-to-residue correspondence uses
+     TMalign's own alignment-block mapping (not a distance cutoff).
+  3. DSSP (v4.5.7, cached binary) classifies the secondary structure of each
+     residue of the target structure (raw 1-letter DSSP code).
+  4. For each aligned (target_residue, reference_residue) pair, a row is
+     recorded (pdb_id, ref_position, ss_code) -- ref_position is the
+     position in the reference's OWN target (3H7B numbering), not the
+     target's. This makes positions comparable across divergent
+     structures/families (CD1, MR1, EPCR, etc. against HLA), even with
+     indels.
+  5. No redundancy or SC/chimera class exclusion in this run
+     (user decision, 2026-11-16) -- uses the full 1267 structures of the
+     mhc_only (post physical removal of 9C96/9LLU).
 
-Saida: CSV long-format (1 linha por residuo alinhado):
+Output: long-format CSV (1 row per aligned residue):
     pdb_id, mapped_class, ref_position, target_resnum, ss_code
-e um CSV de status por arquivo (pdb_id, status, tm_score, rmsd, n_aligned, error).
+and a per-file status CSV (pdb_id, status, tm_score, rmsd, n_aligned, error).
 
-Uso:
+Usage:
     python3 get_ss_profile_alignment_based.py \
         --in_dir .../step9/pdb/1_mhc_only \
         --ref_pdb .../step9/pdb/1_mhc_only/3h7b_mhc_groove.pdb \
@@ -60,7 +61,7 @@ VALID_TWO = {
 
 
 # ----------------------------
-# Parsing + sanitization (mesma logica de get_mhc_helices_alignment_based.py)
+# Parsing + sanitization (same logic as get_mhc_helices_alignment_based.py)
 # ----------------------------
 
 def load_structure(path: Path):
@@ -113,9 +114,9 @@ def _write_sanitized_temp_cif(original_path: Path, model_index: int, drop_unknow
 
 
 def get_chain_residues(pdb_path: Path, chain_id: str = "A") -> List[Tuple[int, str]]:
-    """Ordered list of (resnum, resname) para residuos de aminoacido padrao com
-    CA -- mesma convencao que o TMalign usa internamente (ordem sequencial no
-    arquivo)."""
+    """Ordered list of (resnum, resname) for standard amino acid residues with
+    CA -- same convention TMalign uses internally (sequential order in the
+    file)."""
     structure = load_structure(pdb_path)
     model = next(structure.get_models())
     chain = None
@@ -190,8 +191,8 @@ def build_residue_correspondence(
     target_residues: List[Tuple[int, str]],
     ref_residues: List[Tuple[int, str]],
 ) -> List[Tuple[int, int]]:
-    """Retorna lista de (target_resnum, ref_resnum) para colunas alinhadas em
-    AMBOS os lados (mapeamento residuo-a-residuo do TMalign)."""
+    """Returns a list of (target_resnum, ref_resnum) for columns aligned on
+    BOTH sides (TMalign residue-to-residue mapping)."""
     pairs = []
     i = 0
     j = 0
@@ -212,11 +213,11 @@ def build_residue_correspondence(
 
 
 # ----------------------------
-# DSSP por residuo (codigo bruto de 1 letra)
+# DSSP per residue (raw 1-letter code)
 # ----------------------------
 
 def compute_dssp_ss_codes(pdb_path: Path, chain_id: str, dssp_exec: str, drop_unknown: bool) -> Tuple[Dict[int, str], str]:
-    """Retorna (dict resnum -> codigo DSSP bruto, mensagem de erro)."""
+    """Returns (dict resnum -> raw DSSP code, error message)."""
     try:
         tmp_cif = _write_sanitized_temp_cif(pdb_path, model_index=0, drop_unknown=drop_unknown)
     except Exception as e:
@@ -253,7 +254,7 @@ def compute_dssp_ss_codes(pdb_path: Path, chain_id: str, dssp_exec: str, drop_un
 
 
 # ----------------------------
-# Por arquivo
+# Per file
 # ----------------------------
 
 def process_file(
@@ -325,7 +326,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--in_dir", required=True)
     ap.add_argument("--ref_pdb", required=True)
-    ap.add_argument("--annotations", required=True, help="step9_annotations.csv (para mapped_class por pdb_id)")
+    ap.add_argument("--annotations", required=True, help="step9_annotations.csv (for mapped_class by pdb_id)")
     ap.add_argument("--glob", default="*.pdb")
     ap.add_argument("--tmalign_exec", default="TMalign")
     ap.add_argument("--dssp_exec", default="mkdssp")

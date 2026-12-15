@@ -21,7 +21,7 @@ from Bio.PDB import PDBParser, PDBIO
 # Configuration
 # =========================
 
-# NOVO: PIPELINE_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: PIPELINE_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 PIPELINE_DIR = Path(os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent)))
 
 INPUT_PDB_DIR = PIPELINE_DIR / "step3" / "pdb" / "1_mhc_only"
@@ -38,8 +38,8 @@ CAVITY_DIR = STEP4_DIR / "pdb" / "3_filtered_cavities"
 SUMMARY_CSV = CAVITY_DIR / "cavities.csv"
 ERROR_LOG = STEP4_DIR / "step4_errors.log"
 
-# NOVO: TMALIGN_EXE configurável via env var (para outra máquina, ex: TMALIGN_EXE=TMalign se estiver no PATH);
-# fallback mantém o binário absoluto atual, pra não quebrar a execução nesta máquina.
+# NEW: TMALIGN_EXE configurable via env var (for another machine, e.g.: TMALIGN_EXE=TMalign if it is on the PATH);
+# the fallback keeps the current absolute binary, so as not to break execution on this machine.
 TMALIGN_EXE = os.environ.get("TMALIGN_EXE", "/home/rocio.maidana/programas/TMalign")
 INPUT_PATTERN = "*.pdb"
 

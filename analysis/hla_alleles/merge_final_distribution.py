@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Combina fase 1 (titulo) + fase 2 (sequencia vs IMGT/HLA) num CSV final
-por estrutura e imprime a distribuicao agregada (nivel de 2 digitos / grupo)."""
+"""Combines phase 1 (title) + phase 2 (sequence vs IMGT/HLA) into a final CSV
+per structure and prints the aggregated distribution (2-digit level / group)."""
 
 import argparse
 import csv
@@ -25,8 +25,8 @@ def main():
         status = trow["status"]
 
         if status == "hit" and trow["resolution"] == "ambiguous_3digit":
-            # status "hit" (1 candidato so), mas o numero de 3 digitos sem
-            # separador e ambiguo (ex: "A206") -> nao resolver automaticamente
+            # status "hit" (only 1 candidate), but the 3-digit number with no
+            # separator is ambiguous (e.g.: "A206") -> do not resolve automatically
             source = "title_ambiguous"
             groups = []
             detail = trow["allele_normalized"]
@@ -74,9 +74,9 @@ def main():
         writer.writeheader()
         writer.writerows(out_rows)
 
-    # distribuicao final: so conta estruturas com exatamente 1 grupo resolvido
-    # (empates/multiplos ficam fora da contagem automatica, por decisao
-    # deliberada - nao escolher arbitrariamente entre candidatos empatados)
+    # final distribution: only counts structures with exactly 1 resolved group
+    # (ties/multiples stay out of the automatic count, by a deliberate
+    # decision -- not to arbitrarily choose among tied candidates)
     by_gene = defaultdict(Counter)
     source_counter = Counter()
     unresolved = []
@@ -93,15 +93,15 @@ def main():
             unresolved.append(r["pdb_id"])
 
     total = len(out_rows)
-    print(f"Total de estruturas: {total}")
+    print(f"Total structures: {total}")
     print()
-    print("Origem da chamada de alelo:")
+    print("Allele call origin:")
     for s, c in source_counter.most_common():
         print(f"  {s:30s} {c:4d}  ({c/total:.1%})")
     print()
-    print(f"Resolvidas (1 grupo unico de 2 digitos): {total - len(unresolved) - len(tie_or_review)}")
-    print(f"Empate/precisa revisao manual: {len(tie_or_review)}  {tie_or_review}")
-    print(f"Sem resolucao: {len(unresolved)}  {unresolved}")
+    print(f"Resolved (1 unique 2-digit group): {total - len(unresolved) - len(tie_or_review)}")
+    print(f"Tie/needs manual review: {len(tie_or_review)}  {tie_or_review}")
+    print(f"Unresolved: {len(unresolved)}  {unresolved}")
     print()
     for gene in sorted(by_gene):
         n_gene = sum(by_gene[gene].values())
@@ -109,7 +109,7 @@ def main():
         for allele, c in by_gene[gene].most_common():
             print(f"  {allele:10s} {c:4d}  ({c/n_gene:.1%})")
     print()
-    print(f"CSV final por estrutura salvo em: {args.out}")
+    print(f"Final per-structure CSV saved to: {args.out}")
 
 
 if __name__ == "__main__":

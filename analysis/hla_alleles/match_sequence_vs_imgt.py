@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
 """
-Fase 2 da analise de distribuicao de alelos HLA: para as estruturas sem
-alelo recuperavel do titulo do PDB (fase 1, status=no_hit), tenta
-identificar o alelo por comparacao de sequencia contra a base IMGT/HLA
-(hla_prot.fasta, baixada de https://raw.githubusercontent.com/ANHIG/IMGTHLA).
+Phase 2 of the HLA allele distribution analysis: for structures with no
+allele recoverable from the PDB title (phase 1, status=no_hit), tries to
+identify the allele by sequence comparison against the IMGT/HLA database
+(hla_prot.fasta, downloaded from https://raw.githubusercontent.com/ANHIG/IMGTHLA).
 
-Estrategia (em 2 passos, do mais barato/confiavel pro mais caro):
-  1. Match exato: a sequencia da cadeia A (step9/pdb/1_mhc_only, groove,
-     numeracao de proteina madura comecando em 1) e testada como SUBSTRING
-     literal de cada sequencia de referencia do mesmo gene (ja deduplicada
-     por sequencia identica). Isso cobre estruturas naturais (nao
-     engenheiradas) e lida automaticamente com o peptideo sinal (~24
-     residuos) e com a regiao alpha3/TM/citoplasmatica que a estrutura
-     cristalizada nao tem, sem precisar alinhar nada.
-  2. Para o que nao bateu exato: alinhamento local (Bio.Align.PairwiseAligner,
-     BLOSUM62) contra as referencias do mesmo gene, pra achar o candidato
-     mais proximo. Reporta % identidade sobre a regiao alinhada e o numero
-     de mismatches -- NAO assume que e o alelo real quando a identidade for
-     baixa (ex: construto mutado/engenheirado para estabilidade), so marca
-     como "closest match" com a metrica pra decisao humana.
+Strategy (in 2 steps, from cheapest/most reliable to most expensive):
+  1. Exact match: the chain A sequence (step9/pdb/1_mhc_only, groove,
+     mature-protein numbering starting at 1) is tested as a literal
+     SUBSTRING of each reference sequence of the same gene (already
+     deduplicated by identical sequence). This covers natural (not
+     engineered) structures and automatically handles the signal peptide
+     (~24 residues) and the alpha3/TM/cytoplasmic region that the
+     crystallized structure does not have, with no need to align anything.
+  2. For what did not match exactly: local alignment (Bio.Align.PairwiseAligner,
+     BLOSUM62) against the references of the same gene, to find the
+     closest candidate. Reports % identity over the aligned region and the
+     number of mismatches -- does NOT assume it is the real allele when
+     identity is low (e.g.: a mutated/engineered construct for stability),
+     only marks it as a "closest match" with the metric for human decision.
 
-Empates (varios alelos com sequencia identica na regiao cristalizada) sao
-reportados como lista, nao resolvidos arbitrariamente para um unico alelo.
+Ties (several alleles with identical sequence in the crystallized region)
+are reported as a list, not arbitrarily resolved to a single allele.
 """
 
 import argparse
@@ -48,7 +48,7 @@ def extract_chain_sequence(pdb_path, chain_id="A"):
     seq = []
     for res in chain:
         if res.id[0] != " ":
-            continue  # pula HETATM/agua
+            continue  # skip HETATM/water
         aa = THREE_TO_ONE.get(res.resname)
         if aa is None:
             continue
@@ -57,7 +57,7 @@ def extract_chain_sequence(pdb_path, chain_id="A"):
 
 
 def load_imgt_reference(fasta_path):
-    """Retorna dict: gene_letter -> dict(sequencia_unica -> [lista de alelos])."""
+    """Returns dict: gene_letter -> dict(unique_sequence -> [list of alleles])."""
     by_gene = defaultdict(lambda: defaultdict(list))
     name, seq_lines = None, []
 
@@ -105,9 +105,9 @@ def two_digit_groups(names):
 
 
 def best_alignment_match(query_seq, ref_dict, aligner):
-    """ref_dict: sequencia_unica -> [alelos]. Retorna lista de
-    (identidade, n_mismatches_na_regiao_alinhada, seq_ref, alelos) dos
-    melhores candidatos (empatados no score maximo)."""
+    """ref_dict: unique_sequence -> [alleles]. Returns a list of
+    (identity, n_mismatches_in_the_aligned_region, ref_seq, alleles) of
+    the best candidates (tied at the maximum score)."""
     best_score = None
     best = []
     for ref_seq, allele_names in ref_dict.items():
@@ -132,24 +132,24 @@ def best_alignment_match(query_seq, ref_dict, aligner):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--title_csv", required=True, help="CSV da fase 1 (allele_from_title.csv)")
+    ap.add_argument("--title_csv", required=True, help="Phase 1 CSV (allele_from_title.csv)")
     ap.add_argument("--mhc_only_dir", required=True)
     ap.add_argument("--imgt_fasta", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--only_status", default="no_hit",
-                     help="status da fase 1 a reprocessar (default: no_hit)")
+                     help="phase 1 status to reprocess (default: no_hit)")
     args = ap.parse_args()
 
     with open(args.title_csv, newline="") as fh:
         rows = list(csv.DictReader(fh))
     targets = [r for r in rows if r["status"] == args.only_status]
-    print(f"Estruturas a reprocessar (status={args.only_status}): {len(targets)}")
+    print(f"Structures to reprocess (status={args.only_status}): {len(targets)}")
 
-    print("Carregando base IMGT/HLA...")
+    print("Loading the IMGT/HLA database...")
     ref_by_gene = load_imgt_reference(args.imgt_fasta)
     for gene, seqs in ref_by_gene.items():
         n_alleles = sum(len(v) for v in seqs.values())
-        print(f"  {gene}: {len(seqs)} sequencias unicas ({n_alleles} alelos)")
+        print(f"  {gene}: {len(seqs)} unique sequences ({n_alleles} alleles)")
 
     aligner = PairwiseAligner()
     aligner.substitution_matrix = substitution_matrices.load("BLOSUM62")
@@ -222,7 +222,7 @@ def main():
 
     print()
     print(f"exact={n_exact}  closest={n_closest}  fail={n_fail}  total={len(targets)}")
-    print(f"CSV salvo em: {args.out}")
+    print(f"CSV saved to: {args.out}")
 
 
 if __name__ == "__main__":

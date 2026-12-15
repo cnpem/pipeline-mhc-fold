@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Heatmap combinado: composicao de AA individual (20 residuos) empilhado
-diretamente acima do heatmap por grupo de polaridade (5 grupos) -- mesmas
-colunas (classe/gene), alinhadas entre os dois paineis, separadas so por um
-espaco em branco (decisao do usuario, 2026-09-10). Le o mesmo arquivo
-helix_statistics_*.txt de plot_heatmap.py/plot_heatmap_grouped_polarity.py,
-reusando a logica dos dois (import direto, sem duplicar).
+Combined heatmap: individual AA composition (20 residues) stacked
+directly above the polarity-group heatmap (5 groups) -- same
+columns (class/gene), aligned between the two panels, separated only by a
+blank space (user decision, 2026-09-10). Reads the same
+helix_statistics_*.txt file as plot_heatmap.py/plot_heatmap_grouped_polarity.py,
+reusing the logic of both (direct import, no duplication).
 
-Uso:
+Usage:
     python plot_heatmap_composition_stacked.py \\
         --input current/helix_statistics_class.txt \\
         --output current/heatmap_aa_composition_stacked.png \\
@@ -34,8 +34,8 @@ from plot_heatmap_grouped_polarity import (  # noqa: E402
 
 
 def order_classes(index):
-    """Mesmo criterio de plot_heatmap.py/plot_heatmap_grouped_polarity.py:
-    escolhe a lista canonica (classe ou gene) pela que mais bate."""
+    """Same criterion as plot_heatmap.py/plot_heatmap_grouped_polarity.py:
+    picks the canonical list (class or gene) that matches best."""
     class_matches = sum(1 for c in index if c in ORDERED_CLASSES)
     gene_matches = sum(1 for c in index if c in GENE_ORDER)
     canonical = GENE_ORDER if gene_matches > class_matches else ORDERED_CLASSES
@@ -53,9 +53,9 @@ def _style_heatmap_axis(ax, group_colors, x_labels=True):
     if x_labels:
         plt.setp(ax.get_xticklabels(), rotation=45, ha="right", fontsize=BASE_FONT_SIZE - 1)
     else:
-        # NOVO: labels de classe removidos do painel de cima (decisao do
-        # usuario, 2026-09-10) -- ja aparecem no painel de baixo, os dois
-        # compartilham as mesmas colunas.
+        # NEW: class labels removed from the top panel (user
+        # decision, 2026-09-10) -- they already appear in the bottom panel, the two
+        # share the same columns.
         ax.tick_params(axis="x", labelbottom=False, bottom=False)
     cbar = ax.collections[0].colorbar
     cbar.ax.tick_params(labelsize=BASE_FONT_SIZE - 1)
@@ -71,15 +71,15 @@ def plot_stacked(data, title_top, title_bottom, output_path):
     group_df = group_df.loc[ordered].T
 
     n_cols = aa_df.shape[1]
-    fig_width = max(6, 0.25 * n_cols + 3)  # NOVO: 0.45 -> 0.35 -> 0.25, mais estreito ainda (decisao do usuario, 2026-09-10)
+    fig_width = max(6, 0.25 * n_cols + 3)  # NEW: 0.45 -> 0.35 -> 0.25, even narrower (user decision, 2026-09-10)
 
-    # NOVO: altura do painel de AA individual reduzida (nao mais 14in fixos
-    # como em plot_heatmap.py) pra caber empilhado com o painel de grupo
-    # logo abaixo, so separados por espaco em branco -- decisao do usuario,
-    # 2026-09-10. height_ratios nao e proporcional 1:1 ao numero de linhas
-    # (20 vs 5): o painel de baixo ganha mais altura relativa por linha pra
-    # ficar legivel mesmo compacto.
-    fig = plt.figure(figsize=(fig_width, 14))  # NOVO: 11 -> 14, mais alto (decisao do usuario, 2026-09-10)
+    # NEW: height of the individual AA panel reduced (no longer a fixed 14in
+    # as in plot_heatmap.py) so it fits stacked with the group panel
+    # right below it, separated only by blank space -- user decision,
+    # 2026-09-10. height_ratios is not 1:1 proportional to the number of rows
+    # (20 vs 5): the bottom panel gets more relative height per row to
+    # stay readable even compact.
+    fig = plt.figure(figsize=(fig_width, 14))  # NEW: 11 -> 14, taller (user decision, 2026-09-10)
     gs = fig.add_gridspec(
         nrows=2, ncols=1,
         height_ratios=[len(AA_ORDER), len(GROUP_ORDER) * 1.6],
@@ -93,7 +93,7 @@ def plot_stacked(data, title_top, title_bottom, output_path):
         cbar_kws={"label": "Composition (%)", "fraction": 0.04, "aspect": 40},
         ax=ax_top,
     )
-    # NOVO: titulos removidos dos dois paineis (decisao do usuario, 2026-09-10)
+    # NEW: titles removed from both panels (user decision, 2026-09-10)
     _style_heatmap_axis(ax_top, AA_GROUP_COLORS, x_labels=False)
 
     sns.heatmap(

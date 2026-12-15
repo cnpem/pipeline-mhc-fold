@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Extensao barata da fase 1: pra estruturas que ficaram so no grupo de
-2 digitos (empate grande na sequencia), busca alelo em campos de metadado
-do RCSB que o _struct.title do cif local NAO tem: struct_keywords.text,
-rcsb_primary_citation.title, e principalmente
-polymer_entities.rcsb_polymer_entity.pdbx_description (a descricao da
-entidade/cadeia em si -- deposito costuma por o alelo exato ali, ex:
-"B*0801", mesmo quando o titulo da estrutura so diz "HLA B8").
+"""Cheap extension of phase 1: for structures that were left only at the
+2-digit group (large tie in the sequence), looks for the allele in RCSB
+metadata fields that the local cif's _struct.title does NOT have:
+struct_keywords.text, rcsb_primary_citation.title, and mainly
+polymer_entities.rcsb_polymer_entity.pdbx_description (the description of
+the entity/chain itself -- the deposition usually puts the exact allele
+there, e.g.: "B*0801", even when the structure title only says "HLA B8").
 
-Reaproveita a mesma logica de regex/normalizacao de extract_allele_from_title.py.
+Reuses the same regex/normalization logic from extract_allele_from_title.py.
 """
 
 import csv
@@ -48,7 +48,7 @@ def main():
     with open(IN_CSV, newline="") as fh:
         rows = list(csv.DictReader(fh))
     targets = [r for r in rows if r["confidence"] == "group_only_large_tie"]
-    print(f"Estruturas a tentar via metadado RCSB: {len(targets)}")
+    print(f"Structures to try via RCSB metadata: {len(targets)}")
     gene_map = {r["pdb_id"]: r["gene_name"] for r in targets}
     current_group = {r["pdb_id"]: r["allele_4digit_or_tie"] for r in targets}
 
@@ -63,7 +63,7 @@ def main():
                 entries = fetch_batch(batch)
                 break
             except Exception as e:
-                print(f"  erro ({e}), retry {attempt+1}/3...")
+                print(f"  error ({e}), retry {attempt+1}/3...")
                 time.sleep(3)
         else:
             entries = []
@@ -117,9 +117,9 @@ def main():
                               "text_blob": blob})
 
             if resolution == "4-digit":
-                print(f"  {pdb_id} ({gene}, grupo titulo={current_group[pdb_id]}): RCSB -> {allele_final}")
+                print(f"  {pdb_id} ({gene}, title group={current_group[pdb_id]}): RCSB -> {allele_final}")
 
-        print(f"[{min(i+BATCH_SIZE, len(ids))}/{len(ids)}] processado")
+        print(f"[{min(i+BATCH_SIZE, len(ids))}/{len(ids)}] processed")
         time.sleep(0.3)
 
     with open(OUT_CSV, "w", newline="") as fh:
@@ -128,9 +128,9 @@ def main():
         writer.writerows(out_rows)
 
     print()
-    print(f"hit (algum alelo achado)={n_hit}  no_hit={n_nohit}  total={len(ids)}")
-    print(f"  dos hits 4-digit: consistentes com grupo de 2-digit conhecido={n_consistent}  CONFLITANTES={n_conflict}")
-    print(f"CSV salvo em: {OUT_CSV}")
+    print(f"hit (some allele found)={n_hit}  no_hit={n_nohit}  total={len(ids)}")
+    print(f"  of the 4-digit hits: consistent with known 2-digit group={n_consistent}  CONFLICTING={n_conflict}")
+    print(f"CSV saved to: {OUT_CSV}")
 
 
 if __name__ == "__main__":

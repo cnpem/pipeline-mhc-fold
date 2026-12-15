@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NOVO: remove TER records spuriously inserted mid-chain by step8's external
+NEW: remove TER records spuriously inserted mid-chain by step8's external
 loop-remodeling writer, for a fixed, manually-reviewed list of PDB IDs.
 
 A TER between two atoms of the SAME chain is only removed when the
@@ -21,7 +21,7 @@ import math
 import os
 from pathlib import Path
 
-# NOVO: PIPELINE_DIR configurável via env var, com fallback relativo ao script (portável entre máquinas).
+# NEW: PIPELINE_DIR configurable via env var, with a fallback relative to the script (portable across machines).
 PIPELINE_DIR = Path(os.environ.get("PIPELINE_DIR", str(Path(__file__).resolve().parent.parent)))
 SRC_DIR = PIPELINE_DIR / "step9" / "pdb" / "5_mhc_complex"
 OUT_DIR = PIPELINE_DIR / "step9" / "pdb" / "5_mhc_complex_ter_fixed"

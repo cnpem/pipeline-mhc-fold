@@ -1,29 +1,31 @@
-import csv, re, subprocess, sys, json
+import csv, os, re, subprocess, sys, json
 from pathlib import Path
 from collections import defaultdict, Counter
 
-sys.path.insert(0, "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/helices/current")
+HELICES_CURRENT_DIR = os.environ.get("HELICES_CURRENT_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/helices/current")
+sys.path.insert(0, HELICES_CURRENT_DIR)
 from get_mhc_helices_alignment_based import (
     get_chain_residues, run_tmalign, parse_tmalign_output, build_residue_correspondence
 )
 
-TMALIGN = "/home/rocio.maidana/programas/TMalign"
-MHC_ONLY_DIR = Path("/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only")
+TMALIGN = os.environ.get("TMALIGN_EXEC", "/home/rocio.maidana/programas/TMalign")
+MHC_ONLY_DIR = Path(os.environ.get("MHC_ONLY_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/pdb_data/filter/step9/pdb/1_mhc_only"))
 
-SCRATCH = Path("/home/rocio.maidana/Documents/pMHCfold/version6/analysis/glycosylation")
+SCRATCH = Path(os.environ.get("ANALYSIS_DIR", "/home/rocio.maidana/Documents/pMHCfold/version6/analysis/glycosylation"))
 
 # ---- load glycan rows with gene ----
 rows = list(csv.DictReader(open(SCRATCH / "glyco_all_with_gene_chainA.csv")))
 genes_present = sorted(set(r["gene"] for r in rows))
 print("genes present:", genes_present)
 
-# ---- referencia por gene: a propria estrutura GLICOSILADA com mais sites
-# confirmados (decisao do usuario, 2026-09-15) -- nao mais o top1-TM-score
-# de representatives/top1_representatives_tm_score.csv. Empate desfeito por
-# ordem alfabetica do pdb_id (deterministico). A estrutura em si e aberta
-# de step9/pdb/1_mhc_only (pos-limpeza, sem o glicano fisico -- usada so
-# pela numeracao/fold pra TMalign e pro render; a cor vem do CSV agregado,
-# nao dos atomos do glicano no PDB).
+# ---- reference per gene: the GLYCOSYLATED structure itself with the most
+# confirmed sites (user decision, 2026-09-15) -- no longer the top1-TM-score
+# from representatives/top1_representatives_tm_score.csv. Ties broken by
+# alphabetical order of the pdb_id (deterministic). The structure itself is
+# opened from step9/pdb/1_mhc_only (post-cleaning, without the physical
+# glycan -- used only for the numbering/fold for TMalign and for the
+# render; the color comes from the aggregated CSV, not from the glycan
+# atoms in the PDB).
 gene_site_counts = defaultdict(Counter)
 for r in rows:
     gene_site_counts[r["gene"]][r["pdb_id"]] += 1
@@ -34,7 +36,7 @@ for gene, counts in gene_site_counts.items():
     candidates = sorted(pdb for pdb, n in counts.items() if n == best_n)
     gene_rep[gene] = candidates[0]
 
-print("gene->rep (estrutura glicosilada com mais sites) map:", gene_rep)
+print("gene->rep (glycosylated structure with the most sites) map:", gene_rep)
 json.dump(gene_rep, open(SCRATCH / "gene_rep_glyco.json", "w"), indent=2)
 
 gene_totals = json.load(open(SCRATCH / "gene_totals.json"))

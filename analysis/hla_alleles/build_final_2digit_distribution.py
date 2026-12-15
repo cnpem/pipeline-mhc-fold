@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Consolidacao final: distribuicao de alelos HLA a nivel de 2 digitos
-(serotipo), usando SEQUENCIA como fonte primaria (nao titulo), para as
-1031 estruturas HLA classico (A/B/C/E/F/G).
+"""Final consolidation: HLA allele distribution at the 2-digit level
+(serotype), using SEQUENCE as the primary source (not title), for the
+1031 classical HLA structures (A/B/C/E/F/G).
 
-Fontes, por grupo de estrutura:
-- no_hit no titulo (173): grupo de 2 digitos vem de allele_from_sequence.csv
+Sources, by structure group:
+- no_hit in the title (173): 2-digit group comes from allele_from_sequence.csv
   (candidate_groups_2digit)
-- titulo deu so 2 digitos (297): grupo de 2 digitos vem de
-  allele_2digit_upgraded_to_4digit.csv (candidate_groups_4digit, colapsado
-  pro grupo de 2 digitos) -- ja confirmado identico ao titulo em 100% dos
-  casos (0 discordancias)
-- titulo deu 4 digitos (557): grupo de 2 digitos vem do proprio titulo,
-  EXCETO os 2 casos onde crossvalidation_title_vs_sequence.csv reportou
-  GROUP_MISMATCH (5VWF, 8ESH) -- nesses, fica como "manual_review",
-  sequencia e titulo discordam de verdade e nao escolhemos um lado
-- os 4 casos especiais (6P64, 6UJO, 6UJQ, 8ERX): resolvidos manualmente
-  nesta sessao via output/allele_from_sequence_special4.csv
+- title gave only 2 digits (297): 2-digit group comes from
+  allele_2digit_upgraded_to_4digit.csv (candidate_groups_4digit, collapsed
+  to the 2-digit group) -- already confirmed identical to the title in 100%
+  of cases (0 disagreements)
+- title gave 4 digits (557): 2-digit group comes from the title itself,
+  EXCEPT the 2 cases where crossvalidation_title_vs_sequence.csv reported
+  GROUP_MISMATCH (5VWF, 8ESH) -- in those, it stays as "manual_review",
+  sequence and title genuinely disagree and we did not pick a side
+- the 4 special cases (6P64, 6UJO, 6UJQ, 8ERX): resolved manually in this
+  session via output/allele_from_sequence_special4.csv
 """
 
 import csv
@@ -30,25 +30,25 @@ REDUNDANT_CSV = "../redundancy/removal_index.csv"
 EXTRA_EXCLUDED = {"9C96", "9LLU"}
 OUT_CSV = "output/hla_allele_distribution_2digit_final.csv"
 
-# 5VWF: titulo diz B*58:03, mas sequencia bate EXATA (0 mismatches) com
-# varios subtipos de B*57:03, e o artigo citado ("HLA-B57 micropolymorphism
+# 5VWF: title says B*58:03, but the sequence matches EXACTLY (0 mismatches)
+# several subtypes of B*57:03, and the cited article ("HLA-B57 micropolymorphism
 # defines the sequence and conformational breadth of the immunopeptidome")
-# e sobre B57, nao B58 -- confirmado erro de digitacao no titulo do PDB.
+# is about B57, not B58 -- confirmed typo in the PDB title.
 TITLE_TYPO_OVERRIDE = {"5VWF": ["B*57"]}
 
-# 8ERX: domain-swap limpo (alfa1 de A*11:01 + alfa2 de A*02:01), confirmado
-# residuo a residuo -- entra como quimera de 2 grupos (excluido da contagem
-# de alelo unico, mas com os 2 grupos registrados).
+# 8ERX: clean domain-swap (alpha1 from A*11:01 + alpha2 from A*02:01), confirmed
+# residue by residue -- entered as a chimera of 2 groups (excluded from the
+# single-allele count, but with the 2 groups recorded).
 CHIMERA_OVERRIDE = {"8ERX": ["A*11", "A*02"]}
 
-# 8ESH e da mesma serie de construtos engenheirados do 8ERX ("Decoupling
+# 8ESH is from the same series of engineered constructs as 8ERX ("Decoupling
 # peptide binding from T cell receptor recognition with engineered chimeric
-# MHC-I molecules"), mas NAO e um domain-swap limpo: tem mutacoes pontuais
-# espalhadas por toda a cadeia (15-23 mismatches, mesmas posicoes) contra
-# QUALQUER candidato unico testado (A*02:01 do titulo, A*11:01, A*03:01,
-# A*69:03 mais proximo por sequencia) -- nao corresponde a nenhum alelo
-# natural unico. Tratado como construto engenheirado, fora da contagem de
-# distribuicao por alelo (grupo vazio, nao "A*02" nem "A*69").
+# MHC-I molecules"), but is NOT a clean domain-swap: it has point mutations
+# scattered across the whole chain (15-23 mismatches, same positions) against
+# ANY single candidate tested (A*02:01 from the title, A*11:01, A*03:01,
+# A*69:03 closest by sequence) -- it does not correspond to any single
+# natural allele. Treated as an engineered construct, outside the allele
+# distribution count (empty group, neither "A*02" nor "A*69").
 ENGINEERED_CONSTRUCT_IDS = {"8ESH"}
 
 with open(TITLE_CSV, newline="") as fh:
@@ -106,14 +106,14 @@ for pdb_id, trow in sorted(title_rows.items()):
             source = "title_only_no_sequence"
 
     elif status == "hit" and resolution == "4-digit":
-        # 5VWF e 8ESH (os 2 unicos GROUP_MISMATCH encontrados neste grupo)
-        # ja foram tratados pelos overrides acima (TITLE_TYPO_OVERRIDE /
-        # ENGINEERED_CONSTRUCT_IDS) antes de chegar aqui.
+        # 5VWF and 8ESH (the 2 only GROUP_MISMATCH found in this group)
+        # have already been handled by the overrides above (TITLE_TYPO_OVERRIDE /
+        # ENGINEERED_CONSTRUCT_IDS) before reaching here.
         groups = [trow["allele_normalized"].split(":")[0]]
         source = "title_confirmed_by_sequence_crossval"
 
-    # multiple_candidates / ambiguous_3digit nao cobertos pelos overrides
-    # acima nao deveriam sobrar, mas por seguranca:
+    # multiple_candidates / ambiguous_3digit not covered by the overrides
+    # above should not be left over, but just in case:
     if not groups and source == "none":
         groups = []
         source = "manual_review"
@@ -133,7 +133,7 @@ with open(OUT_CSV, "w", newline="") as fh:
     writer.writeheader()
     writer.writerows(out_rows)
 
-# --- distribuicao: so conta estrutura com EXATAMENTE 1 grupo, nao redundante
+# --- distribution: only counts structure with EXACTLY 1 group, non-redundant
 by_gene = defaultdict(Counter)
 source_counter = Counter()
 multi_group = []
@@ -151,17 +151,17 @@ for r in out_rows:
         no_group.append((r["pdb_id"], r["source"]))
 
 total = len(out_rows)
-print(f"Total de estruturas HLA classico: {total}")
+print(f"Total classical HLA structures: {total}")
 print()
-print("Origem da chamada (todas, antes de excluir redundantes):")
+print("Call origin (all, before excluding redundant):")
 for s, c in source_counter.most_common():
     print(f"  {s:42s} {c:4d}  ({c/total:.1%})")
 print()
-print(f"Multiplo grupo (quimera): {len(multi_group)} -> {multi_group}")
-print(f"Sem grupo (discordancia nao resolvida): {len(no_group)} -> {no_group}")
+print(f"Multiple group (chimera): {len(multi_group)} -> {multi_group}")
+print(f"No group (unresolved disagreement): {len(no_group)} -> {no_group}")
 print()
 n_resolved = sum(sum(c.values()) for c in by_gene.values())
-print(f"Resolvidas a 2 digitos, unico grupo, sem redundantes: {n_resolved}")
+print(f"Resolved to 2 digits, single group, no redundant: {n_resolved}")
 print()
 for gene in sorted(by_gene):
     n = sum(by_gene[gene].values())
@@ -169,4 +169,4 @@ for gene in sorted(by_gene):
     for allele, c in by_gene[gene].most_common():
         print(f"  {allele:10s} {c:4d}  ({c/n:.1%})")
 print()
-print(f"CSV salvo em: {OUT_CSV}")
+print(f"CSV saved to: {OUT_CSV}")

@@ -1,27 +1,30 @@
 """
-Compara a cavidade apo (sem ligante) com o bolso ocupado na estrutura homologa
-com ligante do mesmo gene (par ja identificado em best_match_summary.csv).
+Compares the apo cavity (no ligand) with the occupied pocket in the homologous
+structure with ligand from the same gene (pair already identified in
+best_match_summary.csv).
 
-Para cada par (apo, bound):
-  1. TMalign(bound_groove, apo_groove) com matriz de rotacao -- traz o ligante
-     do referencial do bound para o referencial do apo, e da a correspondencia
-     residuo-a-residuo (bloco de alinhamento do TMalign, mesma logica de
+For each (apo, bound) pair:
+  1. TMalign(bound_groove, apo_groove) with rotation matrix -- brings the ligand
+     from the bound reference frame to the apo reference frame, and gives the
+     residue-to-residue correspondence (TMalign alignment block, same logic as
      get_mhc_helices_alignment_based.py).
-  2. Desvio de centroide: centroide da cavidade apo (voxels de cavity_groove.pdb)
-     vs. centroide do ligante real (transformado pro referencial do apo).
-  3. Fracao de voxels da cavidade apo dentro de ENVELOPE_CUTOFF_A de qualquer
-     atomo pesado do ligante transformado (proxy lock-and-key).
-  4. Residuos que revestem o bolso ocupado no bound = residuos da cadeia A
-     (mhc_all, referencial nativo do bound) dentro de CONTACT_CUTOFF_A de
-     qualquer atomo pesado do ligante -- traduzidos pra numeracao do apo via
-     a correspondencia do TMalign. Jaccard contra os residuos que revestem a
-     cavidade apo (results.toml da cavidade groove apo).
-  5. Residuos na diferenca simetrica classificados contra helix1/helix2 do
-     apo (helices/current/pdb_helix_info_alignment_based.csv).
+  2. Centroid deviation: centroid of the apo cavity (voxels from
+     cavity_groove.pdb) vs. centroid of the real ligand (transformed to the
+     apo reference frame).
+  3. Fraction of apo cavity voxels within ENVELOPE_CUTOFF_A of any transformed
+     ligand heavy atom (lock-and-key proxy).
+  4. Residues lining the occupied pocket in the bound structure = chain A
+     residues (mhc_all, bound native reference frame) within CONTACT_CUTOFF_A
+     of any ligand heavy atom -- translated to apo numbering via the TMalign
+     correspondence. Jaccard against the residues lining the apo cavity
+     (results.toml of the apo groove cavity).
+  5. Residues in the symmetric difference classified against the apo
+     helix1/helix2 (helices/current/pdb_helix_info_alignment_based.csv).
 
-Nao roda pyKVFinder nem regenera dados -- so consome o que ja existe.
+Does not run pyKVFinder or regenerate data -- only consumes what already exists.
 """
 import csv
+import os
 import re
 import subprocess
 import tempfile
@@ -36,7 +39,7 @@ except Exception:
 
 ENVELOPE_CUTOFF_A = 3.0
 CONTACT_CUTOFF_A = 4.5
-TMALIGN_EXEC = "/home/rocio.maidana/programas/TMalign"
+TMALIGN_EXEC = os.environ.get("TMALIGN_EXEC", "/home/rocio.maidana/programas/TMalign")
 
 BASE = Path(__file__).resolve().parents[1]  # .../version6/analysis
 FILTER = BASE.parent / "pdb_data/filter"
@@ -139,7 +142,7 @@ def load_chain_a_residue_atoms(mhc_all_pdb: Path):
 
 
 # ----------------------------
-# TMalign invocation + parsing (mesma logica de get_mhc_helices_alignment_based.py)
+# TMalign invocation + parsing (same logic as get_mhc_helices_alignment_based.py)
 # ----------------------------
 
 def run_tmalign_with_matrix(target_pdb: Path, ref_pdb: Path, matrix_path: Path) -> str:
@@ -285,8 +288,8 @@ def classify_region(resnum: int, spans: dict) -> str:
 
 
 def load_apo_lining_residues(apo_id: str):
-    """Residuos (chain A, AA padrao) que revestem a(s) cavidade(s) marcada(s)
-    groove no apo (tags presentes em cavity_groove.pdb)."""
+    """Residues (chain A, standard AA) lining the cavity/cavities tagged
+    groove in the apo structure (tags present in cavity_groove.pdb)."""
     result_dir = APO_KVFINDER_DIR / f"{apo_id.lower()}_mhc_groove"
     cavity_groove_pdb = result_dir / "cavity_groove.pdb"
     results_toml = result_dir / "results.toml"
@@ -315,7 +318,7 @@ def load_apo_lining_residues(apo_id: str):
 # ----------------------------
 
 def process_pair(pair: dict, ligand_chains_by_pdb: dict, helix_spans: dict):
-    """Roda a comparacao apo-vs-bound completa pra UM par. Retorna
+    """Runs the full apo-vs-bound comparison for ONE pair. Returns
     (summary_row: dict, detail_rows: list[dict])."""
     detail_rows = []
     apo_id, bound_id, gene = pair["apo_id"], pair["bound_id"], pair["gene"]
@@ -485,8 +488,8 @@ def main():
         writer.writeheader()
         writer.writerows(detail_rows)
 
-    print(f"\nResumo: {OUT_SUMMARY}")
-    print(f"Detalhe por residuo: {OUT_DETAIL}")
+    print(f"\nSummary: {OUT_SUMMARY}")
+    print(f"Per-residue detail: {OUT_DETAIL}")
 
 
 if __name__ == "__main__":

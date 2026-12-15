@@ -2,14 +2,14 @@
 """
 fetch_pdb_resolution.py
 
-Busca rcsb_entry_info.resolution_combined (GET /core/entry/{pdb_id}) pra
-cada PDB ID em step9_annotations.csv, junta com mapped_class/gene_name, e
-salva um CSV pronto pra violin_universal.py.
+Fetches rcsb_entry_info.resolution_combined (GET /core/entry/{pdb_id}) for
+each PDB ID in step9_annotations.csv, joins with mapped_class/gene_name, and
+saves a CSV ready for violin_universal.py.
 
-Cache em disco (--cache_dir) -- reruns nao batem na rede de novo pros IDs
-ja resolvidos.
+On-disk cache (--cache_dir) -- reruns do not hit the network again for IDs
+already resolved.
 
-Uso:
+Usage:
     python3 fetch_pdb_resolution.py \\
         --annotations /path/step9_annotations.csv \\
         --cache_dir cache_entry_meta \\
@@ -24,7 +24,7 @@ from pathlib import Path
 import requests
 
 RCSB_ENTRY_API_BASE = "https://data.rcsb.org/rest/v1/core/entry"
-USER_AGENT = "pmhc-resolution-fetch/1.0 (uso academico; LNBio/CNPEM)"
+USER_AGENT = "pmhc-resolution-fetch/1.0 (academic use; LNBio/CNPEM)"
 REQUEST_TIMEOUT = 30
 SLEEP_BETWEEN_REQUESTS = 0.35
 MAX_RETRIES = 3
@@ -54,7 +54,7 @@ def fetch_json_cached(pdb_id: str, cache_dir: Path, session: requests.Session):
             cache_path.write_text(json.dumps(data))
             return data
         except requests.RequestException as exc:
-            print(f"  tentativa {attempt}/{MAX_RETRIES} falhou para {pdb_id}: {exc}")
+            print(f"  attempt {attempt}/{MAX_RETRIES} failed for {pdb_id}: {exc}")
             time.sleep(1.0 * attempt)
     return None
 
@@ -75,7 +75,7 @@ def main():
             rows_by_pdb[row["pdb_id"].upper()] = row
 
     pdb_ids = sorted(rows_by_pdb.keys())
-    print(f"Total de PDB IDs: {len(pdb_ids)}")
+    print(f"Total PDB IDs: {len(pdb_ids)}")
 
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
@@ -85,7 +85,7 @@ def main():
     n_no_resolution = 0
     for i, pdb_id in enumerate(pdb_ids, 1):
         if i % 100 == 0 or i == len(pdb_ids):
-            print(f"[{i}/{len(pdb_ids)}] processando {pdb_id}")
+            print(f"[{i}/{len(pdb_ids)}] processing {pdb_id}")
         data = fetch_json_cached(pdb_id, cache_dir, session)
         ann = rows_by_pdb[pdb_id]
         if data is None:
@@ -110,10 +110,10 @@ def main():
         w.writeheader()
         w.writerows(out_rows)
 
-    print(f"\nConcluido. {len(out_rows)}/{len(pdb_ids)} com resolucao.")
-    print(f"Entry nao encontrado (404): {n_not_found}")
-    print(f"Sem resolution_combined (provavelmente predicted/theoretical model): {n_no_resolution}")
-    print(f"Salvo: {args.output}")
+    print(f"\nDone. {len(out_rows)}/{len(pdb_ids)} with resolution.")
+    print(f"Entry not found (404): {n_not_found}")
+    print(f"No resolution_combined (probably predicted/theoretical model): {n_no_resolution}")
+    print(f"Saved: {args.output}")
 
 
 if __name__ == "__main__":
