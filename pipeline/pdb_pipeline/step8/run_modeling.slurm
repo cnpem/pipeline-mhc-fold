@@ -1,0 +1,23 @@
+#!/bin/sh
+
+#SBATCH --array=1-89%89
+#SBATCH --job-name=gaps
+#SBATCH --ntasks=1
+# SBATCH --gpus=1
+#SBATCH --mem-per-cpu=8G
+#SBATCH --time=1-00:00:00
+#SBATCH --output=slurm-%A_%a.out
+#SBATCH --cpus-per-task=1
+#SBATCH --partition=short-cpu
+# SBATCH --gres=gpu:1g.5gb:1
+# SBATCH --partition=short-gpu-big
+# SBATCH --gres=gpu:a100:1
+#SBATCH --error=slurm-%A_%a.err
+
+
+i=$SLURM_ARRAY_TASK_ID
+var=$(awk -v a="$i" -F, 'NR==a {print$1}' pdbs_w_gaps_chainsInfo.csv)
+c=$(awk -v a="$i" -F, 'NR==a {print$2}' pdbs_w_gaps_chainsInfo.csv)
+p=${var,,}
+cd $p
+sh run_modeling.sh $p
