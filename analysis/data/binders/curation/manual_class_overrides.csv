@@ -1,0 +1,7 @@
+pdb_id,interface_type,column,value,note
+4en3,full,binder_class,TCRa|TCRb,manual binder_class fix (left empty by the sync step)
+6d78,full,binder_class,TCRa|TCRb,manual binder_class fix (left empty by the sync step)
+6sny,full,binder_class,PfEMP1,manual binder_class fix (was Synthetic PfEMP1)
+6v7y,full,binder_class,VHH,manual binder_class fix (left empty by the sync step)
+7q15,full,binder_class,AbH|AbL,manual binder_class fix (was AbH)
+8sos,full,binder_class,VHH,manual binder_class fix (left empty by the sync step)

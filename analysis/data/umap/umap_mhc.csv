@@ -1,0 +1,1293 @@
+id,UMAP1,UMAP2,umap_input,umap_neighbors,umap_min_dist,umap_spread,umap_repulsion_strength,random_state,source,pdb_id,gene_name,mapped_class,mapped_superclass,mhc_bound_state
+7ejl,3.2919674,6.0819073,precomputed,8,0.8,1.0,1.0,42,pdb,7EJL,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3x12,0.6823437,12.178952,precomputed,8,0.8,1.0,1.0,42,pdb,3X12,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1qse,10.375023,2.476424,precomputed,8,0.8,1.0,1.0,42,pdb,1QSE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1p7q,8.174713,4.8758435,precomputed,8,0.8,1.0,1.0,42,pdb,1P7Q,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rlv,10.387562,17.618214,precomputed,8,0.8,1.0,1.0,42,pdb,8RLV,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+7p49,9.49016,17.367579,precomputed,8,0.8,1.0,1.0,42,pdb,7P49,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+6j1w,2.796821,3.396407,precomputed,8,0.8,1.0,1.0,42,pdb,6J1W,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5jzi,9.01583,4.0110207,precomputed,8,0.8,1.0,1.0,42,pdb,5JZI,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7bh8,11.130836,16.302765,precomputed,8,0.8,1.0,1.0,42,pdb,7BH8,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+7tud,0.524661,11.862049,precomputed,8,0.8,1.0,1.0,42,pdb,7TUD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1bd2,8.8420315,5.9877224,precomputed,8,0.8,1.0,1.0,42,pdb,1BD2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3x11,1.3846567,13.8678055,precomputed,8,0.8,1.0,1.0,42,pdb,3X11,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7ow6,1.8970472,2.577581,precomputed,8,0.8,1.0,1.0,42,pdb,7OW6,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2d31,4.7206554,10.740553,precomputed,8,0.8,1.0,1.0,42,pdb,2D31,HLA-G,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+7ndt,10.7462015,15.379316,precomputed,8,0.8,1.0,1.0,42,pdb,7NDT,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+5eo1,1.2751719,15.7696,precomputed,8,0.8,1.0,1.0,42,pdb,5EO1,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3fqu,5.416234,0.14587897,precomputed,8,0.8,1.0,1.0,42,pdb,3FQU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6p27,1.9089196,17.980696,precomputed,8,0.8,1.0,1.0,42,pdb,6P27,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7lfz,-1.2780155,15.921289,precomputed,8,0.8,1.0,1.0,42,pdb,7LFZ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1t22,5.9541564,0.059771895,precomputed,8,0.8,1.0,1.0,42,pdb,1T22,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5vvp,0.64511126,13.243692,precomputed,8,0.8,1.0,1.0,42,pdb,5VVP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3gsn,7.0981665,4.2504582,precomputed,8,0.8,1.0,1.0,42,pdb,3GSN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3vxu,4.673106,7.108379,precomputed,8,0.8,1.0,1.0,42,pdb,3VXU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3bzf,11.318761,15.31626,precomputed,8,0.8,1.0,1.0,42,pdb,3BZF,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+6zkw,10.811884,16.853003,precomputed,8,0.8,1.0,1.0,42,pdb,6ZKW,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+7um2,6.0200424,-0.63177824,precomputed,8,0.8,1.0,1.0,42,pdb,7UM2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1t1y,4.043561,-0.6658978,precomputed,8,0.8,1.0,1.0,42,pdb,1T1Y,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7lg0,-1.1880752,14.763607,precomputed,8,0.8,1.0,1.0,42,pdb,7LG0,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8zv9,2.131509,5.361296,precomputed,8,0.8,1.0,1.0,42,pdb,8ZV9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1hhk,6.4061584,6.944623,precomputed,8,0.8,1.0,1.0,42,pdb,1HHK,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5wwu,3.5137205,6.118811,precomputed,8,0.8,1.0,1.0,42,pdb,5WWU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5xov,4.477224,6.399915,precomputed,8,0.8,1.0,1.0,42,pdb,5XOV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7zuc,11.819511,0.27035257,precomputed,8,0.8,1.0,1.0,42,pdb,7ZUC,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6z9w,7.2133493,4.361831,precomputed,8,0.8,1.0,1.0,42,pdb,6Z9W,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5vwd,1.1859548,13.028298,precomputed,8,0.8,1.0,1.0,42,pdb,5VWD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1t1z,4.2548394,-0.9633633,precomputed,8,0.8,1.0,1.0,42,pdb,1T1Z,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8ye4,2.4460344,5.5108094,precomputed,8,0.8,1.0,1.0,42,pdb,8YE4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7sis,7.0028872,-1.0946254,precomputed,8,0.8,1.0,1.0,42,pdb,7SIS,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5txs,3.4172173,15.469996,precomputed,8,0.8,1.0,1.0,42,pdb,5TXS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4f7p,1.5957797,5.4381304,precomputed,8,0.8,1.0,1.0,42,pdb,4F7P,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7nme,1.2281199,5.902885,precomputed,8,0.8,1.0,1.0,42,pdb,7NME,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5hgb,4.6048822,6.334524,precomputed,8,0.8,1.0,1.0,42,pdb,5HGB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5vwf,1.2797207,12.923989,precomputed,8,0.8,1.0,1.0,42,pdb,5VWF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6p23,1.9746574,17.976467,precomputed,8,0.8,1.0,1.0,42,pdb,6P23,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7u1r,6.4892464,-1.4872574,precomputed,8,0.8,1.0,1.0,42,pdb,7U1R,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7n6e,6.28157,3.5681844,precomputed,8,0.8,1.0,1.0,42,pdb,7N6E,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3vxs,1.6679152,4.9655204,precomputed,8,0.8,1.0,1.0,42,pdb,3VXS,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5hhq,7.183294,0.03881163,precomputed,8,0.8,1.0,1.0,42,pdb,5HHQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7bbg,7.7153444,4.0739613,precomputed,8,0.8,1.0,1.0,42,pdb,7BBG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7rtd,7.6468325,-0.11697736,precomputed,8,0.8,1.0,1.0,42,pdb,7RTD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2f54,7.2759423,3.1790664,precomputed,8,0.8,1.0,1.0,42,pdb,2F54,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5xot,4.6515846,12.870397,precomputed,8,0.8,1.0,1.0,42,pdb,5XOT,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2esv,11.524742,15.299764,precomputed,8,0.8,1.0,1.0,42,pdb,2ESV,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+3rl2,2.9643812,1.1213287,precomputed,8,0.8,1.0,1.0,42,pdb,3RL2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1t21,4.0572124,-1.1920631,precomputed,8,0.8,1.0,1.0,42,pdb,1T21,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6mtm,1.135464,14.770683,precomputed,8,0.8,1.0,1.0,42,pdb,6MTM,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4no0,7.5427566,4.162926,precomputed,8,0.8,1.0,1.0,42,pdb,4NO0,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1qsf,10.898706,2.6053324,precomputed,8,0.8,1.0,1.0,42,pdb,1QSF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3gsw,4.2479563,-0.5178269,precomputed,8,0.8,1.0,1.0,42,pdb,3GSW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1a9e,4.6905103,13.292949,precomputed,8,0.8,1.0,1.0,42,pdb,1A9E,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7nmd,2.5541272,5.340211,precomputed,8,0.8,1.0,1.0,42,pdb,7NMD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1hhh,7.9501624,-0.2256575,precomputed,8,0.8,1.0,1.0,42,pdb,1HHH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1akj,8.64825,3.350947,precomputed,8,0.8,1.0,1.0,42,pdb,1AKJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7p4b,9.7911,17.640223,precomputed,8,0.8,1.0,1.0,42,pdb,7P4B,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+7jyx,1.6916348,4.6681013,precomputed,8,0.8,1.0,1.0,42,pdb,7JYX,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1t1x,3.8847647,-0.9192221,precomputed,8,0.8,1.0,1.0,42,pdb,1T1X,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8qfy,10.663738,17.052582,precomputed,8,0.8,1.0,1.0,42,pdb,8QFY,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+1q94,3.3793066,3.0265706,precomputed,8,0.8,1.0,1.0,42,pdb,1Q94,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7ndq,9.946263,15.77778,precomputed,8,0.8,1.0,1.0,42,pdb,7NDQ,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+5wjl,2.4609685,3.4426246,precomputed,8,0.8,1.0,1.0,42,pdb,5WJL,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8en8,5.744439,13.843946,precomputed,8,0.8,1.0,1.0,42,pdb,8EN8,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4qok,10.614072,4.899815,precomputed,8,0.8,1.0,1.0,42,pdb,4QOK,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6uz1,10.183961,4.418687,precomputed,8,0.8,1.0,1.0,42,pdb,6UZ1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7tr4,6.842838,4.442221,precomputed,8,0.8,1.0,1.0,42,pdb,7TR4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7mja,1.5549343,5.1288457,precomputed,8,0.8,1.0,1.0,42,pdb,7MJA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3d3v,10.722409,3.0479918,precomputed,8,0.8,1.0,1.0,42,pdb,3D3V,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7f4w,2.1468697,5.238232,precomputed,8,0.8,1.0,1.0,42,pdb,7F4W,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5w6a,3.8464265,11.208138,precomputed,8,0.8,1.0,1.0,42,pdb,5W6A,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3fqt,5.7559357,-0.016067851,precomputed,8,0.8,1.0,1.0,42,pdb,3FQT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1xr9,4.4016786,15.819352,precomputed,8,0.8,1.0,1.0,42,pdb,1XR9,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1i4f,2.8307028,-0.9100803,precomputed,8,0.8,1.0,1.0,42,pdb,1I4F,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6w51,9.335975,3.0858152,precomputed,8,0.8,1.0,1.0,42,pdb,6W51,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4f7m,3.204493,5.7974887,precomputed,8,0.8,1.0,1.0,42,pdb,4F7M,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3pwp,9.789936,3.6409523,precomputed,8,0.8,1.0,1.0,42,pdb,3PWP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6mt3,2.8418844,15.079879,precomputed,8,0.8,1.0,1.0,42,pdb,6MT3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8ryo,4.8309274,3.1414557,precomputed,8,0.8,1.0,1.0,42,pdb,8RYO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7s8s,4.7960114,0.6350264,precomputed,8,0.8,1.0,1.0,42,pdb,7S8S,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6j2a,4.9509153,1.4091418,precomputed,8,0.8,1.0,1.0,42,pdb,6J2A,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rbv,6.4923954,-1.1511862,precomputed,8,0.8,1.0,1.0,42,pdb,8RBV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7wj2,3.398622,11.543403,precomputed,8,0.8,1.0,1.0,42,pdb,7WJ2,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3wlb,3.2032769,5.9279156,precomputed,8,0.8,1.0,1.0,42,pdb,3WLB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7s7e,-0.4670115,16.60501,precomputed,8,0.8,1.0,1.0,42,pdb,7S7E,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3i6l,3.5400062,5.339985,precomputed,8,0.8,1.0,1.0,42,pdb,3I6L,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6uj7,-0.3263908,15.848267,precomputed,8,0.8,1.0,1.0,42,pdb,6UJ7,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2xpg,2.7990012,1.2979685,precomputed,8,0.8,1.0,1.0,42,pdb,2XPG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1t1w,4.5436144,-0.9536328,precomputed,8,0.8,1.0,1.0,42,pdb,1T1W,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6j1v,3.7882705,4.363673,precomputed,8,0.8,1.0,1.0,42,pdb,6J1V,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7jyu,3.21173,6.050886,precomputed,8,0.8,1.0,1.0,42,pdb,7JYU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7kgo,5.7111764,-0.9350602,precomputed,8,0.8,1.0,1.0,42,pdb,7KGO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3kxf,4.540084,13.29364,precomputed,8,0.8,1.0,1.0,42,pdb,3KXF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7rtr,6.277289,4.324028,precomputed,8,0.8,1.0,1.0,42,pdb,7RTR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5wsh,5.9322124,-0.44275153,precomputed,8,0.8,1.0,1.0,42,pdb,5WSH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5wwj,2.3925035,5.03705,precomputed,8,0.8,1.0,1.0,42,pdb,5WWJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3v5k,5.6259813,5.77113,precomputed,8,0.8,1.0,1.0,42,pdb,3V5K,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6ghn,10.094117,17.058964,precomputed,8,0.8,1.0,1.0,42,pdb,6GHN,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+8xkc,5.509111,4.3453555,precomputed,8,0.8,1.0,1.0,42,pdb,8XKC,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7rk7,8.282326,5.118923,precomputed,8,0.8,1.0,1.0,42,pdb,7RK7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5hhn,7.492544,0.3512309,precomputed,8,0.8,1.0,1.0,42,pdb,5HHN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vm8,7.0003014,-0.23167686,precomputed,8,0.8,1.0,1.0,42,pdb,6VM8,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6zky,11.0507765,16.854042,precomputed,8,0.8,1.0,1.0,42,pdb,6ZKY,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+3h9s,9.498519,4.2192335,precomputed,8,0.8,1.0,1.0,42,pdb,3H9S,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6zkz,11.138843,16.567612,precomputed,8,0.8,1.0,1.0,42,pdb,6ZKZ,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+4qrr,6.3843775,13.7009325,precomputed,8,0.8,1.0,1.0,42,pdb,4QRR,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4o2f,3.9754384,12.967843,precomputed,8,0.8,1.0,1.0,42,pdb,4O2F,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6zkx,11.503512,16.242538,precomputed,8,0.8,1.0,1.0,42,pdb,6ZKX,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+3vxp,4.18698,6.0962267,precomputed,8,0.8,1.0,1.0,42,pdb,3VXP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1ydp,5.075134,10.056475,precomputed,8,0.8,1.0,1.0,42,pdb,1YDP,HLA-G,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+2nx5,6.2134686,13.652443,precomputed,8,0.8,1.0,1.0,42,pdb,2NX5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5vz5,3.214668,15.230829,precomputed,8,0.8,1.0,1.0,42,pdb,5VZ5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3v5d,5.8896103,5.7610536,precomputed,8,0.8,1.0,1.0,42,pdb,3V5D,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1s8d,4.169401,-1.3224901,precomputed,8,0.8,1.0,1.0,42,pdb,1S8D,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jfp,9.950168,3.5559974,precomputed,8,0.8,1.0,1.0,42,pdb,4JFP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1duy,7.034057,7.0636806,precomputed,8,0.8,1.0,1.0,42,pdb,1DUY,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3utt,7.995731,6.049001,precomputed,8,0.8,1.0,1.0,42,pdb,3UTT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7pbe,10.214356,1.80995,precomputed,8,0.8,1.0,1.0,42,pdb,7PBE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3wl9,3.7965488,5.7439594,precomputed,8,0.8,1.0,1.0,42,pdb,3WL9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7ejm,3.0303006,6.033154,precomputed,8,0.8,1.0,1.0,42,pdb,7EJM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1a9b,4.712805,13.425081,precomputed,8,0.8,1.0,1.0,42,pdb,1A9B,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5iue,5.2320404,7.1044316,precomputed,8,0.8,1.0,1.0,42,pdb,5IUE,HLA-F,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+2clr,6.7598968,6.4891057,precomputed,8,0.8,1.0,1.0,42,pdb,2CLR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6uli,3.6497607,11.437104,precomputed,8,0.8,1.0,1.0,42,pdb,6ULI,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3qfj,10.183943,2.9190748,precomputed,8,0.8,1.0,1.0,42,pdb,3QFJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7lg2,8.543441,5.4789696,precomputed,8,0.8,1.0,1.0,42,pdb,7LG2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3ox8,6.847478,-0.5069978,precomputed,8,0.8,1.0,1.0,42,pdb,3OX8,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1cg9,4.5083556,13.112566,precomputed,8,0.8,1.0,1.0,42,pdb,1CG9,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mgt,8.815111,6.294087,precomputed,8,0.8,1.0,1.0,42,pdb,3MGT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6ggm,9.920174,17.430632,precomputed,8,0.8,1.0,1.0,42,pdb,6GGM,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+3fqw,5.490475,-0.19378759,precomputed,8,0.8,1.0,1.0,42,pdb,3FQW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3c9n,3.8750162,16.074795,precomputed,8,0.8,1.0,1.0,42,pdb,3C9N,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5enw,7.145609,0.43242598,precomputed,8,0.8,1.0,1.0,42,pdb,5ENW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7s8q,2.9555821,3.1032372,precomputed,8,0.8,1.0,1.0,42,pdb,7S8Q,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7kgs,6.7830186,-1.4782852,precomputed,8,0.8,1.0,1.0,42,pdb,7KGS,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1s9y,4.949617,3.8800423,precomputed,8,0.8,1.0,1.0,42,pdb,1S9Y,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5f9j,8.442093,-1.357685,precomputed,8,0.8,1.0,1.0,42,pdb,5F9J,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3ft2,7.1546607,-0.45131484,precomputed,8,0.8,1.0,1.0,42,pdb,3FT2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1hhg,7.246139,6.4094076,precomputed,8,0.8,1.0,1.0,42,pdb,1HHG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1t20,4.4399877,-1.3612545,precomputed,8,0.8,1.0,1.0,42,pdb,1T20,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5hga,4.718818,6.587879,precomputed,8,0.8,1.0,1.0,42,pdb,5HGA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2bvp,1.1776834,12.133142,precomputed,8,0.8,1.0,1.0,42,pdb,2BVP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jff,10.357484,4.689508,precomputed,8,0.8,1.0,1.0,42,pdb,4JFF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4wu5,4.874109,6.41927,precomputed,8,0.8,1.0,1.0,42,pdb,4WU5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5nmk,6.4225564,-0.12623312,precomputed,8,0.8,1.0,1.0,42,pdb,5NMK,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6jp3,2.2978153,3.1439412,precomputed,8,0.8,1.0,1.0,42,pdb,6JP3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6aee,5.0507054,10.27913,precomputed,8,0.8,1.0,1.0,42,pdb,6AEE,HLA-G,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+5d9s,8.305548,-0.40805766,precomputed,8,0.8,1.0,1.0,42,pdb,5D9S,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7n2r,7.7536597,22.19173,precomputed,8,0.8,1.0,1.0,42,pdb,7N2R,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4nqv,3.7060504,2.6430724,precomputed,8,0.8,1.0,1.0,42,pdb,4NQV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rlt,10.335737,17.537998,precomputed,8,0.8,1.0,1.0,42,pdb,8RLT,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+8enh,4.9977393,14.080704,precomputed,8,0.8,1.0,1.0,42,pdb,8ENH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7n1b,8.03731,4.1412554,precomputed,8,0.8,1.0,1.0,42,pdb,7N1B,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rh6,6.450173,1.1538159,precomputed,8,0.8,1.0,1.0,42,pdb,8RH6,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5im7,2.2997,10.650612,precomputed,8,0.8,1.0,1.0,42,pdb,5IM7,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1mhe,11.210993,15.363007,precomputed,8,0.8,1.0,1.0,42,pdb,1MHE,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+7sa2,6.2314944,-0.9535851,precomputed,8,0.8,1.0,1.0,42,pdb,7SA2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6gh4,9.488603,16.908253,precomputed,8,0.8,1.0,1.0,42,pdb,6GH4,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+7s8f,-1.404204,16.357319,precomputed,8,0.8,1.0,1.0,42,pdb,7S8F,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rym,4.771944,3.2963796,precomputed,8,0.8,1.0,1.0,42,pdb,8RYM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7n1e,7.377209,5.402776,precomputed,8,0.8,1.0,1.0,42,pdb,7N1E,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7lg3,6.695875,6.119964,precomputed,8,0.8,1.0,1.0,42,pdb,7LG3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6d2b,1.8284575,12.394486,precomputed,8,0.8,1.0,1.0,42,pdb,6D2B,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6mpp,3.099269,2.740449,precomputed,8,0.8,1.0,1.0,42,pdb,6MPP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7s79,-1.4363745,16.649096,precomputed,8,0.8,1.0,1.0,42,pdb,7S79,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rng,2.5268097,14.789182,precomputed,8,0.8,1.0,1.0,42,pdb,8RNG,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vxn,3.977592,6.490975,precomputed,8,0.8,1.0,1.0,42,pdb,3VXN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5jhd,6.7740545,5.3918247,precomputed,8,0.8,1.0,1.0,42,pdb,5JHD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7kgp,6.9115453,-0.5712446,precomputed,8,0.8,1.0,1.0,42,pdb,7KGP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4o2c,2.5815563,14.148568,precomputed,8,0.8,1.0,1.0,42,pdb,4O2C,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1eey,8.183981,6.0993323,precomputed,8,0.8,1.0,1.0,42,pdb,1EEY,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2x4n,5.094696,5.58313,precomputed,8,0.8,1.0,1.0,42,pdb,2X4N,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rop,2.3680356,14.634573,precomputed,8,0.8,1.0,1.0,42,pdb,8ROP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3o3b,6.7958684,3.6424432,precomputed,8,0.8,1.0,1.0,42,pdb,3O3B,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2f53,5.953895,4.446188,precomputed,8,0.8,1.0,1.0,42,pdb,2F53,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7s7f,-0.230214,16.40691,precomputed,8,0.8,1.0,1.0,42,pdb,7S7F,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rhq,6.224354,1.3908726,precomputed,8,0.8,1.0,1.0,42,pdb,8RHQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7kgq,6.540155,-1.1846184,precomputed,8,0.8,1.0,1.0,42,pdb,7KGQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6p2s,2.195865,18.130344,precomputed,8,0.8,1.0,1.0,42,pdb,6P2S,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5w1v,11.0158825,15.731668,precomputed,8,0.8,1.0,1.0,42,pdb,5W1V,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+6tdq,6.5415745,3.8028724,precomputed,8,0.8,1.0,1.0,42,pdb,6TDQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7wt4,3.399911,5.7419443,precomputed,8,0.8,1.0,1.0,42,pdb,7WT4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4f7t,2.741786,5.9336596,precomputed,8,0.8,1.0,1.0,42,pdb,4F7T,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3rew,7.2252717,4.8961806,precomputed,8,0.8,1.0,1.0,42,pdb,3REW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7wkj,6.0293384,0.055338867,precomputed,8,0.8,1.0,1.0,42,pdb,7WKJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1qew,9.80195,4.2860894,precomputed,8,0.8,1.0,1.0,42,pdb,1QEW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5isz,7.263603,4.9986258,precomputed,8,0.8,1.0,1.0,42,pdb,5ISZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1qvo,2.6242156,2.104201,precomputed,8,0.8,1.0,1.0,42,pdb,1QVO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1s9x,5.0914116,4.1150427,precomputed,8,0.8,1.0,1.0,42,pdb,1S9X,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1qrn,10.537946,2.1918035,precomputed,8,0.8,1.0,1.0,42,pdb,1QRN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6vb1,3.5983672,14.45726,precomputed,8,0.8,1.0,1.0,42,pdb,6VB1,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5hgd,4.2337174,7.1307583,precomputed,8,0.8,1.0,1.0,42,pdb,5HGD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8ryq,4.0814095,3.1552744,precomputed,8,0.8,1.0,1.0,42,pdb,8RYQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3ft4,3.0404813,-1.5724614,precomputed,8,0.8,1.0,1.0,42,pdb,3FT4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7rzd,-1.2961681,16.491869,precomputed,8,0.8,1.0,1.0,42,pdb,7RZD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6avf,-0.8791147,15.263272,precomputed,8,0.8,1.0,1.0,42,pdb,6AVF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8ryp,4.3234396,3.4855652,precomputed,8,0.8,1.0,1.0,42,pdb,8RYP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8xfz,3.8813434,5.104826,precomputed,8,0.8,1.0,1.0,42,pdb,8XFZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5wjn,2.7044783,3.006209,precomputed,8,0.8,1.0,1.0,42,pdb,5WJN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6gl1,9.644903,17.328487,precomputed,8,0.8,1.0,1.0,42,pdb,6GL1,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+6uzq,4.183766,16.467323,precomputed,8,0.8,1.0,1.0,42,pdb,6UZQ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6mt4,0.9797039,13.775923,precomputed,8,0.8,1.0,1.0,42,pdb,6MT4,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5fdw,3.9008658,-0.56669366,precomputed,8,0.8,1.0,1.0,42,pdb,5FDW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6pag,5.155546,12.217702,precomputed,8,0.8,1.0,1.0,42,pdb,6PAG,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4no5,4.0135193,-0.37332505,precomputed,8,0.8,1.0,1.0,42,pdb,4NO5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5eu3,9.172594,-0.72389865,precomputed,8,0.8,1.0,1.0,42,pdb,5EU3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6id4,4.0187397,3.4979327,precomputed,8,0.8,1.0,1.0,42,pdb,6ID4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8eb2,7.054685,5.1942897,precomputed,8,0.8,1.0,1.0,42,pdb,8EB2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6tdr,5.8535376,3.8212411,precomputed,8,0.8,1.0,1.0,42,pdb,6TDR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-unbound
+6vm9,9.018926,4.199546,precomputed,8,0.8,1.0,1.0,42,pdb,6VM9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3fqx,5.560611,-0.86541814,precomputed,8,0.8,1.0,1.0,42,pdb,3FQX,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7p3e,11.905898,0.30045104,precomputed,8,0.8,1.0,1.0,42,pdb,7P3E,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8ryn,4.572829,3.3043766,precomputed,8,0.8,1.0,1.0,42,pdb,8RYN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8roo,2.5893214,14.910777,precomputed,8,0.8,1.0,1.0,42,pdb,8ROO,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6am5,8.288826,2.8530223,precomputed,8,0.8,1.0,1.0,42,pdb,6AM5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5hyj,8.153732,1.5604628,precomputed,8,0.8,1.0,1.0,42,pdb,5HYJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8rlu,10.415197,17.327951,precomputed,8,0.8,1.0,1.0,42,pdb,8RLU,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+6joz,2.9012506,3.0971608,precomputed,8,0.8,1.0,1.0,42,pdb,6JOZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5w69,4.392234,11.344407,precomputed,8,0.8,1.0,1.0,42,pdb,5W69,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7mkb,8.035444,6.038279,precomputed,8,0.8,1.0,1.0,42,pdb,7MKB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6gh1,9.881323,17.038765,precomputed,8,0.8,1.0,1.0,42,pdb,6GH1,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+1hsb,4.9078093,0.7351195,precomputed,8,0.8,1.0,1.0,42,pdb,1HSB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3h9h,8.659992,5.2193146,precomputed,8,0.8,1.0,1.0,42,pdb,3H9H,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7nmf,1.3480515,5.961868,precomputed,8,0.8,1.0,1.0,42,pdb,7NMF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4n8v,4.512539,3.0696833,precomputed,8,0.8,1.0,1.0,42,pdb,4N8V,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8gon,6.2961555,4.4861264,precomputed,8,0.8,1.0,1.0,42,pdb,8GON,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8dvg,2.3381078,1.0672021,precomputed,8,0.8,1.0,1.0,42,pdb,8DVG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7ow4,2.4637332,2.517934,precomputed,8,0.8,1.0,1.0,42,pdb,7OW4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7p3d,4.136091,-0.4038493,precomputed,8,0.8,1.0,1.0,42,pdb,7P3D,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jfe,10.10623,4.7708626,precomputed,8,0.8,1.0,1.0,42,pdb,4JFE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5t6y,0.94393414,12.836531,precomputed,8,0.8,1.0,1.0,42,pdb,5T6Y,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5hgh,4.413715,6.8752027,precomputed,8,0.8,1.0,1.0,42,pdb,5HGH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mgo,9.096822,5.950993,precomputed,8,0.8,1.0,1.0,42,pdb,3MGO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7s7d,-1.373007,16.777256,precomputed,8,0.8,1.0,1.0,42,pdb,7S7D,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5v5l,2.0932748,10.648043,precomputed,8,0.8,1.0,1.0,42,pdb,5V5L,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4nqx,3.6337996,3.0399733,precomputed,8,0.8,1.0,1.0,42,pdb,4NQX,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4prn,7.20101,12.86574,precomputed,8,0.8,1.0,1.0,42,pdb,4PRN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6amt,6.494116,4.4287086,precomputed,8,0.8,1.0,1.0,42,pdb,6AMT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6j29,5.1236305,1.047037,precomputed,8,0.8,1.0,1.0,42,pdb,6J29,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6jtp,5.036021,11.691681,precomputed,8,0.8,1.0,1.0,42,pdb,6JTP,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1i7t,7.8745866,6.5558195,precomputed,8,0.8,1.0,1.0,42,pdb,1I7T,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5hhm,11.013812,1.2944654,precomputed,8,0.8,1.0,1.0,42,pdb,5HHM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1hhi,8.254438,6.5685787,precomputed,8,0.8,1.0,1.0,42,pdb,1HHI,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7pb2,1.743707,2.572345,precomputed,8,0.8,1.0,1.0,42,pdb,7PB2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5vuf,1.6260972,12.719326,precomputed,8,0.8,1.0,1.0,42,pdb,5VUF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7s8e,-1.6207078,16.32571,precomputed,8,0.8,1.0,1.0,42,pdb,7S8E,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5t6x,0.6413691,13.281584,precomputed,8,0.8,1.0,1.0,42,pdb,5T6X,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5c07,8.410205,1.7002842,precomputed,8,0.8,1.0,1.0,42,pdb,5C07,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3nfn,4.542379,6.757287,precomputed,8,0.8,1.0,1.0,42,pdb,3NFN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5vue,1.0075421,13.472008,precomputed,8,0.8,1.0,1.0,42,pdb,5VUE,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3gjf,6.5803714,5.062687,precomputed,8,0.8,1.0,1.0,42,pdb,3GJF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8isn,2.1088772,4.891139,precomputed,8,0.8,1.0,1.0,42,pdb,8ISN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7mj7,2.547753,-1.7079663,precomputed,8,0.8,1.0,1.0,42,pdb,7MJ7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5brz,4.3826895,1.2382922,precomputed,8,0.8,1.0,1.0,42,pdb,5BRZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5c0c,8.103173,1.4979587,precomputed,8,0.8,1.0,1.0,42,pdb,5C0C,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3vfn,7.8316913,12.488749,precomputed,8,0.8,1.0,1.0,42,pdb,3VFN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3oxr,6.617818,-0.4146293,precomputed,8,0.8,1.0,1.0,42,pdb,3OXR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5wkf,2.8855948,4.1025033,precomputed,8,0.8,1.0,1.0,42,pdb,5WKF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2bvo,3.0212524,12.873631,precomputed,8,0.8,1.0,1.0,42,pdb,2BVO,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7mj9,7.5087266,-0.91888,precomputed,8,0.8,1.0,1.0,42,pdb,7MJ9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4xxc,2.4793527,14.679591,precomputed,8,0.8,1.0,1.0,42,pdb,4XXC,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7kgt,6.3147273,-1.1667908,precomputed,8,0.8,1.0,1.0,42,pdb,7KGT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7lgd,1.845268,14.247543,precomputed,8,0.8,1.0,1.0,42,pdb,7LGD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8tbw,6.3010225,5.102008,precomputed,8,0.8,1.0,1.0,42,pdb,8TBW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3o4l,7.260346,5.3245564,precomputed,8,0.8,1.0,1.0,42,pdb,3O4L,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6ssa,10.970528,3.0900788,precomputed,8,0.8,1.0,1.0,42,pdb,6SSA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5w1w,11.260119,16.005474,precomputed,8,0.8,1.0,1.0,42,pdb,5W1W,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+6z9x,7.5173926,3.7459698,precomputed,8,0.8,1.0,1.0,42,pdb,6Z9X,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2x70,4.7831116,5.131798,precomputed,8,0.8,1.0,1.0,42,pdb,2X70,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8utc,-0.9930563,15.303796,precomputed,8,0.8,1.0,1.0,42,pdb,8UTC,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2vll,7.3260236,6.258809,precomputed,8,0.8,1.0,1.0,42,pdb,2VLL,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vfp,7.4838715,11.695802,precomputed,8,0.8,1.0,1.0,42,pdb,3VFP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6p64,3.4386382,-0.9460859,precomputed,8,0.8,1.0,1.0,42,pdb,6P64,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3gso,8.920273,-0.74642664,precomputed,8,0.8,1.0,1.0,42,pdb,3GSO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5swq,2.8758762,-1.2569134,precomputed,8,0.8,1.0,1.0,42,pdb,5SWQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rbu,6.4178715,1.5086458,precomputed,8,0.8,1.0,1.0,42,pdb,8RBU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4g8g,9.049177,21.789207,precomputed,8,0.8,1.0,1.0,42,pdb,4G8G,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3ixa,9.035064,5.1793222,precomputed,8,0.8,1.0,1.0,42,pdb,3IXA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6p2c,2.0867994,17.871838,precomputed,8,0.8,1.0,1.0,42,pdb,6P2C,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7t5m,8.119082,4.8923736,precomputed,8,0.8,1.0,1.0,42,pdb,7T5M,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9bl6,2.9994504,6.496663,precomputed,8,0.8,1.0,1.0,42,pdb,9BL6,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7s8a,1.6844896,16.279594,precomputed,8,0.8,1.0,1.0,42,pdb,7S8A,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7ow5,2.2060513,2.5304306,precomputed,8,0.8,1.0,1.0,42,pdb,7OW5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7jyv,2.8193161,4.2416425,precomputed,8,0.8,1.0,1.0,42,pdb,7JYV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vfu,7.9534554,12.3430805,precomputed,8,0.8,1.0,1.0,42,pdb,3VFU,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrb,9.184852,-0.5352036,precomputed,8,0.8,1.0,1.0,42,pdb,3MRB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5hho,10.526774,1.3847197,precomputed,8,0.8,1.0,1.0,42,pdb,5HHO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8f5a,1.3129923,12.320612,precomputed,8,0.8,1.0,1.0,42,pdb,8F5A,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7r7x,2.1289444,10.97046,precomputed,8,0.8,1.0,1.0,42,pdb,7R7X,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3ln4,2.611163,15.390118,precomputed,8,0.8,1.0,1.0,42,pdb,3LN4,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6uj8,-1.0135908,15.787041,precomputed,8,0.8,1.0,1.0,42,pdb,6UJ8,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vb2,3.5653474,14.475586,precomputed,8,0.8,1.0,1.0,42,pdb,6VB2,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8xg2,3.8349202,4.748345,precomputed,8,0.8,1.0,1.0,42,pdb,8XG2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3pwl,8.095947,3.1149635,precomputed,8,0.8,1.0,1.0,42,pdb,3PWL,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3x13,2.0873272,16.581589,precomputed,8,0.8,1.0,1.0,42,pdb,3X13,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8z08,0.8938745,5.2041836,precomputed,8,0.8,1.0,1.0,42,pdb,8Z08,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7pbc,5.8465,3.29656,precomputed,8,0.8,1.0,1.0,42,pdb,7PBC,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2x4s,6.5740347,5.790071,precomputed,8,0.8,1.0,1.0,42,pdb,2X4S,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7wj3,4.043859,12.663655,precomputed,8,0.8,1.0,1.0,42,pdb,7WJ3,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6rp9,7.479588,5.337473,precomputed,8,0.8,1.0,1.0,42,pdb,6RP9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8tuh,-0.4321132,16.116404,precomputed,8,0.8,1.0,1.0,42,pdb,8TUH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1a1n,6.146615,13.716013,precomputed,8,0.8,1.0,1.0,42,pdb,1A1N,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6mt6,0.86717033,14.019486,precomputed,8,0.8,1.0,1.0,42,pdb,6MT6,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jqv,2.8803105,14.409812,precomputed,8,0.8,1.0,1.0,42,pdb,4JQV,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8sbk,3.8357599,5.4070654,precomputed,8,0.8,1.0,1.0,42,pdb,8SBK,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6r2l,6.8355746,2.6052563,precomputed,8,0.8,1.0,1.0,42,pdb,6R2L,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4wuu,8.225268,4.554024,precomputed,8,0.8,1.0,1.0,42,pdb,4WUU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2vlk,9.728327,2.565571,precomputed,8,0.8,1.0,1.0,42,pdb,2VLK,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5fa4,6.0736604,0.9736649,precomputed,8,0.8,1.0,1.0,42,pdb,5FA4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4o2e,3.6799634,13.302971,precomputed,8,0.8,1.0,1.0,42,pdb,4O2E,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8e8i,1.8197794,19.705479,precomputed,8,0.8,1.0,1.0,42,pdb,8E8I,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6pte,7.4629226,3.3579733,precomputed,8,0.8,1.0,1.0,42,pdb,6PTE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrq,8.509611,-0.4013846,precomputed,8,0.8,1.0,1.0,42,pdb,3MRQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5c08,7.8326254,1.2871808,precomputed,8,0.8,1.0,1.0,42,pdb,5C08,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8shi,4.240019,11.063889,precomputed,8,0.8,1.0,1.0,42,pdb,8SHI,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1w72,3.4563723,3.4461179,precomputed,8,0.8,1.0,1.0,42,pdb,1W72,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5hhp,7.788517,0.22683935,precomputed,8,0.8,1.0,1.0,42,pdb,5HHP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5e9d,9.530667,3.1347485,precomputed,8,0.8,1.0,1.0,42,pdb,5E9D,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8xes,3.3373406,4.699022,precomputed,8,0.8,1.0,1.0,42,pdb,8XES,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6tro,5.322627,1.8437426,precomputed,8,0.8,1.0,1.0,42,pdb,6TRO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6o4z,4.3660455,-0.44421187,precomputed,8,0.8,1.0,1.0,42,pdb,6O4Z,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6g3j,10.099077,3.4087265,precomputed,8,0.8,1.0,1.0,42,pdb,6G3J,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2p5e,9.877112,5.7975993,precomputed,8,0.8,1.0,1.0,42,pdb,2P5E,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2dyp,5.1001024,10.229952,precomputed,8,0.8,1.0,1.0,42,pdb,2DYP,HLA-G,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+3hpj,8.623419,5.0758696,precomputed,8,0.8,1.0,1.0,42,pdb,3HPJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7lgt,1.7168796,13.498545,precomputed,8,0.8,1.0,1.0,42,pdb,7LGT,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6o4y,9.258452,-0.9785095,precomputed,8,0.8,1.0,1.0,42,pdb,6O4Y,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3v5h,5.3314676,5.0581565,precomputed,8,0.8,1.0,1.0,42,pdb,3V5H,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3o3e,6.5179496,3.8390982,precomputed,8,0.8,1.0,1.0,42,pdb,3O3E,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3pwn,7.737052,3.7363493,precomputed,8,0.8,1.0,1.0,42,pdb,3PWN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9skp,7.8826876,-1.0980445,precomputed,8,0.8,1.0,1.0,42,pdb,9SKP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9wk0,7.501949,-0.44451094,precomputed,8,0.8,1.0,1.0,42,pdb,9WK0,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2gj6,10.408995,2.9829712,precomputed,8,0.8,1.0,1.0,42,pdb,2GJ6,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5wkh,3.2208326,3.9625134,precomputed,8,0.8,1.0,1.0,42,pdb,5WKH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8i5e,3.611147,4.0517206,precomputed,8,0.8,1.0,1.0,42,pdb,8I5E,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vrj,2.3798563,12.531023,precomputed,8,0.8,1.0,1.0,42,pdb,3VRJ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3sjv,1.4212251,20.904095,precomputed,8,0.8,1.0,1.0,42,pdb,3SJV,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3mrm,9.519384,0.14682125,precomputed,8,0.8,1.0,1.0,42,pdb,3MRM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4pra,7.1010623,13.786097,precomputed,8,0.8,1.0,1.0,42,pdb,4PRA,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6rsy,7.879851,4.307696,precomputed,8,0.8,1.0,1.0,42,pdb,6RSY,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5wmp,1.8917277,16.18485,precomputed,8,0.8,1.0,1.0,42,pdb,5WMP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6bxp,1.3503814,12.566714,precomputed,8,0.8,1.0,1.0,42,pdb,6BXP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8fu4,6.342663,-0.85280925,precomputed,8,0.8,1.0,1.0,42,pdb,8FU4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8u9g,6.369695,4.1043553,precomputed,8,0.8,1.0,1.0,42,pdb,8U9G,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bxn,1.8267912,13.777856,precomputed,8,0.8,1.0,1.0,42,pdb,3BXN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5men,9.777163,3.4927757,precomputed,8,0.8,1.0,1.0,42,pdb,5MEN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6trn,7.8841143,-0.5046826,precomputed,8,0.8,1.0,1.0,42,pdb,6TRN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6o9c,1.5156509,0.99196935,precomputed,8,0.8,1.0,1.0,42,pdb,6O9C,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vfv,7.198169,12.322448,precomputed,8,0.8,1.0,1.0,42,pdb,3VFV,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bh8,9.048588,2.221042,precomputed,8,0.8,1.0,1.0,42,pdb,3BH8,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8yzz,0.91695756,5.3047037,precomputed,8,0.8,1.0,1.0,42,pdb,8YZZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1i1f,8.8606825,6.184597,precomputed,8,0.8,1.0,1.0,42,pdb,1I1F,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5wmn,0.8075248,16.879679,precomputed,8,0.8,1.0,1.0,42,pdb,5WMN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8tbv,6.64224,6.7731256,precomputed,8,0.8,1.0,1.0,42,pdb,8TBV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7wt5,4.0752707,5.9248548,precomputed,8,0.8,1.0,1.0,42,pdb,7WT5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3d39,10.460948,3.3298538,precomputed,8,0.8,1.0,1.0,42,pdb,3D39,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6ss9,11.315012,3.2193365,precomputed,8,0.8,1.0,1.0,42,pdb,6SS9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7l1c,1.914989,0.6132646,precomputed,8,0.8,1.0,1.0,42,pdb,7L1C,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8emg,6.26234,15.4245405,precomputed,8,0.8,1.0,1.0,42,pdb,8EMG,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5v5m,1.4117718,12.578484,precomputed,8,0.8,1.0,1.0,42,pdb,5V5M,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1s9w,4.779554,3.7774782,precomputed,8,0.8,1.0,1.0,42,pdb,1S9W,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5iro,9.376485,5.1122227,precomputed,8,0.8,1.0,1.0,42,pdb,5IRO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6v2p,1.4360814,13.388973,precomputed,8,0.8,1.0,1.0,42,pdb,6V2P,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7rrg,3.4019074,1.0909309,precomputed,8,0.8,1.0,1.0,42,pdb,7RRG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5n6b,11.040569,2.8069844,precomputed,8,0.8,1.0,1.0,42,pdb,5N6B,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3ln5,4.3082666,13.813307,precomputed,8,0.8,1.0,1.0,42,pdb,3LN5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vma,9.395917,4.509475,precomputed,8,0.8,1.0,1.0,42,pdb,6VMA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7wzz,2.915095,10.51428,precomputed,8,0.8,1.0,1.0,42,pdb,7WZZ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7rm4,9.072866,3.3815367,precomputed,8,0.8,1.0,1.0,42,pdb,7RM4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2av1,6.681195,6.646737,precomputed,8,0.8,1.0,1.0,42,pdb,2AV1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8yzr,0.7541239,5.4468064,precomputed,8,0.8,1.0,1.0,42,pdb,8YZR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8eo8,4.744383,13.565312,precomputed,8,0.8,1.0,1.0,42,pdb,8EO8,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3gsx,8.861165,-1.1865859,precomputed,8,0.8,1.0,1.0,42,pdb,3GSX,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7dzn,0.589317,16.469328,precomputed,8,0.8,1.0,1.0,42,pdb,7DZN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3l3k,0.06517366,10.717519,precomputed,8,0.8,1.0,1.0,42,pdb,3L3K,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4u6y,2.9443386,-1.4515485,precomputed,8,0.8,1.0,1.0,42,pdb,4U6Y,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8es9,6.3810854,2.4311788,precomputed,8,0.8,1.0,1.0,42,pdb,8ES9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5t6w,0.60814065,13.429109,precomputed,8,0.8,1.0,1.0,42,pdb,5T6W,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5c0b,8.156702,1.5509281,precomputed,8,0.8,1.0,1.0,42,pdb,5C0B,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6vb0,3.297357,14.617355,precomputed,8,0.8,1.0,1.0,42,pdb,6VB0,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8e2z,1.6094191,19.65153,precomputed,8,0.8,1.0,1.0,42,pdb,8E2Z,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2guo,8.194397,3.3008647,precomputed,8,0.8,1.0,1.0,42,pdb,2GUO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4u1i,2.2092676,16.468721,precomputed,8,0.8,1.0,1.0,42,pdb,4U1I,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3uts,6.7694454,3.352032,precomputed,8,0.8,1.0,1.0,42,pdb,3UTS,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9bl5,3.0760527,6.7057047,precomputed,8,0.8,1.0,1.0,42,pdb,9BL5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5ieh,2.221819,14.189015,precomputed,8,0.8,1.0,1.0,42,pdb,5IEH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4uq3,5.9856153,3.7608032,precomputed,8,0.8,1.0,1.0,42,pdb,4UQ3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5wxc,2.4294431,5.209861,precomputed,8,0.8,1.0,1.0,42,pdb,5WXC,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6jtn,4.647195,11.502919,precomputed,8,0.8,1.0,1.0,42,pdb,6JTN,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7srk,5.0907016,6.364189,precomputed,8,0.8,1.0,1.0,42,pdb,7SRK,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+9sko,5.78678,-0.44350842,precomputed,8,0.8,1.0,1.0,42,pdb,9SKO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mr9,9.015054,-1.1307921,precomputed,8,0.8,1.0,1.0,42,pdb,3MR9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3hcv,7.299562,20.041103,precomputed,8,0.8,1.0,1.0,42,pdb,3HCV,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1oga,7.68147,5.7821136,precomputed,8,0.8,1.0,1.0,42,pdb,1OGA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6d2t,1.7703457,12.607264,precomputed,8,0.8,1.0,1.0,42,pdb,6D2T,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6pbh,5.363091,0.8554401,precomputed,8,0.8,1.0,1.0,42,pdb,6PBH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8es8,6.5679827,2.0285535,precomputed,8,0.8,1.0,1.0,42,pdb,8ES8,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1b0g,8.036236,6.521833,precomputed,8,0.8,1.0,1.0,42,pdb,1B0G,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7rzj,-1.3367324,16.464622,precomputed,8,0.8,1.0,1.0,42,pdb,7RZJ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6mtl,-0.6809834,10.506657,precomputed,8,0.8,1.0,1.0,42,pdb,6MTL,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7wt3,4.0803204,5.8636994,precomputed,8,0.8,1.0,1.0,42,pdb,7WT3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1b0r,6.8045397,5.5032797,precomputed,8,0.8,1.0,1.0,42,pdb,1B0R,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4l29,6.607515,5.1066613,precomputed,8,0.8,1.0,1.0,42,pdb,4L29,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3gsq,8.7420025,-1.3861718,precomputed,8,0.8,1.0,1.0,42,pdb,3GSQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vb7,4.6501427,15.88831,precomputed,8,0.8,1.0,1.0,42,pdb,6VB7,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2gtw,7.963961,3.249623,precomputed,8,0.8,1.0,1.0,42,pdb,2GTW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9obf,5.9182286,2.5079696,precomputed,8,0.8,1.0,1.0,42,pdb,9OBF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrc,2.5621817,-1.4578445,precomputed,8,0.8,1.0,1.0,42,pdb,3MRC,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7n6d,11.8986845,0.53416085,precomputed,8,0.8,1.0,1.0,42,pdb,7N6D,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3pwj,7.163196,5.931244,precomputed,8,0.8,1.0,1.0,42,pdb,3PWJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6ewc,8.332423,4.06052,precomputed,8,0.8,1.0,1.0,42,pdb,6EWC,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3kpo,-0.7452155,11.427591,precomputed,8,0.8,1.0,1.0,42,pdb,3KPO,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7kgr,8.029705,-1.136512,precomputed,8,0.8,1.0,1.0,42,pdb,7KGR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4e5x,8.178615,5.862556,precomputed,8,0.8,1.0,1.0,42,pdb,4E5X,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1agf,0.84908766,17.9035,precomputed,8,0.8,1.0,1.0,42,pdb,1AGF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1agd,1.2016344,18.343386,precomputed,8,0.8,1.0,1.0,42,pdb,1AGD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jrx,4.297243,13.38756,precomputed,8,0.8,1.0,1.0,42,pdb,4JRX,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3i6g,9.919946,2.5582545,precomputed,8,0.8,1.0,1.0,42,pdb,3I6G,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3gsr,8.045661,-1.0214685,precomputed,8,0.8,1.0,1.0,42,pdb,3GSR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6bj2,1.8322899,11.374551,precomputed,8,0.8,1.0,1.0,42,pdb,6BJ2,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3gsu,8.473758,-1.0726358,precomputed,8,0.8,1.0,1.0,42,pdb,3GSU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4i4w,9.924625,3.0456965,precomputed,8,0.8,1.0,1.0,42,pdb,4I4W,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7ndu,9.669981,16.286692,precomputed,8,0.8,1.0,1.0,42,pdb,7NDU,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+5eu4,6.544024,0.052795403,precomputed,8,0.8,1.0,1.0,42,pdb,5EU4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rji,2.1418085,5.0971503,precomputed,8,0.8,1.0,1.0,42,pdb,8RJI,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5c09,8.1181965,1.0445391,precomputed,8,0.8,1.0,1.0,42,pdb,5C09,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3mrj,7.5602603,-0.5001445,precomputed,8,0.8,1.0,1.0,42,pdb,3MRJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1ao7,11.185757,2.46373,precomputed,8,0.8,1.0,1.0,42,pdb,1AO7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7sih,6.0178204,13.0972395,precomputed,8,0.8,1.0,1.0,42,pdb,7SIH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3hae,6.1598043,3.1123517,precomputed,8,0.8,1.0,1.0,42,pdb,3HAE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3h7b,7.0878887,5.577764,precomputed,8,0.8,1.0,1.0,42,pdb,3H7B,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9j4v,-0.87030554,14.832783,precomputed,8,0.8,1.0,1.0,42,pdb,9J4V,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6uzn,3.9869955,15.26234,precomputed,8,0.8,1.0,1.0,42,pdb,6UZN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7q98,10.641002,3.3803656,precomputed,8,0.8,1.0,1.0,42,pdb,7Q98,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7jyw,2.0350082,4.091494,precomputed,8,0.8,1.0,1.0,42,pdb,7JYW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1tvh,7.2525434,3.5490634,precomputed,8,0.8,1.0,1.0,42,pdb,1TVH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bze,11.536259,15.573469,precomputed,8,0.8,1.0,1.0,42,pdb,3BZE,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+7ejn,3.154761,5.5879993,precomputed,8,0.8,1.0,1.0,42,pdb,7EJN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6uzs,3.8308277,16.349539,precomputed,8,0.8,1.0,1.0,42,pdb,6UZS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4ftv,10.483716,2.5782235,precomputed,8,0.8,1.0,1.0,42,pdb,4FTV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7u21,5.918565,4.274417,precomputed,8,0.8,1.0,1.0,42,pdb,7U21,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vm7,7.394177,-0.2735546,precomputed,8,0.8,1.0,1.0,42,pdb,6VM7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6v3j,11.727204,10.015561,precomputed,8,0.8,1.0,1.0,42,pdb,6V3J,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1qr1,8.797835,5.577672,precomputed,8,0.8,1.0,1.0,42,pdb,1QR1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6tdp,9.541216,-0.79980916,precomputed,8,0.8,1.0,1.0,42,pdb,6TDP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7q9a,9.888888,4.94902,precomputed,8,0.8,1.0,1.0,42,pdb,7Q9A,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5ddh,7.7554746,0.32563,precomputed,8,0.8,1.0,1.0,42,pdb,5DDH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5nmf,6.954567,-1.3151395,precomputed,8,0.8,1.0,1.0,42,pdb,5NMF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6z9v,10.831988,0.9976185,precomputed,8,0.8,1.0,1.0,42,pdb,6Z9V,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+22ee,5.6589184,-0.59761405,precomputed,8,0.8,1.0,1.0,42,pdb,22EE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2av7,6.9087896,6.7947016,precomputed,8,0.8,1.0,1.0,42,pdb,2AV7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vri,2.5999577,12.36911,precomputed,8,0.8,1.0,1.0,42,pdb,3VRI,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7nmg,1.5744646,5.57505,precomputed,8,0.8,1.0,1.0,42,pdb,7NMG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7n1f,9.543169,3.1099617,precomputed,8,0.8,1.0,1.0,42,pdb,7N1F,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6pyv,8.789367,19.999207,precomputed,8,0.8,1.0,1.0,42,pdb,6PYV,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8emk,6.344321,14.552736,precomputed,8,0.8,1.0,1.0,42,pdb,8EMK,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8ek5,1.847972,4.533878,precomputed,8,0.8,1.0,1.0,42,pdb,8EK5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7m8t,3.178714,3.2489061,precomputed,8,0.8,1.0,1.0,42,pdb,7M8T,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6d2r,1.5891348,12.714881,precomputed,8,0.8,1.0,1.0,42,pdb,6D2R,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2bnr,6.6230254,4.231794,precomputed,8,0.8,1.0,1.0,42,pdb,2BNR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7q9b,9.627297,0.82634866,precomputed,8,0.8,1.0,1.0,42,pdb,7Q9B,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3mrh,7.3370705,0.27932936,precomputed,8,0.8,1.0,1.0,42,pdb,3MRH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vfs,7.069811,11.844947,precomputed,8,0.8,1.0,1.0,42,pdb,3VFS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9eiq,1.3591257,14.238023,precomputed,8,0.8,1.0,1.0,42,pdb,9EIQ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vb6,4.3391466,15.573319,precomputed,8,0.8,1.0,1.0,42,pdb,6VB6,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6ujo,8.203886,4.971984,precomputed,8,0.8,1.0,1.0,42,pdb,6UJO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4u1l,-0.46522993,15.964357,precomputed,8,0.8,1.0,1.0,42,pdb,4U1L,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2bck,3.4325454,5.5522556,precomputed,8,0.8,1.0,1.0,42,pdb,2BCK,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2rfx,1.078894,12.777421,precomputed,8,0.8,1.0,1.0,42,pdb,2RFX,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3l3j,-0.57111335,11.286292,precomputed,8,0.8,1.0,1.0,42,pdb,3L3J,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4gks,11.458347,1.2983044,precomputed,8,0.8,1.0,1.0,42,pdb,4GKS,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5eot,5.7219415,1.8866571,precomputed,8,0.8,1.0,1.0,42,pdb,5EOT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6iex,3.0935647,15.8158,precomputed,8,0.8,1.0,1.0,42,pdb,6IEX,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4qrs,1.7582252,20.184933,precomputed,8,0.8,1.0,1.0,42,pdb,4QRS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3kyn,5.2041845,9.763026,precomputed,8,0.8,1.0,1.0,42,pdb,3KYN,HLA-G,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+6uj9,0.7217643,15.666014,precomputed,8,0.8,1.0,1.0,42,pdb,6UJ9,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7mj8,6.45201,-0.8850692,precomputed,8,0.8,1.0,1.0,42,pdb,7MJ8,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7qpj,7.9971957,5.104913,precomputed,8,0.8,1.0,1.0,42,pdb,7QPJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1age,1.1180617,18.186666,precomputed,8,0.8,1.0,1.0,42,pdb,1AGE,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4hwz,5.0506334,0.33396384,precomputed,8,0.8,1.0,1.0,42,pdb,4HWZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5euo,7.5668697,5.8826923,precomputed,8,0.8,1.0,1.0,42,pdb,5EUO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3kpp,-0.055439126,11.519701,precomputed,8,0.8,1.0,1.0,42,pdb,3KPP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3ft3,3.0729477,-1.670069,precomputed,8,0.8,1.0,1.0,42,pdb,3FT3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5n1y,6.770966,0.30428863,precomputed,8,0.8,1.0,1.0,42,pdb,5N1Y,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7n2o,7.4334097,21.94839,precomputed,8,0.8,1.0,1.0,42,pdb,7N2O,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4mji,1.6646762,11.186595,precomputed,8,0.8,1.0,1.0,42,pdb,4MJI,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1i7u,8.073801,5.911449,precomputed,8,0.8,1.0,1.0,42,pdb,1I7U,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8sbl,1.5179753,5.19949,precomputed,8,0.8,1.0,1.0,42,pdb,8SBL,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7sif,5.7788033,13.830155,precomputed,8,0.8,1.0,1.0,42,pdb,7SIF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5mep,7.005343,1.0680311,precomputed,8,0.8,1.0,1.0,42,pdb,5MEP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bhb,4.1640563,-1.0957581,precomputed,8,0.8,1.0,1.0,42,pdb,3BHB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rnh,2.6465855,14.94602,precomputed,8,0.8,1.0,1.0,42,pdb,8RNH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6ss7,11.003023,3.2121332,precomputed,8,0.8,1.0,1.0,42,pdb,6SS7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6p2f,2.1928203,17.142498,precomputed,8,0.8,1.0,1.0,42,pdb,6P2F,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5fa3,5.28533,1.1020778,precomputed,8,0.8,1.0,1.0,42,pdb,5FA3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8udr,8.051105,0.21275625,precomputed,8,0.8,1.0,1.0,42,pdb,8UDR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3lko,6.4505167,14.398925,precomputed,8,0.8,1.0,1.0,42,pdb,3LKO,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6uzp,3.8214962,15.831841,precomputed,8,0.8,1.0,1.0,42,pdb,6UZP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3hg1,10.455494,5.0505967,precomputed,8,0.8,1.0,1.0,42,pdb,3HG1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7sr5,8.487435,4.036792,precomputed,8,0.8,1.0,1.0,42,pdb,7SR5,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+3rl1,3.2821846,3.2547607,precomputed,8,0.8,1.0,1.0,42,pdb,3RL1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2hjl,2.9918854,13.016312,precomputed,8,0.8,1.0,1.0,42,pdb,2HJL,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9yzh,5.9482293,3.1221368,precomputed,8,0.8,1.0,1.0,42,pdb,9YZH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrg,9.014522,-0.21915993,precomputed,8,0.8,1.0,1.0,42,pdb,3MRG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4nny,5.4474506,-1.3959658,precomputed,8,0.8,1.0,1.0,42,pdb,4NNY,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vxm,3.904353,4.210359,precomputed,8,0.8,1.0,1.0,42,pdb,3VXM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6xqa,1.8864971,4.9903812,precomputed,8,0.8,1.0,1.0,42,pdb,6XQA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1i7r,7.9462643,5.6876245,precomputed,8,0.8,1.0,1.0,42,pdb,1I7R,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mv9,8.256457,14.458505,precomputed,8,0.8,1.0,1.0,42,pdb,3MV9,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5c0e,4.6612525,-1.1318989,precomputed,8,0.8,1.0,1.0,42,pdb,5C0E,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7su9,4.214055,11.780586,precomputed,8,0.8,1.0,1.0,42,pdb,7SU9,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5w67,4.539698,11.1624,precomputed,8,0.8,1.0,1.0,42,pdb,5W67,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrp,9.433536,0.0001303078,precomputed,8,0.8,1.0,1.0,42,pdb,3MRP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5c0f,4.380344,-1.0088842,precomputed,8,0.8,1.0,1.0,42,pdb,5C0F,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vb5,4.4239473,15.968916,precomputed,8,0.8,1.0,1.0,42,pdb,6VB5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jry,3.9622178,13.464898,precomputed,8,0.8,1.0,1.0,42,pdb,4JRY,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5c0d,9.583225,-0.007871016,precomputed,8,0.8,1.0,1.0,42,pdb,5C0D,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6ulk,3.275522,11.62646,precomputed,8,0.8,1.0,1.0,42,pdb,6ULK,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7mj6,6.5404243,-0.61155564,precomputed,8,0.8,1.0,1.0,42,pdb,7MJ6,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bh9,8.72391,2.321319,precomputed,8,0.8,1.0,1.0,42,pdb,3BH9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1jf1,10.336414,2.843023,precomputed,8,0.8,1.0,1.0,42,pdb,1JF1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3lkn,6.539489,15.3900175,precomputed,8,0.8,1.0,1.0,42,pdb,3LKN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6uzo,4.628662,16.827188,precomputed,8,0.8,1.0,1.0,42,pdb,6UZO,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8tub,-0.13713051,16.208878,precomputed,8,0.8,1.0,1.0,42,pdb,8TUB,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4u6x,2.6984842,-1.2502385,precomputed,8,0.8,1.0,1.0,42,pdb,4U6X,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mro,9.016234,-0.034795936,precomputed,8,0.8,1.0,1.0,42,pdb,3MRO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7q99,10.031682,5.178929,precomputed,8,0.8,1.0,1.0,42,pdb,7Q99,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8emj,6.093369,15.394504,precomputed,8,0.8,1.0,1.0,42,pdb,8EMJ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5wmo,1.173063,15.491199,precomputed,8,0.8,1.0,1.0,42,pdb,5WMO,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3gsv,8.490113,-1.0274777,precomputed,8,0.8,1.0,1.0,42,pdb,3GSV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5tez,11.889846,0.7737822,precomputed,8,0.8,1.0,1.0,42,pdb,5TEZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2bnq,6.8626356,4.5078397,precomputed,8,0.8,1.0,1.0,42,pdb,2BNQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2hn7,4.943145,0.9913187,precomputed,8,0.8,1.0,1.0,42,pdb,2HN7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7n2s,7.943352,22.260494,precomputed,8,0.8,1.0,1.0,42,pdb,7N2S,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3oxs,6.9863486,0.055747055,precomputed,8,0.8,1.0,1.0,42,pdb,3OXS,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3qfd,8.130569,2.9527864,precomputed,8,0.8,1.0,1.0,42,pdb,3QFD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3utq,9.680027,-0.1231185,precomputed,8,0.8,1.0,1.0,42,pdb,3UTQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3o3a,5.6312943,3.9926574,precomputed,8,0.8,1.0,1.0,42,pdb,3O3A,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6amu,8.015751,3.635712,precomputed,8,0.8,1.0,1.0,42,pdb,6AMU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6vmx,0.8612754,15.954402,precomputed,8,0.8,1.0,1.0,42,pdb,6VMX,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6ewo,7.8106666,4.4759674,precomputed,8,0.8,1.0,1.0,42,pdb,6EWO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6bxq,0.887967,13.098801,precomputed,8,0.8,1.0,1.0,42,pdb,6BXQ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4mj6,2.6454413,3.151327,precomputed,8,0.8,1.0,1.0,42,pdb,4MJ6,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1n2r,0.07746467,10.636038,precomputed,8,0.8,1.0,1.0,42,pdb,1N2R,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3fqn,5.2589555,-0.14217825,precomputed,8,0.8,1.0,1.0,42,pdb,3FQN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vfr,7.7265964,12.469677,precomputed,8,0.8,1.0,1.0,42,pdb,3VFR,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4wj5,8.838243,6.4430704,precomputed,8,0.8,1.0,1.0,42,pdb,4WJ5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6opd,6.082783,4.7093167,precomputed,8,0.8,1.0,1.0,42,pdb,6OPD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9nw7,10.375409,16.688913,precomputed,8,0.8,1.0,1.0,42,pdb,9NW7,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+7x1c,2.9212358,10.477789,precomputed,8,0.8,1.0,1.0,42,pdb,7X1C,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4i48,3.9783623,4.026805,precomputed,8,0.8,1.0,1.0,42,pdb,4I48,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5ind,2.6414583,10.410962,precomputed,8,0.8,1.0,1.0,42,pdb,5IND,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3kla,6.0634813,5.4924626,precomputed,8,0.8,1.0,1.0,42,pdb,3KLA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9ejd,1.269014,15.65921,precomputed,8,0.8,1.0,1.0,42,pdb,9EJD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5vwj,3.2498636,10.02698,precomputed,8,0.8,1.0,1.0,42,pdb,5VWJ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bwa,6.256934,12.317665,precomputed,8,0.8,1.0,1.0,42,pdb,3BWA,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7sr0,7.900643,3.2244425,precomputed,8,0.8,1.0,1.0,42,pdb,7SR0,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+6o9b,1.8274862,1.4883578,precomputed,8,0.8,1.0,1.0,42,pdb,6O9B,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrk,2.975839,-1.4247725,precomputed,8,0.8,1.0,1.0,42,pdb,3MRK,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8z06,1.1598427,5.519088,precomputed,8,0.8,1.0,1.0,42,pdb,8Z06,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8esh,4.042673,2.1766567,precomputed,8,0.8,1.0,1.0,42,pdb,8ESH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4qrp,1.3845825,20.065641,precomputed,8,0.8,1.0,1.0,42,pdb,4QRP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5inc,2.8770602,10.209245,precomputed,8,0.8,1.0,1.0,42,pdb,5INC,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9bl2,11.362807,9.828782,precomputed,8,0.8,1.0,1.0,42,pdb,9BL2,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3lkp,6.4756036,15.137433,precomputed,8,0.8,1.0,1.0,42,pdb,3LKP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vxo,4.4242373,6.739107,precomputed,8,0.8,1.0,1.0,42,pdb,3VXO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5eu6,7.0205803,4.057648,precomputed,8,0.8,1.0,1.0,42,pdb,5EU6,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8rne,9.8928795,16.493544,precomputed,8,0.8,1.0,1.0,42,pdb,8RNE,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+4pr5,6.7894325,13.284675,precomputed,8,0.8,1.0,1.0,42,pdb,4PR5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6ss8,11.329893,3.252233,precomputed,8,0.8,1.0,1.0,42,pdb,6SS8,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3qzw,4.2344804,7.104872,precomputed,8,0.8,1.0,1.0,42,pdb,3QZW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9dl1,8.872597,5.719853,precomputed,8,0.8,1.0,1.0,42,pdb,9DL1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1x7q,5.2293673,0.36174062,precomputed,8,0.8,1.0,1.0,42,pdb,1X7Q,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mre,3.1710367,-1.3077279,precomputed,8,0.8,1.0,1.0,42,pdb,3MRE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6viu,4.534587,16.63923,precomputed,8,0.8,1.0,1.0,42,pdb,6VIU,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8xke,4.084289,3.2224867,precomputed,8,0.8,1.0,1.0,42,pdb,8XKE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7sr3,7.371116,2.253182,precomputed,8,0.8,1.0,1.0,42,pdb,7SR3,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+1mi5,1.4154981,20.87385,precomputed,8,0.8,1.0,1.0,42,pdb,1MI5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6vb4,4.810369,16.957754,precomputed,8,0.8,1.0,1.0,42,pdb,6VB4,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vqz,6.9884386,21.315136,precomputed,8,0.8,1.0,1.0,42,pdb,6VQZ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9sl0,5.908027,-1.1685462,precomputed,8,0.8,1.0,1.0,42,pdb,9SL0,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1k5n,7.561828,19.192528,precomputed,8,0.8,1.0,1.0,42,pdb,1K5N,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3kyo,4.5564365,10.2442665,precomputed,8,0.8,1.0,1.0,42,pdb,3KYO,HLA-G,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+8v8q,-1.0147791,14.843337,precomputed,8,0.8,1.0,1.0,42,pdb,8V8Q,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2axg,6.0655684,13.197255,precomputed,8,0.8,1.0,1.0,42,pdb,2AXG,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7mle,1.9683872,0.5799505,precomputed,8,0.8,1.0,1.0,42,pdb,7MLE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8emf,6.140943,15.065261,precomputed,8,0.8,1.0,1.0,42,pdb,8EMF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7n2p,7.8861356,22.066875,precomputed,8,0.8,1.0,1.0,42,pdb,7N2P,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6at5,1.7817172,16.00917,precomputed,8,0.8,1.0,1.0,42,pdb,6AT5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jfd,10.147666,4.753345,precomputed,8,0.8,1.0,1.0,42,pdb,4JFD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3to2,10.225991,3.8286142,precomputed,8,0.8,1.0,1.0,42,pdb,3TO2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7yg3,3.2912169,9.752013,precomputed,8,0.8,1.0,1.0,42,pdb,7YG3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3fqr,5.8566127,-0.153342,precomputed,8,0.8,1.0,1.0,42,pdb,3FQR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3myj,7.701962,5.336713,precomputed,8,0.8,1.0,1.0,42,pdb,3MYJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9min,7.164587,5.6287646,precomputed,8,0.8,1.0,1.0,42,pdb,9MIN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3kpq,-0.013784773,10.810806,precomputed,8,0.8,1.0,1.0,42,pdb,3KPQ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrd,9.345595,-0.35227662,precomputed,8,0.8,1.0,1.0,42,pdb,3MRD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6o51,4.503967,-0.11268983,precomputed,8,0.8,1.0,1.0,42,pdb,6O51,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6mt5,0.7481201,13.829622,precomputed,8,0.8,1.0,1.0,42,pdb,6MT5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6eqa,10.070648,5.0501347,precomputed,8,0.8,1.0,1.0,42,pdb,6EQA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3mrf,3.255879,-1.0170298,precomputed,8,0.8,1.0,1.0,42,pdb,3MRF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7n1a,11.568062,0.5530173,precomputed,8,0.8,1.0,1.0,42,pdb,7N1A,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3am8,10.751305,16.196053,precomputed,8,0.8,1.0,1.0,42,pdb,3AM8,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+3dx6,-0.22064911,11.318727,precomputed,8,0.8,1.0,1.0,42,pdb,3DX6,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrr,8.673046,-0.056629587,precomputed,8,0.8,1.0,1.0,42,pdb,3MRR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5eu5,5.1649384,-0.6963482,precomputed,8,0.8,1.0,1.0,42,pdb,5EU5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vxr,1.7502257,4.6388607,precomputed,8,0.8,1.0,1.0,42,pdb,3VXR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6bj3,4.502867,13.154662,precomputed,8,0.8,1.0,1.0,42,pdb,6BJ3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5meo,9.98431,2.8401282,precomputed,8,0.8,1.0,1.0,42,pdb,5MEO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vqy,6.9222,21.56814,precomputed,8,0.8,1.0,1.0,42,pdb,6VQY,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7xf3,3.5756085,16.307629,precomputed,8,0.8,1.0,1.0,42,pdb,7XF3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5nmh,6.5582876,-0.27019495,precomputed,8,0.8,1.0,1.0,42,pdb,5NMH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5vud,0.79698116,13.45719,precomputed,8,0.8,1.0,1.0,42,pdb,5VUD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9mda,2.033787,17.86492,precomputed,8,0.8,1.0,1.0,42,pdb,9MDA,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2v2x,7.56457,5.55846,precomputed,8,0.8,1.0,1.0,42,pdb,2V2X,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5t6z,11.463121,9.696274,precomputed,8,0.8,1.0,1.0,42,pdb,5T6Z,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7sr4,7.3162866,2.4792528,precomputed,8,0.8,1.0,1.0,42,pdb,7SR4,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+3qdm,7.9900274,3.717223,precomputed,8,0.8,1.0,1.0,42,pdb,3QDM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5eo0,1.4723119,15.923185,precomputed,8,0.8,1.0,1.0,42,pdb,5EO0,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1agb,1.0535228,18.296844,precomputed,8,0.8,1.0,1.0,42,pdb,1AGB,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9nfb,8.863297,4.716525,precomputed,8,0.8,1.0,1.0,42,pdb,9NFB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9dy8,3.0615351,14.330158,precomputed,8,0.8,1.0,1.0,42,pdb,9DY8,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6jto,4.8353505,10.907964,precomputed,8,0.8,1.0,1.0,42,pdb,6JTO,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2fz3,6.712553,13.76399,precomputed,8,0.8,1.0,1.0,42,pdb,2FZ3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6tdo,9.816435,-0.504467,precomputed,8,0.8,1.0,1.0,42,pdb,6TDO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3giv,6.6738534,5.0417814,precomputed,8,0.8,1.0,1.0,42,pdb,3GIV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4wu7,4.583609,6.858087,precomputed,8,0.8,1.0,1.0,42,pdb,4WU7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6rpb,6.379797,3.8828452,precomputed,8,0.8,1.0,1.0,42,pdb,6RPB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6avg,-0.4321686,16.225098,precomputed,8,0.8,1.0,1.0,42,pdb,6AVG,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1agc,0.9505718,18.321756,precomputed,8,0.8,1.0,1.0,42,pdb,1AGC,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3spv,1.857664,19.977562,precomputed,8,0.8,1.0,1.0,42,pdb,3SPV,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4l3e,10.730079,2.0920784,precomputed,8,0.8,1.0,1.0,42,pdb,4L3E,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4u1m,1.4823496,16.723475,precomputed,8,0.8,1.0,1.0,42,pdb,4U1M,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3d25,8.700848,-0.46251816,precomputed,8,0.8,1.0,1.0,42,pdb,3D25,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrn,9.815457,1.4117106,precomputed,8,0.8,1.0,1.0,42,pdb,3MRN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8z07,2.6389215,5.4943805,precomputed,8,0.8,1.0,1.0,42,pdb,8Z07,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6v2q,1.1975307,13.4296,precomputed,8,0.8,1.0,1.0,42,pdb,6V2Q,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5c0a,7.622052,1.1426805,precomputed,8,0.8,1.0,1.0,42,pdb,5C0A,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1a1o,3.8618915,12.810086,precomputed,8,0.8,1.0,1.0,42,pdb,1A1O,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rjh,2.715586,4.8316836,precomputed,8,0.8,1.0,1.0,42,pdb,8RJH,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9ytd,6.583639,3.3483298,precomputed,8,0.8,1.0,1.0,42,pdb,9YTD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7ow3,2.5651705,2.4642067,precomputed,8,0.8,1.0,1.0,42,pdb,7OW3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4hx1,3.1102924,3.5313776,precomputed,8,0.8,1.0,1.0,42,pdb,4HX1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7tlt,5.738634,6.3659763,precomputed,8,0.8,1.0,1.0,42,pdb,7TLT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vmc,9.033304,4.291207,precomputed,8,0.8,1.0,1.0,42,pdb,6VMC,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4nt6,2.6893547,11.998507,precomputed,8,0.8,1.0,1.0,42,pdb,4NT6,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4pri,8.508049,14.74548,precomputed,8,0.8,1.0,1.0,42,pdb,4PRI,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3vfw,7.181477,11.727029,precomputed,8,0.8,1.0,1.0,42,pdb,3VFW,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5c0j,4.7868137,-0.91760635,precomputed,8,0.8,1.0,1.0,42,pdb,5C0J,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1duz,6.731329,6.855127,precomputed,8,0.8,1.0,1.0,42,pdb,1DUZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7tuc,0.5218213,10.999231,precomputed,8,0.8,1.0,1.0,42,pdb,7TUC,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8v51,5.944176,14.956194,precomputed,8,0.8,1.0,1.0,42,pdb,8V51,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2gt9,7.9191685,3.0431638,precomputed,8,0.8,1.0,1.0,42,pdb,2GT9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mri,2.4038022,-1.3325311,precomputed,8,0.8,1.0,1.0,42,pdb,3MRI,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1tvb,6.9586816,3.6742928,precomputed,8,0.8,1.0,1.0,42,pdb,1TVB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5bs0,4.298951,1.6470056,precomputed,8,0.8,1.0,1.0,42,pdb,5BS0,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2git,6.577431,6.6159387,precomputed,8,0.8,1.0,1.0,42,pdb,2GIT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3i6k,8.370381,5.7584987,precomputed,8,0.8,1.0,1.0,42,pdb,3I6K,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5f7d,5.784336,1.318298,precomputed,8,0.8,1.0,1.0,42,pdb,5F7D,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2h6p,6.56667,14.256158,precomputed,8,0.8,1.0,1.0,42,pdb,2H6P,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5yxn,8.517639,3.7188947,precomputed,8,0.8,1.0,1.0,42,pdb,5YXN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7m8s,7.07237,3.4135005,precomputed,8,0.8,1.0,1.0,42,pdb,7M8S,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7m8u,6.2668285,15.029976,precomputed,8,0.8,1.0,1.0,42,pdb,7M8U,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6uln,4.3356156,12.374528,precomputed,8,0.8,1.0,1.0,42,pdb,6ULN,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8frt,8.641155,0.41889563,precomputed,8,0.8,1.0,1.0,42,pdb,8FRT,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+4prp,8.258494,14.474729,precomputed,8,0.8,1.0,1.0,42,pdb,4PRP,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6pyj,8.893709,19.859642,precomputed,8,0.8,1.0,1.0,42,pdb,6PYJ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3dx7,0.3400957,10.66589,precomputed,8,0.8,1.0,1.0,42,pdb,3DX7,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5knm,7.650854,3.4314907,precomputed,8,0.8,1.0,1.0,42,pdb,5KNM,HLA-F,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+1im3,7.0529103,4.0477653,precomputed,8,0.8,1.0,1.0,42,pdb,1IM3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3sko,1.4603215,20.605175,precomputed,8,0.8,1.0,1.0,42,pdb,3SKO,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vft,7.127624,11.986379,precomputed,8,0.8,1.0,1.0,42,pdb,3VFT,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7r7v,3.569375,9.942896,precomputed,8,0.8,1.0,1.0,42,pdb,7R7V,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9j4u,6.173611,4.004535,precomputed,8,0.8,1.0,1.0,42,pdb,9J4U,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3x14,1.7647645,16.094898,precomputed,8,0.8,1.0,1.0,42,pdb,3X14,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2ypl,3.1253705,13.035958,precomputed,8,0.8,1.0,1.0,42,pdb,2YPL,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8fja,6.8940763,1.684986,precomputed,8,0.8,1.0,1.0,42,pdb,8FJA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5nqk,9.710395,4.0859723,precomputed,8,0.8,1.0,1.0,42,pdb,5NQK,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2gtz,8.241191,3.1497872,precomputed,8,0.8,1.0,1.0,42,pdb,2GTZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5u98,2.3930602,12.637709,precomputed,8,0.8,1.0,1.0,42,pdb,5U98,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8emi,6.479944,14.862267,precomputed,8,0.8,1.0,1.0,42,pdb,8EMI,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9bla,2.900167,7.1560674,precomputed,8,0.8,1.0,1.0,42,pdb,9BLA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6ptb,8.104687,5.947662,precomputed,8,0.8,1.0,1.0,42,pdb,6PTB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1xh3,6.3308105,13.012857,precomputed,8,0.8,1.0,1.0,42,pdb,1XH3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6d7g,7.7015133,2.5504673,precomputed,8,0.8,1.0,1.0,42,pdb,6D7G,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-BL
+5wwi,2.9949672,5.573032,precomputed,8,0.8,1.0,1.0,42,pdb,5WWI,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3l3g,0.13995893,11.461267,precomputed,8,0.8,1.0,1.0,42,pdb,3L3G,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bw9,6.218121,12.821023,precomputed,8,0.8,1.0,1.0,42,pdb,3BW9,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7x00,2.8932023,10.835519,precomputed,8,0.8,1.0,1.0,42,pdb,7X00,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7sig,6.0880904,13.702109,precomputed,8,0.8,1.0,1.0,42,pdb,7SIG,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7ur1,8.46732,-1.2975508,precomputed,8,0.8,1.0,1.0,42,pdb,7UR1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bgm,8.938266,2.2517996,precomputed,8,0.8,1.0,1.0,42,pdb,3BGM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5c0g,6.897194,0.10334104,precomputed,8,0.8,1.0,1.0,42,pdb,5C0G,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4no2,8.789529,2.0533924,precomputed,8,0.8,1.0,1.0,42,pdb,4NO2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1sys,-0.7798925,11.009784,precomputed,8,0.8,1.0,1.0,42,pdb,1SYS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2v2w,6.80935,5.1853385,precomputed,8,0.8,1.0,1.0,42,pdb,2V2W,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3w39,1.7655998,10.967844,precomputed,8,0.8,1.0,1.0,42,pdb,3W39,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5c0i,7.14605,0.18221667,precomputed,8,0.8,1.0,1.0,42,pdb,5C0I,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5wxd,3.1937714,6.059585,precomputed,8,0.8,1.0,1.0,42,pdb,5WXD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2x4p,5.210783,5.8925323,precomputed,8,0.8,1.0,1.0,42,pdb,2X4P,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4nnx,5.835032,-1.5057685,precomputed,8,0.8,1.0,1.0,42,pdb,4NNX,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8yzw,0.7815124,5.413079,precomputed,8,0.8,1.0,1.0,42,pdb,8YZW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9uv8,4.2511716,1.1406108,precomputed,8,0.8,1.0,1.0,42,pdb,9UV8,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5nht,10.035999,3.462299,precomputed,8,0.8,1.0,1.0,42,pdb,5NHT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9gv6,6.7773423,5.4638276,precomputed,8,0.8,1.0,1.0,42,pdb,9GV6,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7l1b,1.9257768,1.0826054,precomputed,8,0.8,1.0,1.0,42,pdb,7L1B,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9o55,1.7545981,2.720851,precomputed,8,0.8,1.0,1.0,42,pdb,9O55,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4u1n,1.5332911,16.776567,precomputed,8,0.8,1.0,1.0,42,pdb,4U1N,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4prh,8.1807165,14.682409,precomputed,8,0.8,1.0,1.0,42,pdb,4PRH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7n2n,7.9688663,22.38847,precomputed,8,0.8,1.0,1.0,42,pdb,7N2N,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7dzm,0.20982884,16.714808,precomputed,8,0.8,1.0,1.0,42,pdb,7DZM,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1eez,7.1360464,6.1746187,precomputed,8,0.8,1.0,1.0,42,pdb,1EEZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7s8r,2.2695272,1.4893004,precomputed,8,0.8,1.0,1.0,42,pdb,7S8R,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6o53,5.168855,1.0263278,precomputed,8,0.8,1.0,1.0,42,pdb,6O53,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bvn,2.1393692,13.941128,precomputed,8,0.8,1.0,1.0,42,pdb,3BVN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3w0w,5.7879868,6.433899,precomputed,8,0.8,1.0,1.0,42,pdb,3W0W,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4prb,6.5640125,13.388469,precomputed,8,0.8,1.0,1.0,42,pdb,4PRB,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2fyy,6.7433424,13.979262,precomputed,8,0.8,1.0,1.0,42,pdb,2FYY,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6tds,5.3656383,3.9063714,precomputed,8,0.8,1.0,1.0,42,pdb,6TDS,HLA-A,HLA Class Ia,Classical MHC-I,MHC-unbound
+1syv,0.5093828,10.835275,precomputed,8,0.8,1.0,1.0,42,pdb,1SYV,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9o5s,8.505264,4.577577,precomputed,8,0.8,1.0,1.0,42,pdb,9O5S,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5vwh,3.7153108,10.3314,precomputed,8,0.8,1.0,1.0,42,pdb,5VWH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9ek4,-0.13441478,15.63805,precomputed,8,0.8,1.0,1.0,42,pdb,9EK4,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1a1m,3.433613,9.769536,precomputed,8,0.8,1.0,1.0,42,pdb,1A1M,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7uc5,2.3848443,0.58796483,precomputed,8,0.8,1.0,1.0,42,pdb,7UC5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3kpl,-0.65805584,11.109735,precomputed,8,0.8,1.0,1.0,42,pdb,3KPL,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5yxu,8.371852,3.255984,precomputed,8,0.8,1.0,1.0,42,pdb,5YXU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6ulr,4.6274548,11.5156145,precomputed,8,0.8,1.0,1.0,42,pdb,6ULR,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3d18,8.48015,19.969568,precomputed,8,0.8,1.0,1.0,42,pdb,3D18,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6ujq,8.179832,4.5278087,precomputed,8,0.8,1.0,1.0,42,pdb,6UJQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vrm,9.018293,3.3775878,precomputed,8,0.8,1.0,1.0,42,pdb,6VRM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4u1j,1.2569453,16.396873,precomputed,8,0.8,1.0,1.0,42,pdb,4U1J,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8vcl,2.2270548,0.831203,precomputed,8,0.8,1.0,1.0,42,pdb,8VCL,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1jht,10.606805,2.560572,precomputed,8,0.8,1.0,1.0,42,pdb,1JHT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2vlj,9.682683,2.126397,precomputed,8,0.8,1.0,1.0,42,pdb,2VLJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8cx4,8.12098,21.998064,precomputed,8,0.8,1.0,1.0,42,pdb,8CX4,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2x4q,5.5615335,5.638697,precomputed,8,0.8,1.0,1.0,42,pdb,2X4Q,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8gom,7.29153,4.8803816,precomputed,8,0.8,1.0,1.0,42,pdb,8GOM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4no3,9.050672,1.9517475,precomputed,8,0.8,1.0,1.0,42,pdb,4NO3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3cdg,11.79212,15.122062,precomputed,8,0.8,1.0,1.0,42,pdb,3CDG,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+4uq2,3.1679103,2.26929,precomputed,8,0.8,1.0,1.0,42,pdb,4UQ2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7tue,1.0921757,10.980089,precomputed,8,0.8,1.0,1.0,42,pdb,7TUE,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-B
+1zhk,6.135771,14.451516,precomputed,8,0.8,1.0,1.0,42,pdb,1ZHK,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6d29,0.88810056,13.215408,precomputed,8,0.8,1.0,1.0,42,pdb,6D29,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7l1d,4.1869845,2.399901,precomputed,8,0.8,1.0,1.0,42,pdb,7L1D,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9nmw,11.836012,0.8919831,precomputed,8,0.8,1.0,1.0,42,pdb,9NMW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4u1s,2.0094035,16.72926,precomputed,8,0.8,1.0,1.0,42,pdb,4U1S,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3lkq,6.3955536,15.28751,precomputed,8,0.8,1.0,1.0,42,pdb,3LKQ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9gv7,9.1232395,3.6164014,precomputed,8,0.8,1.0,1.0,42,pdb,9GV7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7stg,7.340388,2.8174477,precomputed,8,0.8,1.0,1.0,42,pdb,7STG,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-unbound
+1xr8,3.5823946,15.848617,precomputed,8,0.8,1.0,1.0,42,pdb,1XR8,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6rpa,8.995917,-1.2563026,precomputed,8,0.8,1.0,1.0,42,pdb,6RPA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7re8,7.5275354,5.3246403,precomputed,8,0.8,1.0,1.0,42,pdb,7RE8,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vr5,9.2118435,2.623328,precomputed,8,0.8,1.0,1.0,42,pdb,6VR5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5nme,7.222334,1.4719769,precomputed,8,0.8,1.0,1.0,42,pdb,5NME,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3kpm,-0.5569868,11.689646,precomputed,8,0.8,1.0,1.0,42,pdb,3KPM,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vq2,8.148729,21.465725,precomputed,8,0.8,1.0,1.0,42,pdb,6VQ2,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7pdw,6.4187717,3.327439,precomputed,8,0.8,1.0,1.0,42,pdb,7PDW,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7r7w,3.513903,10.126948,precomputed,8,0.8,1.0,1.0,42,pdb,7R7W,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6dkp,10.528018,1.4076662,precomputed,8,0.8,1.0,1.0,42,pdb,6DKP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7k81,2.8826427,7.17897,precomputed,8,0.8,1.0,1.0,42,pdb,7K81,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9asf,1.9016603,0.7713932,precomputed,8,0.8,1.0,1.0,42,pdb,9ASF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6at9,3.9269085,2.7370272,precomputed,8,0.8,1.0,1.0,42,pdb,6AT9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2x4t,5.057312,5.5005426,precomputed,8,0.8,1.0,1.0,42,pdb,2X4T,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5iek,2.1955478,13.6692,precomputed,8,0.8,1.0,1.0,42,pdb,5IEK,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3ffc,1.667977,20.889349,precomputed,8,0.8,1.0,1.0,42,pdb,3FFC,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5gsd,2.311948,3.5082853,precomputed,8,0.8,1.0,1.0,42,pdb,5GSD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4mj5,3.6761558,3.2455523,precomputed,8,0.8,1.0,1.0,42,pdb,4MJ5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+28il,2.5047386,5.5040946,precomputed,8,0.8,1.0,1.0,42,pdb,28IL,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6v2o,1.4804486,13.067909,precomputed,8,0.8,1.0,1.0,42,pdb,6V2O,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9nw8,9.954275,16.615421,precomputed,8,0.8,1.0,1.0,42,pdb,9NW8,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+6pz5,8.816805,20.11825,precomputed,8,0.8,1.0,1.0,42,pdb,6PZ5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4pre,7.1019444,12.641487,precomputed,8,0.8,1.0,1.0,42,pdb,4PRE,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jfq,7.5722504,3.8200352,precomputed,8,0.8,1.0,1.0,42,pdb,4JFQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3dtx,6.7697544,20.950079,precomputed,8,0.8,1.0,1.0,42,pdb,3DTX,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5meq,7.8972487,-0.15432374,precomputed,8,0.8,1.0,1.0,42,pdb,5MEQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6k60,4.8315225,9.969089,precomputed,8,0.8,1.0,1.0,42,pdb,6K60,HLA-G,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+5t70,11.317984,9.839317,precomputed,8,0.8,1.0,1.0,42,pdb,5T70,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6bj8,4.4698405,13.216693,precomputed,8,0.8,1.0,1.0,42,pdb,6BJ8,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8rni,2.1710744,0.54119444,precomputed,8,0.8,1.0,1.0,42,pdb,8RNI,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8ref,3.6388783,9.622261,precomputed,8,0.8,1.0,1.0,42,pdb,8REF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3dx8,-0.42528,10.601496,precomputed,8,0.8,1.0,1.0,42,pdb,3DX8,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1zsd,6.003623,13.438812,precomputed,8,0.8,1.0,1.0,42,pdb,1ZSD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9cx0,2.3894894,0.7990604,precomputed,8,0.8,1.0,1.0,42,pdb,9CX0,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vqo,9.5044775,4.089318,precomputed,8,0.8,1.0,1.0,42,pdb,6VQO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6tmo,9.916849,4.4381833,precomputed,8,0.8,1.0,1.0,42,pdb,6TMO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3mv7,8.149423,14.591978,precomputed,8,0.8,1.0,1.0,42,pdb,3MV7,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3lks,6.2262025,15.582809,precomputed,8,0.8,1.0,1.0,42,pdb,3LKS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7r80,2.8104286,10.175888,precomputed,8,0.8,1.0,1.0,42,pdb,7R80,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9nmy,11.718465,1.1402919,precomputed,8,0.8,1.0,1.0,42,pdb,9NMY,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4lnr,6.629797,13.542263,precomputed,8,0.8,1.0,1.0,42,pdb,4LNR,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3mrl,8.331059,-0.67656,precomputed,8,0.8,1.0,1.0,42,pdb,3MRL,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7r7y,1.7881085,12.22925,precomputed,8,0.8,1.0,1.0,42,pdb,7R7Y,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7k80,2.968203,6.869253,precomputed,8,0.8,1.0,1.0,42,pdb,7K80,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6uzm,4.416754,16.290007,precomputed,8,0.8,1.0,1.0,42,pdb,6UZM,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jfo,8.850609,5.8364677,precomputed,8,0.8,1.0,1.0,42,pdb,4JFO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4qrq,1.5648804,20.02897,precomputed,8,0.8,1.0,1.0,42,pdb,4QRQ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8f7m,1.4120657,13.077508,precomputed,8,0.8,1.0,1.0,42,pdb,8F7M,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1zhl,7.13216,11.928482,precomputed,8,0.8,1.0,1.0,42,pdb,1ZHL,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1jgd,7.0505176,20.666126,precomputed,8,0.8,1.0,1.0,42,pdb,1JGD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9cwy,1.9665459,0.70847785,precomputed,8,0.8,1.0,1.0,42,pdb,9CWY,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9cx1,1.698802,0.64505655,precomputed,8,0.8,1.0,1.0,42,pdb,9CX1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1w0w,7.582882,19.230501,precomputed,8,0.8,1.0,1.0,42,pdb,1W0W,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6q3k,8.218353,-1.4289155,precomputed,8,0.8,1.0,1.0,42,pdb,6Q3K,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9k2i,5.538556,2.8065233,precomputed,8,0.8,1.0,1.0,42,pdb,9K2I,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6vr1,8.985989,2.620946,precomputed,8,0.8,1.0,1.0,42,pdb,6VR1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2ypk,3.3596728,12.919262,precomputed,8,0.8,1.0,1.0,42,pdb,2YPK,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vcl,0.25039783,16.493212,precomputed,8,0.8,1.0,1.0,42,pdb,3VCL,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8dnt,6.0983844,4.0612154,precomputed,8,0.8,1.0,1.0,42,pdb,8DNT,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8k50,1.9590534,2.8127887,precomputed,8,0.8,1.0,1.0,42,pdb,8K50,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6ewa,8.260878,4.44475,precomputed,8,0.8,1.0,1.0,42,pdb,6EWA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7phr,8.130377,5.6763654,precomputed,8,0.8,1.0,1.0,42,pdb,7PHR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5vgd,4.108121,11.653465,precomputed,8,0.8,1.0,1.0,42,pdb,5VGD,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6pyl,8.932096,20.531641,precomputed,8,0.8,1.0,1.0,42,pdb,6PYL,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7stf,6.1503997,5.4039373,precomputed,8,0.8,1.0,1.0,42,pdb,7STF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7eu2,6.3597417,0.26617065,precomputed,8,0.8,1.0,1.0,42,pdb,7EU2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5wmq,1.61378,20.599073,precomputed,8,0.8,1.0,1.0,42,pdb,5WMQ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9asg,2.6135552,0.5080396,precomputed,8,0.8,1.0,1.0,42,pdb,9ASG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6nca,6.831966,4.683834,precomputed,8,0.8,1.0,1.0,42,pdb,6NCA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1m6o,-0.2751854,11.687412,precomputed,8,0.8,1.0,1.0,42,pdb,1M6O,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8k4t,2.271313,2.7774117,precomputed,8,0.8,1.0,1.0,42,pdb,8K4T,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9hkq,9.001378,5.384285,precomputed,8,0.8,1.0,1.0,42,pdb,9HKQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8z05,6.264028,-0.76282585,precomputed,8,0.8,1.0,1.0,42,pdb,8Z05,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9bl3,11.138014,9.436066,precomputed,8,0.8,1.0,1.0,42,pdb,9BL3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9rcv,8.304292,3.7261403,precomputed,8,0.8,1.0,1.0,42,pdb,9RCV,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-B
+3vfo,7.3441467,11.767886,precomputed,8,0.8,1.0,1.0,42,pdb,3VFO,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6y26,7.5647416,19.661564,precomputed,8,0.8,1.0,1.0,42,pdb,6Y26,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5xos,5.4708953,12.829316,precomputed,8,0.8,1.0,1.0,42,pdb,5XOS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5grg,2.1566465,3.0379903,precomputed,8,0.8,1.0,1.0,42,pdb,5GRG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5def,7.451813,19.818655,precomputed,8,0.8,1.0,1.0,42,pdb,5DEF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2ak4,4.436198,13.503779,precomputed,8,0.8,1.0,1.0,42,pdb,2AK4,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6pa1,4.9273205,12.438517,precomputed,8,0.8,1.0,1.0,42,pdb,6PA1,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1i1y,8.430932,6.3938637,precomputed,8,0.8,1.0,1.0,42,pdb,1I1Y,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9nmu,11.443228,1.1129861,precomputed,8,0.8,1.0,1.0,42,pdb,9NMU,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4u1h,1.386956,16.319578,precomputed,8,0.8,1.0,1.0,42,pdb,4U1H,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1hhj,8.717698,6.5035567,precomputed,8,0.8,1.0,1.0,42,pdb,1HHJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3hla,4.3650756,-1.4556762,precomputed,8,0.8,1.0,1.0,42,pdb,3HLA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-unbound
+7alo,6.553217,21.472887,precomputed,8,0.8,1.0,1.0,42,pdb,7ALO,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7st3,7.0518036,2.0787864,precomputed,8,0.8,1.0,1.0,42,pdb,7ST3,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+2pye,9.751246,5.2778807,precomputed,8,0.8,1.0,1.0,42,pdb,2PYE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5b38,11.508594,10.101319,precomputed,8,0.8,1.0,1.0,42,pdb,5B38,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3kps,0.29841954,11.035797,precomputed,8,0.8,1.0,1.0,42,pdb,3KPS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3vh8,11.408444,9.897245,precomputed,8,0.8,1.0,1.0,42,pdb,3VH8,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9nw9,9.9608555,16.618568,precomputed,8,0.8,1.0,1.0,42,pdb,9NW9,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+1w0v,8.0648775,19.506832,precomputed,8,0.8,1.0,1.0,42,pdb,1W0V,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2hjk,2.8459458,13.100863,precomputed,8,0.8,1.0,1.0,42,pdb,2HJK,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vqe,8.713062,21.36448,precomputed,8,0.8,1.0,1.0,42,pdb,6VQE,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3b3i,7.5139275,19.443144,precomputed,8,0.8,1.0,1.0,42,pdb,3B3I,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3l3i,0.45341855,11.668146,precomputed,8,0.8,1.0,1.0,42,pdb,3L3I,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2x4o,5.255789,5.018213,precomputed,8,0.8,1.0,1.0,42,pdb,2X4O,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8v4z,5.7294455,15.102151,precomputed,8,0.8,1.0,1.0,42,pdb,8V4Z,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9xjd,4.188353,4.2396655,precomputed,8,0.8,1.0,1.0,42,pdb,9XJD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3lkr,6.926626,14.65618,precomputed,8,0.8,1.0,1.0,42,pdb,3LKR,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5grd,2.6932974,3.6222904,precomputed,8,0.8,1.0,1.0,42,pdb,5GRD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vrn,9.509877,2.1715767,precomputed,8,0.8,1.0,1.0,42,pdb,6VRN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6g3k,9.9773245,3.7379544,precomputed,8,0.8,1.0,1.0,42,pdb,6G3K,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2x4r,4.9881673,5.7537117,precomputed,8,0.8,1.0,1.0,42,pdb,2X4R,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8gvb,4.3011646,3.6092813,precomputed,8,0.8,1.0,1.0,42,pdb,8GVB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5nmg,6.9433913,1.1912701,precomputed,8,0.8,1.0,1.0,42,pdb,5NMG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4qru,1.8808026,20.376236,precomputed,8,0.8,1.0,1.0,42,pdb,4QRU,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8vjz,2.0649552,1.2544594,precomputed,8,0.8,1.0,1.0,42,pdb,8VJZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4prd,6.86332,12.727251,precomputed,8,0.8,1.0,1.0,42,pdb,4PRD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2cik,6.294824,14.259146,precomputed,8,0.8,1.0,1.0,42,pdb,2CIK,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4l3c,6.1874146,4.9203563,precomputed,8,0.8,1.0,1.0,42,pdb,4L3C,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3kww,6.3417015,13.78364,precomputed,8,0.8,1.0,1.0,42,pdb,3KWW,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4k7f,5.6903815,3.2747316,precomputed,8,0.8,1.0,1.0,42,pdb,4K7F,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6d78,11.132725,0.59005857,precomputed,8,0.8,1.0,1.0,42,pdb,6D78,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2bvq,3.1509764,13.067962,precomputed,8,0.8,1.0,1.0,42,pdb,2BVQ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9bl9,3.0914948,6.907661,precomputed,8,0.8,1.0,1.0,42,pdb,9BL9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8tnj,5.009905,8.896062,precomputed,8,0.8,1.0,1.0,42,pdb,8TNJ,HLA-B_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-BL
+7t0l,8.454409,21.577023,precomputed,8,0.8,1.0,1.0,42,pdb,7T0L,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4jqx,0.27219084,11.943241,precomputed,8,0.8,1.0,1.0,42,pdb,4JQX,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3kpr,0.2300728,11.407405,precomputed,8,0.8,1.0,1.0,42,pdb,3KPR,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5mer,10.97431,1.3234471,precomputed,8,0.8,1.0,1.0,42,pdb,5MER,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7sqp,7.3226123,2.135503,precomputed,8,0.8,1.0,1.0,42,pdb,7SQP,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+7ssh,7.177112,2.4183297,precomputed,8,0.8,1.0,1.0,42,pdb,7SSH,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+2bss,8.814634,21.38462,precomputed,8,0.8,1.0,1.0,42,pdb,2BSS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9j4t,-0.5649604,14.651989,precomputed,8,0.8,1.0,1.0,42,pdb,9J4T,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9bl4,11.233152,9.455055,precomputed,8,0.8,1.0,1.0,42,pdb,9BL4,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3l3d,-0.5661613,11.777862,precomputed,8,0.8,1.0,1.0,42,pdb,3L3D,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3vfm,7.334404,12.1437435,precomputed,8,0.8,1.0,1.0,42,pdb,3VFM,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2nw3,6.479485,12.922678,precomputed,8,0.8,1.0,1.0,42,pdb,2NW3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vb3,4.1113696,16.216665,precomputed,8,0.8,1.0,1.0,42,pdb,6VB3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9c6x,-0.10448733,12.562062,precomputed,8,0.8,1.0,1.0,42,pdb,9C6X,HLA-B_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+3qdg,10.700543,1.1002789,precomputed,8,0.8,1.0,1.0,42,pdb,3QDG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5d2l,5.813859,2.4296331,precomputed,8,0.8,1.0,1.0,42,pdb,5D2L,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7x1b,2.9599483,10.684135,precomputed,8,0.8,1.0,1.0,42,pdb,7X1B,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9nmv,11.3867035,0.9947532,precomputed,8,0.8,1.0,1.0,42,pdb,9NMV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9nw6,10.578182,16.116304,precomputed,8,0.8,1.0,1.0,42,pdb,9NW6,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+3qeq,8.683646,2.6132686,precomputed,8,0.8,1.0,1.0,42,pdb,3QEQ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6pyw,8.762184,20.13503,precomputed,8,0.8,1.0,1.0,42,pdb,6PYW,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3dxa,0.13067207,10.394956,precomputed,8,0.8,1.0,1.0,42,pdb,3DXA,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2bst,8.406798,20.937008,precomputed,8,0.8,1.0,1.0,42,pdb,2BST,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5ib5,7.110263,20.479912,precomputed,8,0.8,1.0,1.0,42,pdb,5IB5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rj5,2.7136729,5.504117,precomputed,8,0.8,1.0,1.0,42,pdb,8RJ5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4qrt,1.8912052,20.043629,precomputed,8,0.8,1.0,1.0,42,pdb,4QRT,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9wbd,-0.17361237,14.458519,precomputed,8,0.8,1.0,1.0,42,pdb,9WBD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2p5w,9.87912,5.4316597,precomputed,8,0.8,1.0,1.0,42,pdb,2P5W,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8fjb,6.357637,2.3476527,precomputed,8,0.8,1.0,1.0,42,pdb,8FJB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8gvg,4.139612,3.9506776,precomputed,8,0.8,1.0,1.0,42,pdb,8GVG,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3o3d,6.8031616,4.1115003,precomputed,8,0.8,1.0,1.0,42,pdb,3O3D,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9wvf,2.7240295,2.2414055,precomputed,8,0.8,1.0,1.0,42,pdb,9WVF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9cwz,1.9828432,0.5185731,precomputed,8,0.8,1.0,1.0,42,pdb,9CWZ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7cir,8.674913,21.332977,precomputed,8,0.8,1.0,1.0,42,pdb,7CIR,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6eqb,10.4285,4.3869658,precomputed,8,0.8,1.0,1.0,42,pdb,6EQB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+4gkn,11.251977,1.7754034,precomputed,8,0.8,1.0,1.0,42,pdb,4GKN,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6y2b,7.373707,19.483723,precomputed,8,0.8,1.0,1.0,42,pdb,6Y2B,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9cx2,1.7793756,0.37987074,precomputed,8,0.8,1.0,1.0,42,pdb,9CX2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9nmx,11.631462,0.7166566,precomputed,8,0.8,1.0,1.0,42,pdb,9NMX,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3mv8,8.090834,14.6611185,precomputed,8,0.8,1.0,1.0,42,pdb,3MV8,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3wuw,11.508814,9.826105,precomputed,8,0.8,1.0,1.0,42,pdb,3WUW,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5b39,11.43984,10.176451,precomputed,8,0.8,1.0,1.0,42,pdb,5B39,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3upr,2.4812124,12.670007,precomputed,8,0.8,1.0,1.0,42,pdb,3UPR,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2c7u,6.1924777,5.08597,precomputed,8,0.8,1.0,1.0,42,pdb,2C7U,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1ktl,10.919184,15.127808,precomputed,8,0.8,1.0,1.0,42,pdb,1KTL,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+2x4u,4.8352933,5.3392277,precomputed,8,0.8,1.0,1.0,42,pdb,2X4U,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9nfc,3.2111166,2.2129066,precomputed,8,0.8,1.0,1.0,42,pdb,9NFC,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3skm,1.3370887,20.362652,precomputed,8,0.8,1.0,1.0,42,pdb,3SKM,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rcv,3.7328796,9.453752,precomputed,8,0.8,1.0,1.0,42,pdb,8RCV,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6y29,8.0774765,19.738327,precomputed,8,0.8,1.0,1.0,42,pdb,6Y29,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4eup,9.954613,3.9624414,precomputed,8,0.8,1.0,1.0,42,pdb,4EUP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3lv3,8.862462,21.472475,precomputed,8,0.8,1.0,1.0,42,pdb,3LV3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9d95,1.4334713,10.896232,precomputed,8,0.8,1.0,1.0,42,pdb,9D95,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7re7,8.80161,4.8306365,precomputed,8,0.8,1.0,1.0,42,pdb,7RE7,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+2axf,5.8517804,12.551922,precomputed,8,0.8,1.0,1.0,42,pdb,2AXF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bp7,8.170914,20.355427,precomputed,8,0.8,1.0,1.0,42,pdb,3BP7,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2vlr,10.103767,1.558681,precomputed,8,0.8,1.0,1.0,42,pdb,2VLR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3kpn,-0.72604275,11.080037,precomputed,8,0.8,1.0,1.0,42,pdb,3KPN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8vra,2.016953,3.0127742,precomputed,8,0.8,1.0,1.0,42,pdb,8VRA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1tmc,1.710838,3.1400838,precomputed,8,0.8,1.0,1.0,42,pdb,1TMC,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vqd,8.568733,20.774572,precomputed,8,0.8,1.0,1.0,42,pdb,6VQD,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1m05,1.2504274,21.096025,precomputed,8,0.8,1.0,1.0,42,pdb,1M05,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3qdj,11.1053915,0.98761594,precomputed,8,0.8,1.0,1.0,42,pdb,3QDJ,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5wmr,1.6350293,20.482494,precomputed,8,0.8,1.0,1.0,42,pdb,5WMR,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8k4v,2.8259091,1.9249623,precomputed,8,0.8,1.0,1.0,42,pdb,8K4V,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5deg,6.8405156,19.87152,precomputed,8,0.8,1.0,1.0,42,pdb,5DEG,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5ib1,7.026951,21.366425,precomputed,8,0.8,1.0,1.0,42,pdb,5IB1,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4g9d,8.709343,21.950035,precomputed,8,0.8,1.0,1.0,42,pdb,4G9D,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9pbh,8.232103,22.328465,precomputed,8,0.8,1.0,1.0,42,pdb,9PBH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1kpr,10.611583,15.36698,precomputed,8,0.8,1.0,1.0,42,pdb,1KPR,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+4g9f,9.115573,21.584518,precomputed,8,0.8,1.0,1.0,42,pdb,4G9F,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3bp4,7.934845,20.736141,precomputed,8,0.8,1.0,1.0,42,pdb,3BP4,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8hn4,5.105987,4.116379,precomputed,8,0.8,1.0,1.0,42,pdb,8HN4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7dyn,8.698864,21.22162,precomputed,8,0.8,1.0,1.0,42,pdb,7DYN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+3bo8,3.7680302,2.7580986,precomputed,8,0.8,1.0,1.0,42,pdb,3BO8,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6y28,7.6960144,19.334074,precomputed,8,0.8,1.0,1.0,42,pdb,6Y28,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6y27,7.7217207,19.907797,precomputed,8,0.8,1.0,1.0,42,pdb,6Y27,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9xmr,3.8368993,3.9865506,precomputed,8,0.8,1.0,1.0,42,pdb,9XMR,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8rro,3.5411701,2.3683333,precomputed,8,0.8,1.0,1.0,42,pdb,8RRO,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9fe1,6.655948,4.0198073,precomputed,8,0.8,1.0,1.0,42,pdb,9FE1,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7cis,8.739156,21.77245,precomputed,8,0.8,1.0,1.0,42,pdb,7CIS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9wve,2.7163017,1.9615358,precomputed,8,0.8,1.0,1.0,42,pdb,9WVE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9c6w,0.2495912,12.733512,precomputed,8,0.8,1.0,1.0,42,pdb,9C6W,HLA-B_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+1hsa,3.2937536,13.410905,precomputed,8,0.8,1.0,1.0,42,pdb,1HSA,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5d2n,6.4585347,2.9199173,precomputed,8,0.8,1.0,1.0,42,pdb,5D2N,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6ei2,6.5409746,0.7504884,precomputed,8,0.8,1.0,1.0,42,pdb,6EI2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8esb,6.6468525,1.8945208,precomputed,8,0.8,1.0,1.0,42,pdb,8ESB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4g8i,8.5759325,21.928135,precomputed,8,0.8,1.0,1.0,42,pdb,4G8I,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6vpz,8.501198,21.569916,precomputed,8,0.8,1.0,1.0,42,pdb,6VPZ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2a83,6.177155,20.577414,precomputed,8,0.8,1.0,1.0,42,pdb,2A83,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9wj6,3.3390198,11.485357,precomputed,8,0.8,1.0,1.0,42,pdb,9WJ6,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8t7r,4.268307,2.0473514,precomputed,8,0.8,1.0,1.0,42,pdb,8T7R,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1uxw,6.809403,20.620066,precomputed,8,0.8,1.0,1.0,42,pdb,1UXW,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8yiv,3.1429844,2.47767,precomputed,8,0.8,1.0,1.0,42,pdb,8YIV,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3czf,6.1229973,20.392933,precomputed,8,0.8,1.0,1.0,42,pdb,3CZF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5vge,4.566997,12.434889,precomputed,8,0.8,1.0,1.0,42,pdb,5VGE,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+5ib4,6.700726,20.902115,precomputed,8,0.8,1.0,1.0,42,pdb,5IB4,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9l48,4.805501,12.299222,precomputed,8,0.8,1.0,1.0,42,pdb,9L48,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2bsr,7.677218,20.268188,precomputed,8,0.8,1.0,1.0,42,pdb,2BSR,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8vr9,2.4449103,2.4642415,precomputed,8,0.8,1.0,1.0,42,pdb,8VR9,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9nds,7.5359898,2.6873372,precomputed,8,0.8,1.0,1.0,42,pdb,9NDS,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8t6m,5.7449336,3.2991543,precomputed,8,0.8,1.0,1.0,42,pdb,8T6M,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3b6s,7.9886093,20.178314,precomputed,8,0.8,1.0,1.0,42,pdb,3B6S,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+1of2,6.0623345,20.885376,precomputed,8,0.8,1.0,1.0,42,pdb,1OF2,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+7ciq,8.513225,20.990625,precomputed,8,0.8,1.0,1.0,42,pdb,7CIQ,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9nnf,8.084504,4.833215,precomputed,8,0.8,1.0,1.0,42,pdb,9NNF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1ogt,6.3229117,20.734913,precomputed,8,0.8,1.0,1.0,42,pdb,1OGT,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8v50,5.5493793,15.069433,precomputed,8,0.8,1.0,1.0,42,pdb,8V50,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6uon,3.581313,11.344126,precomputed,8,0.8,1.0,1.0,42,pdb,6UON,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8yj2,3.0543308,2.4474196,precomputed,8,0.8,1.0,1.0,42,pdb,8YJ2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5ib2,6.5417314,21.17649,precomputed,8,0.8,1.0,1.0,42,pdb,5IB2,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8tq5,1.1577448,11.090258,precomputed,8,0.8,1.0,1.0,42,pdb,8TQ5,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9yw4,5.29743,2.999478,precomputed,8,0.8,1.0,1.0,42,pdb,9YW4,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9zcl,1.7462935,0.7766428,precomputed,8,0.8,1.0,1.0,42,pdb,9ZCL,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9c6v,0.18017823,13.052252,precomputed,8,0.8,1.0,1.0,42,pdb,9C6V,HLA-B_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+7n2q,7.5966616,21.956877,precomputed,8,0.8,1.0,1.0,42,pdb,7N2Q,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+6y2a,7.555963,19.152122,precomputed,8,0.8,1.0,1.0,42,pdb,6Y2A,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8gvi,4.0619373,3.5836267,precomputed,8,0.8,1.0,1.0,42,pdb,8GVI,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+3cii,11.707239,15.464032,precomputed,8,0.8,1.0,1.0,42,pdb,3CII,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-bound-BL
+1jge,8.155435,21.09078,precomputed,8,0.8,1.0,1.0,42,pdb,1JGE,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+4u1k,-0.06516643,15.774612,precomputed,8,0.8,1.0,1.0,42,pdb,4U1K,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6apn,6.634937,2.4886649,precomputed,8,0.8,1.0,1.0,42,pdb,6APN,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-L
+9k2t,4.8745866,11.467106,precomputed,8,0.8,1.0,1.0,42,pdb,9K2T,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9d97,11.065412,9.933825,precomputed,8,0.8,1.0,1.0,42,pdb,9D97,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7qpd,8.068719,3.383887,precomputed,8,0.8,1.0,1.0,42,pdb,7QPD,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-B
+9qqf,8.04281,0.07808346,precomputed,8,0.8,1.0,1.0,42,pdb,9QQF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9d73,1.2717166,11.726229,precomputed,8,0.8,1.0,1.0,42,pdb,9D73,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1uxs,6.2313046,20.766024,precomputed,8,0.8,1.0,1.0,42,pdb,1UXS,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9j4s,-0.34234217,14.893706,precomputed,8,0.8,1.0,1.0,42,pdb,9J4S,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9l4i,4.0382047,11.638582,precomputed,8,0.8,1.0,1.0,42,pdb,9L4I,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9ytf,4.9539332,1.5701452,precomputed,8,0.8,1.0,1.0,42,pdb,9YTF,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9l4g,3.26304,11.437211,precomputed,8,0.8,1.0,1.0,42,pdb,9L4G,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9l4a,5.5798197,12.523537,precomputed,8,0.8,1.0,1.0,42,pdb,9L4A,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9d96,10.768499,9.780679,precomputed,8,0.8,1.0,1.0,42,pdb,9D96,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9d74,1.6102928,11.446886,precomputed,8,0.8,1.0,1.0,42,pdb,9D74,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+7duu,4.4919605,11.8048725,precomputed,8,0.8,1.0,1.0,42,pdb,7DUU,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9hlj,4.705283,13.562886,precomputed,8,0.8,1.0,1.0,42,pdb,9HLJ,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8tmu,0.98165256,16.847479,precomputed,8,0.8,1.0,1.0,42,pdb,8TMU,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9l4h,4.0250716,11.875299,precomputed,8,0.8,1.0,1.0,42,pdb,9L4H,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1efx,3.704072,13.582899,precomputed,8,0.8,1.0,1.0,42,pdb,1EFX,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5ib3,6.469769,21.03824,precomputed,8,0.8,1.0,1.0,42,pdb,5IB3,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9f13,3.710243,12.178069,precomputed,8,0.8,1.0,1.0,42,pdb,9F13,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9l49,4.5238724,11.723565,precomputed,8,0.8,1.0,1.0,42,pdb,9L49,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8esa,6.542116,1.8911829,precomputed,8,0.8,1.0,1.0,42,pdb,8ESA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+2hla,4.8374925,0.96153283,precomputed,8,0.8,1.0,1.0,42,pdb,2HLA,HLA-A,HLA Class Ia,Classical MHC-I,MHC-unbound
+8vrb,2.2210712,2.354103,precomputed,8,0.8,1.0,1.0,42,pdb,8VRB,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1im9,0.89234155,15.341205,precomputed,8,0.8,1.0,1.0,42,pdb,1IM9,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9l47,5.18137,12.18335,precomputed,8,0.8,1.0,1.0,42,pdb,9L47,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9mef,2.135198,18.302292,precomputed,8,0.8,1.0,1.0,42,pdb,9MEF,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9nyn,2.0557497,19.787054,precomputed,8,0.8,1.0,1.0,42,pdb,9NYN,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9k2s,5.423902,11.681196,precomputed,8,0.8,1.0,1.0,42,pdb,9K2S,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+1qqd,3.5849183,11.960204,precomputed,8,0.8,1.0,1.0,42,pdb,1QQD,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9qqe,6.5726085,6.0780654,precomputed,8,0.8,1.0,1.0,42,pdb,9QQE,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9meg,1.9392256,19.002087,precomputed,8,0.8,1.0,1.0,42,pdb,9MEG,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9rxm,3.21452,4.6133957,precomputed,8,0.8,1.0,1.0,42,pdb,9RXM,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9k2u,5.2266555,11.7189,precomputed,8,0.8,1.0,1.0,42,pdb,9K2U,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9k2r,4.344678,12.398069,precomputed,8,0.8,1.0,1.0,42,pdb,9K2R,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5e6i,8.6277685,2.457436,precomputed,8,0.8,1.0,1.0,42,pdb,5E6I,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9rwi,5.430255,9.700417,precomputed,8,0.8,1.0,1.0,42,pdb,9RWI,HLA-G,HLA Class Ib,Non-classical MHC-I,MHC-bound-L
+9rup,5.8423195,3.228028,precomputed,8,0.8,1.0,1.0,42,pdb,9RUP,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9ru5,5.364208,5.20085,precomputed,8,0.8,1.0,1.0,42,pdb,9RU5,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9nkh,1.732362,18.970236,precomputed,8,0.8,1.0,1.0,42,pdb,9NKH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+6pui,13.815887,13.534429,precomputed,8,0.8,1.0,1.0,42,pdb,6PUI,MR1,MR1,MHC-I like,MHC-bound-BL
+9c3e,6.615312,2.6293757,precomputed,8,0.8,1.0,1.0,42,pdb,9C3E,HLA-A_SC,HLA Class Ia SC,Classical MHC-I SC,MHC-bound-BL
+6xqp,16.958868,14.481886,precomputed,8,0.8,1.0,1.0,42,pdb,6XQP,MR1,MR1,MHC-I like,MHC-bound-BL
+7zt8,16.176397,17.171457,precomputed,8,0.8,1.0,1.0,42,pdb,7ZT8,MR1,MR1,MHC-I like,MHC-bound-BL
+5u1r,18.125702,12.672344,precomputed,8,0.8,1.0,1.0,42,pdb,5U1R,MR1,MR1,MHC-I like,MHC-bound-BL
+9ek6,18.511442,12.727457,precomputed,8,0.8,1.0,1.0,42,pdb,9EK6,MR1,MR1,MHC-I like,MHC-bound-BL
+9btx,18.143793,12.926289,precomputed,8,0.8,1.0,1.0,42,pdb,9BTX,MR1,MR1,MHC-I like,MHC-bound-BL
+5u72,17.80343,13.0708,precomputed,8,0.8,1.0,1.0,42,pdb,5U72,MR1,MR1,MHC-I like,MHC-bound-B
+5u16,18.63222,12.665257,precomputed,8,0.8,1.0,1.0,42,pdb,5U16,MR1,MR1,MHC-I like,MHC-bound-BL
+4l4v,16.03347,17.501122,precomputed,8,0.8,1.0,1.0,42,pdb,4L4V,MR1,MR1,MHC-I like,MHC-bound-BL
+5u6q,18.75852,12.790272,precomputed,8,0.8,1.0,1.0,42,pdb,5U6Q,MR1,MR1,MHC-I like,MHC-bound-BL
+6pul,13.21295,13.607588,precomputed,8,0.8,1.0,1.0,42,pdb,6PUL,MR1,MR1,MHC-I like,MHC-bound-BL
+6pum,18.63644,13.40779,precomputed,8,0.8,1.0,1.0,42,pdb,6PUM,MR1,MR1,MHC-I like,MHC-bound-BL
+6puj,18.674124,13.119098,precomputed,8,0.8,1.0,1.0,42,pdb,6PUJ,MR1,MR1,MHC-I like,MHC-bound-BL
+6pud,13.654856,13.978107,precomputed,8,0.8,1.0,1.0,42,pdb,6PUD,MR1,MR1,MHC-I like,MHC-bound-BL
+5d7i,17.650597,14.513418,precomputed,8,0.8,1.0,1.0,42,pdb,5D7I,MR1,MR1,MHC-I like,MHC-bound-BL
+4pjf,17.663076,14.903659,precomputed,8,0.8,1.0,1.0,42,pdb,4PJF,MR1,MR1,MHC-I like,MHC-bound-BL
+9o08,14.175216,13.800716,precomputed,8,0.8,1.0,1.0,42,pdb,9O08,MR1,MR1,MHC-I like,MHC-bound-BL
+9c42,14.4071,13.433199,precomputed,8,0.8,1.0,1.0,42,pdb,9C42,MR1,MR1,MHC-I like,MHC-bound-BL
+6puf,18.40477,13.285977,precomputed,8,0.8,1.0,1.0,42,pdb,6PUF,MR1,MR1,MHC-I like,MHC-bound-BL
+6puc,13.270823,13.603725,precomputed,8,0.8,1.0,1.0,42,pdb,6PUC,MR1,MR1,MHC-I like,MHC-bound-BL
+6w9u,14.036852,13.542156,precomputed,8,0.8,1.0,1.0,42,pdb,6W9U,MR1,MR1,MHC-I like,MHC-bound-BL
+6puh,13.523383,13.595056,precomputed,8,0.8,1.0,1.0,42,pdb,6PUH,MR1,MR1,MHC-I like,MHC-bound-BL
+8y6x,15.450153,16.541712,precomputed,8,0.8,1.0,1.0,42,pdb,8Y6X,MR1,MR1,MHC-I like,MHC-bound-BL
+4pji,17.313461,14.637911,precomputed,8,0.8,1.0,1.0,42,pdb,4PJI,MR1,MR1,MHC-I like,MHC-bound-BL
+9o05,13.85067,13.817043,precomputed,8,0.8,1.0,1.0,42,pdb,9O05,MR1,MR1,MHC-I like,MHC-bound-BL
+9o06,16.843718,14.480395,precomputed,8,0.8,1.0,1.0,42,pdb,9O06,MR1,MR1,MHC-I like,MHC-bound-BL
+9cgr,14.417165,14.1792345,precomputed,8,0.8,1.0,1.0,42,pdb,9CGR,MR1,MR1,MHC-I like,MHC-bound-BL
+6pvd,18.47838,12.884312,precomputed,8,0.8,1.0,1.0,42,pdb,6PVD,MR1,MR1,MHC-I like,MHC-bound-BL
+6pvc,13.939469,13.546602,precomputed,8,0.8,1.0,1.0,42,pdb,6PVC,MR1,MR1,MHC-I like,MHC-bound-BL
+6pug,14.175565,13.656391,precomputed,8,0.8,1.0,1.0,42,pdb,6PUG,MR1,MR1,MHC-I like,MHC-bound-BL
+9o07,16.306276,17.406387,precomputed,8,0.8,1.0,1.0,42,pdb,9O07,MR1,MR1,MHC-I like,MHC-bound-BL
+7zt3,16.020063,17.591816,precomputed,8,0.8,1.0,1.0,42,pdb,7ZT3,MR1,MR1,MHC-I like,MHC-bound-B
+4nqe,15.877608,16.448067,precomputed,8,0.8,1.0,1.0,42,pdb,4NQE,MR1,MR1,MHC-I like,MHC-bound-BL
+5u2v,15.833884,17.239042,precomputed,8,0.8,1.0,1.0,42,pdb,5U2V,MR1,MR1,MHC-I like,MHC-bound-BL
+4pj5,17.757767,14.911991,precomputed,8,0.8,1.0,1.0,42,pdb,4PJ5,MR1,MR1,MHC-I like,MHC-bound-BL
+9bty,14.332688,13.936123,precomputed,8,0.8,1.0,1.0,42,pdb,9BTY,MR1,MR1,MHC-I like,MHC-bound-BL
+4pj9,16.125685,16.410845,precomputed,8,0.8,1.0,1.0,42,pdb,4PJ9,MR1,MR1,MHC-I like,MHC-bound-BL
+9btz,16.785387,13.540671,precomputed,8,0.8,1.0,1.0,42,pdb,9BTZ,MR1,MR1,MHC-I like,MHC-bound-BL
+6pue,13.325098,13.884805,precomputed,8,0.8,1.0,1.0,42,pdb,6PUE,MR1,MR1,MHC-I like,MHC-bound-BL
+9c9d,15.735535,16.675238,precomputed,8,0.8,1.0,1.0,42,pdb,9C9D,MR1,MR1,MHC-I like,MHC-bound-BL
+5u17,16.0146,17.537735,precomputed,8,0.8,1.0,1.0,42,pdb,5U17,MR1,MR1,MHC-I like,MHC-bound-BL
+9y0w,15.668962,16.43383,precomputed,8,0.8,1.0,1.0,42,pdb,9Y0W,MR1,MR1,MHC-I like,MHC-bound-BL
+5d7j,18.131426,13.638392,precomputed,8,0.8,1.0,1.0,42,pdb,5D7J,MR1,MR1,MHC-I like,MHC-bound-BL
+4pje,17.56748,14.391771,precomputed,8,0.8,1.0,1.0,42,pdb,4PJE,MR1,MR1,MHC-I like,MHC-bound-BL
+9y0u,16.219376,14.459469,precomputed,8,0.8,1.0,1.0,42,pdb,9Y0U,MR1,MR1,MHC-I like,MHC-bound-BL
+4pjc,16.358995,14.165682,precomputed,8,0.8,1.0,1.0,42,pdb,4PJC,MR1,MR1,MHC-I like,MHC-bound-BL
+4pjh,17.247347,14.70051,precomputed,8,0.8,1.0,1.0,42,pdb,4PJH,MR1,MR1,MHC-I like,MHC-bound-BL
+6w9v,13.745641,13.766537,precomputed,8,0.8,1.0,1.0,42,pdb,6W9V,MR1,MR1,MHC-I like,MHC-bound-B
+7ufj,16.377016,14.299095,precomputed,8,0.8,1.0,1.0,42,pdb,7UFJ,MR1,MR1,MHC-I like,MHC-bound-BL
+6puk,18.775478,13.22236,precomputed,8,0.8,1.0,1.0,42,pdb,6PUK,MR1,MR1,MHC-I like,MHC-bound-BL
+9bu0,18.314484,12.524262,precomputed,8,0.8,1.0,1.0,42,pdb,9BU0,MR1,MR1,MHC-I like,MHC-bound-BL
+9ms0,15.915478,15.120632,precomputed,8,0.8,1.0,1.0,42,pdb,9MS0,MR1,MR1,MHC-I like,MHC-bound-BL
+9y0v,16.513168,14.49911,precomputed,8,0.8,1.0,1.0,42,pdb,9Y0V,MR1,MR1,MHC-I like,MHC-bound-B
+7zt2,16.087698,17.692749,precomputed,8,0.8,1.0,1.0,42,pdb,7ZT2,MR1,MR1,MHC-I like,MHC-bound-BL
+4pjg,17.1916,14.542247,precomputed,8,0.8,1.0,1.0,42,pdb,4PJG,MR1,MR1,MHC-I like,MHC-bound-BL
+9z4r,18.88448,13.180714,precomputed,8,0.8,1.0,1.0,42,pdb,9Z4R,MR1,MR1,MHC-I like,MHC-bound-BL
+4pjx,16.666582,14.672179,precomputed,8,0.8,1.0,1.0,42,pdb,4PJX,MR1,MR1,MHC-I like,MHC-bound-BL
+4pj7,16.211876,14.209269,precomputed,8,0.8,1.0,1.0,42,pdb,4PJ7,MR1,MR1,MHC-I like,MHC-bound-BL
+7zt7,15.992405,13.73748,precomputed,8,0.8,1.0,1.0,42,pdb,7ZT7,MR1,MR1,MHC-I like,MHC-bound-BL
+9ek7,17.966076,12.877461,precomputed,8,0.8,1.0,1.0,42,pdb,9EK7,MR1,MR1,MHC-I like,MHC-bound-BL
+4pja,16.419064,14.191638,precomputed,8,0.8,1.0,1.0,42,pdb,4PJA,MR1,MR1,MHC-I like,MHC-bound-BL
+9hi7,16.236847,15.169351,precomputed,8,0.8,1.0,1.0,42,pdb,9HI7,MR1,MR1,MHC-I like,MHC-bound-B
+4lcw,16.402779,14.257214,precomputed,8,0.8,1.0,1.0,42,pdb,4LCW,MR1,MR1,MHC-I like,MHC-bound-BL
+7zt5,16.020393,13.926946,precomputed,8,0.8,1.0,1.0,42,pdb,7ZT5,MR1,MR1,MHC-I like,MHC-bound-BL
+4pjd,15.595209,16.675741,precomputed,8,0.8,1.0,1.0,42,pdb,4PJD,MR1,MR1,MHC-I like,MHC-bound-BL
+7zt4,15.853577,13.859079,precomputed,8,0.8,1.0,1.0,42,pdb,7ZT4,MR1,MR1,MHC-I like,MHC-bound-BL
+8bp6,16.261213,15.804669,precomputed,8,0.8,1.0,1.0,42,pdb,8BP6,MR1_SC,MR1 SC,MHC-I like SC,MHC-bound-L
+9bys,16.049397,16.164864,precomputed,8,0.8,1.0,1.0,42,pdb,9BYS,MR1,MR1,MHC-I like,MHC-bound-BL
+7lli,15.6612015,16.121334,precomputed,8,0.8,1.0,1.0,42,pdb,7LLI,MR1,MR1,MHC-I like,MHC-bound-BL
+6mwr,15.600156,16.070446,precomputed,8,0.8,1.0,1.0,42,pdb,6MWR,MR1,MR1,MHC-I like,MHC-bound-L
+4l4t,15.549574,16.990726,precomputed,8,0.8,1.0,1.0,42,pdb,4L4T,MR1,MR1,MHC-I like,MHC-bound-BL
+1t7y,14.487977,10.748293,precomputed,8,0.8,1.0,1.0,42,pdb,1T7Y,ZAG,ZAG,MHC-I like,MHC-unbound
+7umg,17.02825,14.03128,precomputed,8,0.8,1.0,1.0,42,pdb,7UMG,MR1,MR1,MHC-I like,MHC-bound-L
+1t7z,14.67389,10.573925,precomputed,8,0.8,1.0,1.0,42,pdb,1T7Z,ZAG,ZAG,MHC-I like,MHC-unbound
+7zt9,15.905569,16.95823,precomputed,8,0.8,1.0,1.0,42,pdb,7ZT9,MR1,MR1,MHC-I like,MHC-bound-BL
+1t80,14.461822,10.343821,precomputed,8,0.8,1.0,1.0,42,pdb,1T80,ZAG,ZAG,MHC-I like,MHC-unbound
+4gup,15.832137,15.689999,precomputed,8,0.8,1.0,1.0,42,pdb,4GUP,MR1,MR1,MHC-I like,MHC-bound-L
+1de4,1.267679,6.691478,precomputed,8,0.8,1.0,1.0,42,pdb,1DE4,HFE,HFE,MHC-I like,MHC-bound-B
+4pjb,15.999052,16.097044,precomputed,8,0.8,1.0,1.0,42,pdb,4PJB,MR1,MR1,MHC-I like,MHC-bound-BL
+7llj,16.014511,15.872224,precomputed,8,0.8,1.0,1.0,42,pdb,7LLJ,MR1,MR1,MHC-I like,MHC-bound-BL
+1t7v,14.551106,10.390236,precomputed,8,0.8,1.0,1.0,42,pdb,1T7V,ZAG,ZAG,MHC-I like,MHC-bound-L
+1a6z,1.5631539,6.369387,precomputed,8,0.8,1.0,1.0,42,pdb,1A6Z,HFE,HFE,MHC-I like,MHC-unbound
+6nha,-12.269932,0.11313873,precomputed,8,0.8,1.0,1.0,42,pdb,6NHA,FcRn,FcRn,MHC-I like,MHC-unbound
+1t7x,14.232212,10.28294,precomputed,8,0.8,1.0,1.0,42,pdb,1T7X,ZAG,ZAG,MHC-I like,MHC-unbound
+1zag,14.3785,10.7076,precomputed,8,0.8,1.0,1.0,42,pdb,1ZAG,ZAG,ZAG,MHC-I like,MHC-unbound
+6r2u,14.077102,10.285189,precomputed,8,0.8,1.0,1.0,42,pdb,6R2U,ZAG,ZAG,MHC-I like,MHC-unbound
+1t7w,14.625538,10.703958,precomputed,8,0.8,1.0,1.0,42,pdb,1T7W,ZAG,ZAG,MHC-I like,MHC-unbound
+13br,14.179603,10.518714,precomputed,8,0.8,1.0,1.0,42,pdb,13BR,ZAG,ZAG,MHC-I like,MHC-bound-B
+6c98,-12.663323,-0.44468126,precomputed,8,0.8,1.0,1.0,42,pdb,6C98,FcRn,FcRn,MHC-I like,MHC-unbound
+9wyd,-13.182238,-1.2069994,precomputed,8,0.8,1.0,1.0,42,pdb,9WYD,FcRn,FcRn,MHC-I like,MHC-bound-B
+7q15,-13.197257,-0.2642279,precomputed,8,0.8,1.0,1.0,42,pdb,7Q15,FcRn,FcRn,MHC-I like,MHC-bound-B
+6wol,-12.923002,-0.15267478,precomputed,8,0.8,1.0,1.0,42,pdb,6WOL,FcRn,FcRn,MHC-I like,MHC-bound-B
+6wna,-13.2331085,-0.33415967,precomputed,8,0.8,1.0,1.0,42,pdb,6WNA,FcRn,FcRn,MHC-I like,MHC-bound-B
+9oc7,-12.866216,-1.2799377,precomputed,8,0.8,1.0,1.0,42,pdb,9OC7,FcRn,FcRn,MHC-I like,MHC-bound-B
+6c97,-12.774845,-0.8930077,precomputed,8,0.8,1.0,1.0,42,pdb,6C97,FcRn,FcRn,MHC-I like,MHC-unbound
+9dbt,-12.255791,-0.54522526,precomputed,8,0.8,1.0,1.0,42,pdb,9DBT,FcRn,FcRn,MHC-I like,MHC-bound-B
+2wy3,20.838768,-2.5978713,precomputed,8,0.8,1.0,1.0,42,pdb,2WY3,MICB,MIC,MHC-I like,MHC-bound-B
+9nav,-12.912379,-0.8397177,precomputed,8,0.8,1.0,1.0,42,pdb,9NAV,FcRn,FcRn,MHC-I like,MHC-bound-B
+4n0u,-13.203146,-0.6036319,precomputed,8,0.8,1.0,1.0,42,pdb,4N0U,FcRn,FcRn,MHC-I like,MHC-bound-B
+9oc6,-12.253186,-0.2795406,precomputed,8,0.8,1.0,1.0,42,pdb,9OC6,FcRn,FcRn,MHC-I like,MHC-unbound
+6c99,-12.7037525,-1.0044719,precomputed,8,0.8,1.0,1.0,42,pdb,6C99,FcRn,FcRn,MHC-I like,MHC-unbound
+6ilm,-12.66505,0.18798685,precomputed,8,0.8,1.0,1.0,42,pdb,6ILM,FcRn,FcRn,MHC-I like,MHC-bound-B
+6qio,-13.680656,-0.5647995,precomputed,8,0.8,1.0,1.0,42,pdb,6QIO,FcRn,FcRn,MHC-I like,MHC-bound-B
+4n0f,-13.315666,-0.84178984,precomputed,8,0.8,1.0,1.0,42,pdb,4N0F,FcRn,FcRn,MHC-I like,MHC-bound-B
+9mi6,-12.581323,-0.9929509,precomputed,8,0.8,1.0,1.0,42,pdb,9MI6,FcRn,FcRn,MHC-I like,MHC-bound-B
+6fgb,-13.431594,-0.47747502,precomputed,8,0.8,1.0,1.0,42,pdb,6FGB,FcRn,FcRn,MHC-I like,MHC-bound-B
+1je6,20.404081,-2.1633065,precomputed,8,0.8,1.0,1.0,42,pdb,1JE6,MICB,MIC,MHC-I like,MHC-unbound
+6qip,-13.734638,-0.52324414,precomputed,8,0.8,1.0,1.0,42,pdb,6QIP,FcRn,FcRn,MHC-I like,MHC-bound-B
+6v7y,-9.021391,-0.50777525,precomputed,8,0.8,1.0,1.0,42,pdb,6V7Y,CD1d,CD1,MHC-I like,MHC-bound-BL
+8tm0,20.700335,-2.4589734,precomputed,8,0.8,1.0,1.0,42,pdb,8TM0,MICA,MIC,MHC-I like,MHC-bound-B
+6la6,-12.543488,0.22694136,precomputed,8,0.8,1.0,1.0,42,pdb,6LA6,FcRn,FcRn,MHC-I like,MHC-bound-B
+8tm2,20.755564,-2.5127969,precomputed,8,0.8,1.0,1.0,42,pdb,8TM2,MICA,MIC,MHC-I like,MHC-bound-B
+5bxf,-12.6924305,-0.5605106,precomputed,8,0.8,1.0,1.0,42,pdb,5BXF,FcRn,FcRn,MHC-I like,MHC-unbound
+4wo4,-9.84024,-1.0499957,precomputed,8,0.8,1.0,1.0,42,pdb,4WO4,CD1d,CD1,MHC-I like,MHC-bound-BL
+4k71,-12.53384,-1.0350329,precomputed,8,0.8,1.0,1.0,42,pdb,4K71,FcRn,FcRn,MHC-I like,MHC-bound-B
+5whk,-12.2778845,-0.34344497,precomputed,8,0.8,1.0,1.0,42,pdb,5WHK,FcRn,FcRn,MHC-I like,MHC-bound-B
+8tlz,20.43995,-2.198541,precomputed,8,0.8,1.0,1.0,42,pdb,8TLZ,MICA,MIC,MHC-I like,MHC-unbound
+3sdx,-8.7833605,-0.8307612,precomputed,8,0.8,1.0,1.0,42,pdb,3SDX,CD1d,CD1,MHC-I like,MHC-bound-BL
+1onq,-7.649003,0.8004985,precomputed,8,0.8,1.0,1.0,42,pdb,1ONQ,CD1a,CD1,MHC-I like,MHC-bound-L
+7mx4,-7.474793,-5.9342384,precomputed,8,0.8,1.0,1.0,42,pdb,7MX4,CD1c_chimera,CD chimera,MHC-I like chimera,MHC-bound-L
+4s0u,-4.5590563,9.38761,precomputed,8,0.8,1.0,1.0,42,pdb,4S0U,ULBP,ULBP,MHC-I like,MHC-bound-B
+1exu,-12.047801,-0.6258509,precomputed,8,0.8,1.0,1.0,42,pdb,1EXU,FcRn,FcRn,MHC-I like,MHC-unbound
+6la7,-12.663171,0.43585128,precomputed,8,0.8,1.0,1.0,42,pdb,6LA7,FcRn,FcRn,MHC-I like,MHC-bound-B
+1kcg,-4.442215,8.900857,precomputed,8,0.8,1.0,1.0,42,pdb,1KCG,ULBP,ULBP,MHC-I like,MHC-bound-B
+8sos,-8.86142,-1.4297668,precomputed,8,0.8,1.0,1.0,42,pdb,8SOS,CD1d,CD1,MHC-I like,MHC-bound-BL
+7mxf,-7.6064034,-5.732791,precomputed,8,0.8,1.0,1.0,42,pdb,7MXF,CD1c_chimera,CD chimera,MHC-I like chimera,MHC-bound-L
+3u0p,-8.739009,-0.96312934,precomputed,8,0.8,1.0,1.0,42,pdb,3U0P,CD1d,CD1,MHC-I like,MHC-bound-L
+7c9v,-12.724451,0.49565014,precomputed,8,0.8,1.0,1.0,42,pdb,7C9V,FcRn,FcRn,MHC-I like,MHC-bound-B
+9rse,-9.736312,-1.1450267,precomputed,8,0.8,1.0,1.0,42,pdb,9RSE,CD1d,CD1,MHC-I like,MHC-bound-L
+4ww2,-9.802497,-0.8208087,precomputed,8,0.8,1.0,1.0,42,pdb,4WW2,CD1d,CD1,MHC-I like,MHC-bound-BL
+1xz0,-7.570848,1.0703646,precomputed,8,0.8,1.0,1.0,42,pdb,1XZ0,CD1a,CD1,MHC-I like,MHC-bound-L
+3huj,-9.488585,-1.2559283,precomputed,8,0.8,1.0,1.0,42,pdb,3HUJ,CD1d,CD1,MHC-I like,MHC-bound-BL
+9tjx,-0.2887737,-14.630825,precomputed,8,0.8,1.0,1.0,42,pdb,9TJX,EPCR,EPCR,MHC-I like,MHC-bound-BL
+6v7z,-8.628022,-0.89564,precomputed,8,0.8,1.0,1.0,42,pdb,6V7Z,CD1d,CD1,MHC-I like,MHC-bound-BL
+4lhu,-9.284187,-0.6540708,precomputed,8,0.8,1.0,1.0,42,pdb,4LHU,CD1d,CD1,MHC-I like,MHC-bound-BL
+8sgm,-8.978658,-0.32872722,precomputed,8,0.8,1.0,1.0,42,pdb,8SGM,CD1d,CD1,MHC-I like,MHC-bound-BL
+6sny,-0.069650054,-14.514059,precomputed,8,0.8,1.0,1.0,42,pdb,6SNY,EPCR,EPCR,MHC-I like,MHC-bound-BL
+8dv3,-10.589445,1.8052297,precomputed,8,0.8,1.0,1.0,42,pdb,8DV3,CD1b,CD1,MHC-I like,MHC-bound-BL
+9oi0,-10.70684,1.6337038,precomputed,8,0.8,1.0,1.0,42,pdb,9OI0,CD1b,CD1,MHC-I like,MHC-bound-L
+3d2u,-0.1067892,15.336693,precomputed,8,0.8,1.0,1.0,42,pdb,3D2U,UL18,UL18,MHC mimetics,MHC-bound-L
+3vwk,-9.120635,-0.3014459,precomputed,8,0.8,1.0,1.0,42,pdb,3VWK,CD1d,CD1,MHC-I like,MHC-bound-BL
+7ryn,-7.122944,0.6863504,precomputed,8,0.8,1.0,1.0,42,pdb,7RYN,CD1a,CD1,MHC-I like,MHC-bound-L
+8gle,-10.355188,1.7251949,precomputed,8,0.8,1.0,1.0,42,pdb,8GLE,CD1b,CD1,MHC-I like,MHC-bound-L
+7ryo,-7.481018,0.92147917,precomputed,8,0.8,1.0,1.0,42,pdb,7RYO,CD1a,CD1,MHC-I like,MHC-bound-BL
+3tzv,-9.239122,-0.15383182,precomputed,8,0.8,1.0,1.0,42,pdb,3TZV,CD1d,CD1,MHC-I like,MHC-bound-BL
+7mxh,-7.42568,-5.6761966,precomputed,8,0.8,1.0,1.0,42,pdb,7MXH,CD1c_chimera,CD chimera,MHC-I like chimera,MHC-bound-L
+1l8j,-0.7538437,-14.119307,precomputed,8,0.8,1.0,1.0,42,pdb,1L8J,EPCR,EPCR,MHC-I like,MHC-bound-L
+7fi9,20.316366,-2.0754497,precomputed,8,0.8,1.0,1.0,42,pdb,7FI9,MICA,MIC,MHC-I like,MHC-bound-B
+5l2j,-10.756383,1.2247314,precomputed,8,0.8,1.0,1.0,42,pdb,5L2J,CD1b,CD1,MHC-I like,MHC-bound-L
+4en3,-8.790739,-0.4177375,precomputed,8,0.8,1.0,1.0,42,pdb,4EN3,CD1d,CD1,MHC-I like,MHC-bound-BL
+7fi6,20.670689,-2.4293504,precomputed,8,0.8,1.0,1.0,42,pdb,7FI6,MICA,MIC,MHC-I like,MHC-bound-B
+8glf,-10.573007,1.394069,precomputed,8,0.8,1.0,1.0,42,pdb,8GLF,CD1b,CD1,MHC-I like,MHC-bound-L
+4mng,-8.972489,-1.0576438,precomputed,8,0.8,1.0,1.0,42,pdb,4MNG,CD1d_chimera,CD chimera,MHC-I like chimera,MHC-bound-BL
+8glh,-11.109925,1.8424757,precomputed,8,0.8,1.0,1.0,42,pdb,8GLH,CD1b,CD1,MHC-I like,MHC-bound-L
+1hyr,20.367352,-2.1255407,precomputed,8,0.8,1.0,1.0,42,pdb,1HYR,MICA,MIC,MHC-I like,MHC-bound-B
+7kp1,-6.607036,1.9121891,precomputed,8,0.8,1.0,1.0,42,pdb,7KP1,CD1a,CD1,MHC-I like,MHC-bound-L
+7kp0,-6.9757447,1.6789293,precomputed,8,0.8,1.0,1.0,42,pdb,7KP0,CD1a,CD1,MHC-I like,MHC-bound-L
+7fi5,20.301605,-2.0604682,precomputed,8,0.8,1.0,1.0,42,pdb,7FI5,MICA,MIC,MHC-I like,MHC-bound-B
+7oks,0.058250286,-14.375191,precomputed,8,0.8,1.0,1.0,42,pdb,7OKS,EPCR,EPCR,MHC-I like,MHC-bound-L
+5wl1,-10.210988,1.8892137,precomputed,8,0.8,1.0,1.0,42,pdb,5WL1,CD1b,CD1,MHC-I like,MHC-bound-L
+8sgb,-8.67134,-0.58785015,precomputed,8,0.8,1.0,1.0,42,pdb,8SGB,CD1d,CD1,MHC-I like,MHC-bound-BL
+6nux,-6.5393963,1.8863314,precomputed,8,0.8,1.0,1.0,42,pdb,6NUX,CD1a,CD1,MHC-I like,MHC-bound-L
+1gzp,-9.796108,1.9557956,precomputed,8,0.8,1.0,1.0,42,pdb,1GZP,CD1b,CD1,MHC-I like,MHC-bound-L
+7oku,-0.9269996,-14.40847,precomputed,8,0.8,1.0,1.0,42,pdb,7OKU,EPCR,EPCR,MHC-I like,MHC-bound-L
+8rwb,-4.2029166,9.068821,precomputed,8,0.8,1.0,1.0,42,pdb,8RWB,ULBP,ULBP,MHC-I like,MHC-bound-B
+7rym,-7.2538114,0.99199975,precomputed,8,0.8,1.0,1.0,42,pdb,7RYM,CD1a,CD1,MHC-I like,MHC-bound-B
+4x6d,-7.5730305,1.181874,precomputed,8,0.8,1.0,1.0,42,pdb,4X6D,CD1a,CD1,MHC-I like,MHC-bound-BL
+3t8x,-10.703834,2.0236933,precomputed,8,0.8,1.0,1.0,42,pdb,3T8X,CD1b,CD1,MHC-I like,MHC-bound-L
+4v3e,-0.55553204,-14.439726,precomputed,8,0.8,1.0,1.0,42,pdb,4V3E,EPCR,EPCR,MHC-I like,MHC-bound-BL
+6c09,-7.472051,-4.9659896,precomputed,8,0.8,1.0,1.0,42,pdb,6C09,CD1c,CD1,MHC-I like,MHC-bound-BL
+8gli,-10.740958,1.2289343,precomputed,8,0.8,1.0,1.0,42,pdb,8GLI,CD1b,CD1,MHC-I like,MHC-bound-L
+3ov6,-6.7345614,-5.3849125,precomputed,8,0.8,1.0,1.0,42,pdb,3OV6,CD1c_SC,CD SC,MHC-I like SC,MHC-bound-L
+6d64,-10.269486,2.0916433,precomputed,8,0.8,1.0,1.0,42,pdb,6D64,CD1b,CD1,MHC-I like,MHC-bound-L
+5c9j,-7.414397,-5.32123,precomputed,8,0.8,1.0,1.0,42,pdb,5C9J,CD1c_chimera,CD chimera,MHC-I like chimera,MHC-bound-L
+7fi7,20.185333,-1.9442577,precomputed,8,0.8,1.0,1.0,42,pdb,7FI7,MICA,MIC,MHC-I like,MHC-bound-B
+7sh4,-6.897857,1.8982335,precomputed,8,0.8,1.0,1.0,42,pdb,7SH4,CD1a,CD1,MHC-I like,MHC-bound-L
+4v3d,-0.40908644,-14.320809,precomputed,8,0.8,1.0,1.0,42,pdb,4V3D,EPCR,EPCR,MHC-I like,MHC-bound-BL
+1gzq,-10.67686,2.1972733,precomputed,8,0.8,1.0,1.0,42,pdb,1GZQ,CD1b,CD1,MHC-I like,MHC-bound-L
+7q5d,-0.8588763,-14.529477,precomputed,8,0.8,1.0,1.0,42,pdb,7Q5D,EPCR,EPCR,MHC-I like,MHC-bound-L
+9qwk,-7.6595335,-5.366759,precomputed,8,0.8,1.0,1.0,42,pdb,9QWK,CD1c_SC,CD SC,MHC-I like SC,MHC-bound-B
+9ohz,-6.824841,1.1406,precomputed,8,0.8,1.0,1.0,42,pdb,9OHZ,CD1a,CD1,MHC-I like,MHC-bound-L
+8glg,-10.994674,2.334113,precomputed,8,0.8,1.0,1.0,42,pdb,8GLG,CD1b,CD1,MHC-I like,MHC-bound-L
+4wwk,-9.91967,-1.0245396,precomputed,8,0.8,1.0,1.0,42,pdb,4WWK,CD1d,CD1,MHC-I like,MHC-bound-BL
+3vwj,-9.488356,-0.031836778,precomputed,8,0.8,1.0,1.0,42,pdb,3VWJ,CD1d,CD1,MHC-I like,MHC-bound-BL
+2po6,-9.282431,-0.30945966,precomputed,8,0.8,1.0,1.0,42,pdb,2PO6,CD1d,CD1,MHC-I like,MHC-bound-BL
+5j1a,-7.2074866,1.6523134,precomputed,8,0.8,1.0,1.0,42,pdb,5J1A,CD1a,CD1,MHC-I like,MHC-bound-L
+4x6e,-6.8010745,1.273353,precomputed,8,0.8,1.0,1.0,42,pdb,4X6E,CD1a,CD1,MHC-I like,MHC-bound-L
+5wkg,-9.699762,2.3987017,precomputed,8,0.8,1.0,1.0,42,pdb,5WKG,CD1b,CD1,MHC-I like,MHC-bound-L
+7okv,-0.3345865,-14.2378845,precomputed,8,0.8,1.0,1.0,42,pdb,7OKV,EPCR,EPCR,MHC-I like,MHC-unbound
+6v80,-8.886612,-0.91854465,precomputed,8,0.8,1.0,1.0,42,pdb,6V80,CD1d,CD1,MHC-I like,MHC-bound-BL
+9qwj,-7.7918906,-5.2074676,precomputed,8,0.8,1.0,1.0,42,pdb,9QWJ,CD1c_SC,CD SC,MHC-I like SC,MHC-bound-B
+6cug,-9.708981,2.1811013,precomputed,8,0.8,1.0,1.0,42,pdb,6CUG,CD1b,CD1,MHC-I like,MHC-bound-BL
+2h26,-10.129576,2.4127088,precomputed,8,0.8,1.0,1.0,42,pdb,2H26,CD1b,CD1,MHC-I like,MHC-bound-L
+5l2k,-9.415169,1.9330893,precomputed,8,0.8,1.0,1.0,42,pdb,5L2K,CD1b,CD1,MHC-I like,MHC-bound-BL
+7okt,-0.4705444,-14.51741,precomputed,8,0.8,1.0,1.0,42,pdb,7OKT,EPCR,EPCR,MHC-I like,MHC-bound-L
+5wki,-11.023547,2.1773126,precomputed,8,0.8,1.0,1.0,42,pdb,5WKI,CD1b,CD1,MHC-I like,MHC-bound-BL
+7koz,-6.578474,2.0596366,precomputed,8,0.8,1.0,1.0,42,pdb,7KOZ,CD1a,CD1,MHC-I like,MHC-bound-L
+5wke,-9.857504,2.343429,precomputed,8,0.8,1.0,1.0,42,pdb,5WKE,CD1b,CD1,MHC-I like,MHC-bound-L
+1zt4,-9.394698,-0.38058308,precomputed,8,0.8,1.0,1.0,42,pdb,1ZT4,CD1d,CD1,MHC-I like,MHC-bound-L
+1uqs,-10.085188,2.6294198,precomputed,8,0.8,1.0,1.0,42,pdb,1UQS,CD1b,CD1,MHC-I like,MHC-bound-L
+4x6c,-7.2821927,1.5001299,precomputed,8,0.8,1.0,1.0,42,pdb,4X6C,CD1a,CD1,MHC-I like,MHC-bound-BL
+4mq7,-9.416881,-1.1398158,precomputed,8,0.8,1.0,1.0,42,pdb,4MQ7,CD1d_chimera,CD chimera,MHC-I like chimera,MHC-bound-L
+7fi8,20.377909,-2.1369696,precomputed,8,0.8,1.0,1.0,42,pdb,7FI8,MICA,MIC,MHC-I like,MHC-bound-B
+8c44,-0.41507515,-14.260428,precomputed,8,0.8,1.0,1.0,42,pdb,8C44,EPCR,EPCR,MHC-I like,MHC-bound-BL
+3it8,-11.076258,0.4865537,precomputed,8,0.8,1.0,1.0,42,pdb,3IT8,2L,2L,MHC mimetics,MHC-bound-B
+4ono,-6.9586697,-5.580451,precomputed,8,0.8,1.0,1.0,42,pdb,4ONO,CD1c_SC,CD SC,MHC-I like SC,MHC-bound-L
+4x6f,-7.0557313,1.1500927,precomputed,8,0.8,1.0,1.0,42,pdb,4X6F,CD1a,CD1,MHC-I like,MHC-bound-L
+8zox,-9.5097065,2.2346833,precomputed,8,0.8,1.0,1.0,42,pdb,8ZOX,CD1b,CD1,MHC-I like,MHC-bound-BL
+4ffe,-13.665495,-0.6418597,precomputed,8,0.8,1.0,1.0,42,pdb,4FFE,OMCP,OMCP,MHC mimetics,MHC-unbound
+6c15,-7.3495836,-4.952636,precomputed,8,0.8,1.0,1.0,42,pdb,6C15,CD1c,CD1,MHC-I like,MHC-bound-L
+7xxa,-12.4418745,-0.29334643,precomputed,8,0.8,1.0,1.0,42,pdb,7XXA,FcRn,FcRn,MHC-I like,MHC-bound-B
+4pdc,-13.553941,-0.5432113,precomputed,8,0.8,1.0,1.0,42,pdb,4PDC,OMCP,OMCP,MHC mimetics,MHC-bound-B
+3s6c,-9.196433,1.7061582,precomputed,8,0.8,1.0,1.0,42,pdb,3S6C,CD1e_SC,CD SC,MHC-I like SC,MHC-unbound
+7nui,1.7452695,20.788439,precomputed,8,0.8,1.0,1.0,42,pdb,7NUI,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+8elg,2.8673267,14.403363,precomputed,8,0.8,1.0,1.0,42,pdb,8ELG,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8erx,4.329363,0.15934679,precomputed,8,0.8,1.0,1.0,42,pdb,8ERX,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-L
+8elh,2.9280167,14.199068,precomputed,8,0.8,1.0,1.0,42,pdb,8ELH,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9wc2,7.630947,3.7524016,precomputed,8,0.8,1.0,1.0,42,pdb,9WC2,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+24st,1.4017938,16.90969,precomputed,8,0.8,1.0,1.0,42,pdb,24ST,HLA-B,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+9wc3,7.6160173,4.304131,precomputed,8,0.8,1.0,1.0,42,pdb,9WC3,HLA-A,HLA Class Ia,Classical MHC-I,MHC-bound-BL
+5xs3,4.281118,11.355974,precomputed,8,0.8,1.0,1.0,42,pdb,5XS3,HLA-C,HLA Class Ia,Classical MHC-I,MHC-bound-L
+9ohu,-7.058955,-5.4233294,precomputed,8,0.8,1.0,1.0,42,pdb,9OHU,CD1c,CD1,MHC-I like,MHC-bound-L
+9ohx,-7.0547543,-5.9438596,precomputed,8,0.8,1.0,1.0,42,pdb,9OHX,CD1c,CD1,MHC-I like,MHC-bound-L
+9ohv,-6.848459,-5.710106,precomputed,8,0.8,1.0,1.0,42,pdb,9OHV,CD1c,CD1,MHC-I like,MHC-bound-L
+9ohw,-7.014572,-5.5857058,precomputed,8,0.8,1.0,1.0,42,pdb,9OHW,CD1c,CD1,MHC-I like,MHC-bound-L
+9ohy,-7.0987573,-5.8544025,precomputed,8,0.8,1.0,1.0,42,pdb,9OHY,CD1c,CD1,MHC-I like,MHC-bound-L
+9oht,-7.152548,-5.8758607,precomputed,8,0.8,1.0,1.0,42,pdb,9OHT,CD1c,CD1,MHC-I like,MHC-bound-L
+p13747,1.001224,15.765171,precomputed,8,0.8,1.0,1.0,42,af,AF-P13747-F1-model_v6,HLA-E,HLA Class Ib,Non-classical MHC-I,MHC-unbound
+p01889,1.2369297,16.236021,precomputed,8,0.8,1.0,1.0,42,af,AF-P01889-F1-model_v6,HLA-B,HLA Class Ia,Classical MHC-I,MHC-unbound
+p04439,2.6025798,2.7062557,precomputed,8,0.8,1.0,1.0,42,af,AF-P04439-F1-model_v6,HLA-A,HLA Class Ia,Classical MHC-I,MHC-unbound
+p30511,5.033204,8.210992,precomputed,8,0.8,1.0,1.0,42,af,AF-P30511-F1-model_v6,HLA-F,HLA Class Ib,Non-classical MHC-I,MHC-unbound
+p17693,4.7971344,9.395105,precomputed,8,0.8,1.0,1.0,42,af,AF-P17693-F1-model_v6,HLA-G,HLA Class Ib,Non-classical MHC-I,MHC-unbound
+p10321,1.1747587,16.89911,precomputed,8,0.8,1.0,1.0,42,af,AF-P10321-F1-model_v6,HLA-C,HLA Class Ia,Classical MHC-I,MHC-unbound
+p01893,1.1558088,16.366402,precomputed,8,0.8,1.0,1.0,42,af,AF-P01893-F1-model_v6,HLA-H,HLA Class Ib,Non-classical MHC-I,MHC-unbound
+q95460,16.067015,16.296253,precomputed,8,0.8,1.0,1.0,42,af,AF-Q95460-F1-model_v6,MR1,MR1,MHC-I like,MHC-unbound
+p25311,13.964891,10.459651,precomputed,8,0.8,1.0,1.0,42,af,AF-P25311-F1-model_v6,ZAG,ZAG,MHC-I like,MHC-unbound
+q30201,1.6543791,6.997825,precomputed,8,0.8,1.0,1.0,42,af,AF-Q30201-F1-model_v6,HFE,HFE,MHC-I like,MHC-unbound
+q29980,20.764448,-2.5234904,precomputed,8,0.8,1.0,1.0,42,af,AF-Q29980-F1-model_v6,MICB,MIC,MHC-I like,MHC-unbound
+q8td07,-4.1095357,9.254408,precomputed,8,0.8,1.0,1.0,42,af,AF-Q8TD07-F1-model_v6,ULBP,ULBP,MHC-I like,MHC-unbound
+p55899,-12.898802,-0.8543842,precomputed,8,0.8,1.0,1.0,42,af,AF-P55899-F1-model_v6,FcRn,FcRn,MHC-I like,MHC-unbound
+q6h3x3,-4.4611583,8.985935,precomputed,8,0.8,1.0,1.0,42,af,AF-Q6H3X3-F1-model_v6,ULBP,ULBP,MHC-I like,MHC-unbound
+q5vy80,-4.3445125,8.869718,precomputed,8,0.8,1.0,1.0,42,af,AF-Q5VY80-F1-model_v6,ULBP,ULBP,MHC-I like,MHC-unbound
+q29983,20.598616,-2.3576164,precomputed,8,0.8,1.0,1.0,42,af,AF-Q29983-F1-model_v6,MICA,MIC,MHC-I like,MHC-unbound
+p06126,-7.9900002,1.4585558,precomputed,8,0.8,1.0,1.0,42,af,AF-P06126-F1-model_v6,CD1a,CD1,MHC-I like,MHC-unbound
+q9bzm6,-4.2237167,9.28821,precomputed,8,0.8,1.0,1.0,42,af,AF-Q9BZM6-F1-model_v6,ULBP,ULBP,MHC-I like,MHC-unbound
+q9bzm4,-4.0020475,8.926191,precomputed,8,0.8,1.0,1.0,42,af,AF-Q9BZM4-F1-model_v6,ULBP,ULBP,MHC-I like,MHC-unbound
+q9bzm5,-4.375461,9.122343,precomputed,8,0.8,1.0,1.0,42,af,AF-Q9BZM5-F1-model_v6,ULBP,ULBP,MHC-I like,MHC-unbound
+q9unn8,-0.19011307,-14.219419,precomputed,8,0.8,1.0,1.0,42,af,AF-Q9UNN8-F1-model_v6,EPCR,EPCR,MHC-I like,MHC-unbound
+p15812,-8.984296,1.3658949,precomputed,8,0.8,1.0,1.0,42,af,AF-P15812-F1-model_v6,CD1e,CD1,MHC-I like,MHC-unbound
+p29017,-7.4076033,-5.426678,precomputed,8,0.8,1.0,1.0,42,af,AF-P29017-F1-model_v6,CD1c,CD1,MHC-I like,MHC-unbound
+p15813,-9.036154,-1.0251383,precomputed,8,0.8,1.0,1.0,42,af,AF-P15813-F1-model_v6,CD1d,CD1,MHC-I like,MHC-unbound
+p29016,-9.981991,1.706808,precomputed,8,0.8,1.0,1.0,42,af,AF-P29016-F1-model_v6,CD1b,CD1,MHC-I like,MHC-unbound

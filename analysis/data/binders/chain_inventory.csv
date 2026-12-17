@@ -1,0 +1,2063 @@
+pdb_id,raw_chain,segment_index,n_segments_in_chain,n_residues,n_atoms,res_start,res_end,matched_source,matched_annotation_value,probable_type,note
+13br,A,1,1,170,1421,1,170,mhc,A,mhc,
+13br,C,1,2,11,83,171,181,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+13br,C,2,2,92,713,182,273,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+13br,B,1,1,121,911,274,394,binder,B,binder,
+1ao7,A,1,1,180,1478,1,180,mhc,A,mhc,
+1ao7,C,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1ao7,D,1,1,115,886,1,121,binder,D,binder,
+1ao7,E,1,4,127,981,3,130,binder,E,binder,"WARNING: letter 'E' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+1ao7,E,2,4,35,274,145,179,binder,E,binder,"WARNING: letter 'E' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+1ao7,E,3,4,30,258,190,219,binder,E,binder,"WARNING: letter 'E' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+1ao7,E,4,4,17,127,230,246,binder,E,binder,"WARNING: letter 'E' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+1bd2,A,1,1,180,1455,1,180,mhc,A,mhc,
+1bd2,C,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1bd2,D,1,3,126,949,1,132,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+1bd2,D,2,3,33,245,137,169,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+1bd2,D,3,3,31,227,173,203,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+1bd2,E,1,1,242,1850,3,247,binder,E,binder,
+1de4,A,1,1,178,1482,1,178,mhc,A,mhc,
+1de4,C,1,1,635,5022,122,756,binder,C,binder,
+1de4,D,1,1,635,5022,122,756,binder,D,binder,
+1efx,A,1,1,179,1476,2,180,mhc,A,mhc,
+1efx,C,1,1,9,61,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1efx,D,1,1,197,1527,4,200,binder,D,binder,
+1hyr,C,1,1,128,1034,89,216,binder,C,binder,
+1hyr,B,1,1,124,1004,93,216,binder,B,binder,
+1hyr,A,1,1,175,1434,2,176,mhc,A,mhc,
+1im3,A,1,1,180,1478,1,180,mhc,A,mhc,
+1im3,C,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1im3,D,1,1,95,768,43,137,binder,D,binder,
+1im9,A,1,1,179,1478,1,179,mhc,A,mhc,
+1im9,C,1,1,9,79,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1im9,D,1,1,195,1512,6,200,binder,D,binder,
+1kcg,A,1,1,178,1504,1,178,mhc,A,mhc,
+1kcg,B,1,1,122,988,179,300,binder,B,binder,
+1kcg,C,1,1,123,997,301,423,binder,C,binder,
+1mi5,A,1,1,179,1428,1,179,mhc,A,mhc,
+1mi5,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1mi5,D,1,1,201,1567,2,206,binder,D,binder,
+1mi5,E,1,1,241,1919,3,247,binder,E,binder,
+1oga,A,1,1,180,1478,1,180,mhc,A,mhc,
+1oga,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1oga,D,1,1,200,1531,3,202,binder,D,binder,
+1oga,E,1,1,241,1933,5,245,binder,E,binder,
+1qrn,A,1,1,180,1478,1,180,mhc,A,mhc,
+1qrn,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1qrn,D,1,1,200,1504,1,206,binder,D,binder,
+1qrn,E,1,1,243,1871,3,246,binder,E,binder,
+1qse,A,1,1,180,1473,1,180,mhc,A,mhc,
+1qse,C,1,1,9,81,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1qse,D,1,1,200,1502,1,206,binder,D,binder,
+1qse,E,1,1,243,1879,3,246,binder,E,binder,
+1qsf,A,1,1,180,1473,1,180,mhc,A,mhc,
+1qsf,C,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1qsf,D,1,1,200,1497,1,206,binder,D,binder,
+1qsf,E,1,1,243,1882,3,246,binder,E,binder,
+1w72,A,1,1,180,1465,1,180,mhc,A,mhc,
+1w72,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+1w72,D,1,1,223,1675,1,228,binder,D,binder,
+1w72,E,1,1,210,1586,1,211,binder,E,binder,
+24st,B,1,1,204,1594,2,205,binder,B,binder,
+24st,A,1,1,177,1449,2,178,mhc,A,mhc,
+24st,E,1,1,9,71,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+24st,C,1,1,242,1932,3,244,binder,C,binder,
+28il,A,1,1,180,1459,1,180,mhc,A,mhc,
+28il,F,1,1,9,91,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+28il,G,1,1,204,1600,0,203,binder,G,binder,
+28il,H,1,1,245,1938,1,245,binder,H,binder,
+2ak4,A,1,1,180,1468,1,180,mhc,A,mhc,
+2ak4,C,1,1,13,101,1,13,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2ak4,D,1,1,204,1575,1,206,binder,D,binder,
+2ak4,E,1,1,241,1887,3,247,binder,E,binder,
+2bnq,A,1,1,180,1478,1,180,mhc,A,mhc,
+2bnq,C,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2bnq,D,1,1,203,1557,2,204,binder,D,binder,
+2bnq,E,1,1,241,1902,2,242,binder,E,binder,
+2bnr,A,1,1,180,1478,1,180,mhc,A,mhc,
+2bnr,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2bnr,D,1,1,203,1557,2,204,binder,D,binder,
+2bnr,E,1,1,241,1902,2,242,binder,E,binder,
+2esv,A,1,1,179,1477,1,179,mhc,A,mhc,
+2esv,E,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2esv,C,1,1,199,1557,4,205,binder,C,binder,
+2esv,D,1,1,240,1924,3,247,binder,D,binder,
+2f53,A,1,1,180,1478,1,180,mhc,A,mhc,
+2f53,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2f53,D,1,1,193,1488,-1,191,binder,D,binder,
+2f53,E,1,1,243,1919,-1,241,binder,E,binder,
+2f54,A,1,1,180,1478,1,180,mhc,A,mhc,
+2f54,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2f54,D,1,1,205,1567,1,205,binder,D,binder,
+2f54,E,1,1,241,1902,1,241,binder,E,binder,
+2gj6,A,1,1,180,1478,1,180,mhc,A,mhc,
+2gj6,C,1,1,10,88,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2gj6,D,1,1,200,1552,1,206,binder,D,binder,
+2gj6,E,1,1,243,1915,3,246,binder,E,binder,
+2nx5,A,1,1,180,1472,1,180,mhc,A,mhc,
+2nx5,C,1,1,11,86,1,11,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2nx5,D,1,1,188,1466,1,194,binder,D,binder,
+2nx5,E,1,1,243,1936,1,247,binder,E,binder,
+2p5e,A,1,1,180,1478,1,180,mhc,A,mhc,
+2p5e,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2p5e,D,1,1,194,1495,0,193,binder,D,binder,
+2p5e,E,1,1,241,1911,1,241,binder,E,binder,
+2p5w,A,1,1,180,1478,1,180,mhc,A,mhc,
+2p5w,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2p5w,D,1,1,192,1479,1,192,binder,D,binder,
+2p5w,E,1,1,242,1915,0,241,binder,E,binder,
+2po6,A,1,1,174,1406,3,176,mhc,A,mhc,
+2po6,C,1,1,203,1581,1,206,binder,C,binder,
+2po6,D,1,1,244,1957,2,247,binder,D,binder,
+2po6,F,1,1,1,60,301,301,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2pye,A,1,1,180,1478,1,180,mhc,A,mhc,
+2pye,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2pye,D,1,1,195,1494,0,194,binder,D,binder,
+2pye,E,1,1,242,1910,0,241,binder,E,binder,
+2vlj,A,1,1,180,1478,1,180,mhc,A,mhc,
+2vlj,C,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2vlj,D,1,1,199,1530,3,201,binder,D,binder,
+2vlj,E,1,1,240,1932,5,244,binder,E,binder,
+2vlk,A,1,1,180,1478,1,180,mhc,A,mhc,
+2vlk,C,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2vlk,D,1,1,199,1530,3,201,binder,D,binder,
+2vlk,E,1,1,240,1932,5,244,binder,E,binder,
+2vlr,A,1,1,180,1478,1,180,mhc,A,mhc,
+2vlr,C,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2vlr,D,1,1,199,1530,3,201,binder,D,binder,
+2vlr,E,1,1,240,1931,5,244,binder,E,binder,
+2wy3,A,1,1,174,1418,1,174,mhc,A,mhc,
+2wy3,B,1,1,137,1095,175,311,binder,B,binder,
+2ypl,A,1,1,180,1461,1,180,mhc,A,mhc,
+2ypl,C,1,1,11,89,1,11,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+2ypl,D,1,1,199,1565,2,200,binder,D,binder,
+2ypl,E,1,1,238,1890,3,240,binder,E,binder,
+3cdg,A,1,1,178,1471,2,179,mhc,A,mhc,
+3cdg,C,1,1,123,1010,57,179,binder,C,binder,
+3cdg,D,1,2,87,709,113,199,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3cdg,D,2,2,29,222,204,232,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3cdg,E,1,1,9,73,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3cii,A,1,1,179,1477,1,179,mhc,A,mhc,
+3cii,C,1,1,9,73,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3cii,D,1,1,121,997,59,179,binder,D,binder,
+3cii,E,1,2,87,709,113,199,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3cii,E,2,2,29,223,204,232,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3d39,A,1,1,180,1478,1,180,mhc,A,mhc,
+3d39,C,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3d39,D,1,1,200,1552,1,206,binder,D,binder,
+3d39,E,1,1,245,1928,1,246,binder,E,binder,
+3d3v,A,1,1,180,1478,1,180,mhc,A,mhc,
+3d3v,C,1,1,9,78,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3d3v,D,1,1,200,1552,1,206,binder,D,binder,
+3d3v,E,1,1,245,1928,1,246,binder,E,binder,
+3dxa,A,1,1,180,1474,1,180,mhc,A,mhc,
+3dxa,C,1,1,10,91,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3dxa,D,1,1,199,1560,2,216,binder,D,binder,
+3dxa,E,1,1,244,1985,2,257,binder,E,binder,
+3ffc,A,1,1,179,1460,1,179,mhc,A,mhc,
+3ffc,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3ffc,D,1,1,202,1582,3,212,binder,D,binder,
+3ffc,E,1,1,247,1964,2,260,binder,E,binder,
+3gjf,A,1,1,180,1478,1,180,mhc,A,mhc,
+3gjf,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3gjf,E,1,2,153,1150,1,153,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3gjf,E,2,2,53,409,160,212,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3gjf,D,1,1,220,1621,1,220,binder,D,binder,
+3gsn,A,1,1,180,1478,1,180,mhc,A,mhc,
+3gsn,E,1,1,9,65,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3gsn,B,1,1,199,1567,2,200,binder,B,binder,
+3gsn,C,1,1,243,1908,2,244,binder,C,binder,
+3h9s,A,1,1,180,1478,1,180,mhc,A,mhc,
+3h9s,C,1,1,9,83,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3h9s,D,1,1,200,1552,1,206,binder,D,binder,
+3h9s,E,1,1,245,1928,1,246,binder,E,binder,
+3hae,A,1,1,180,1478,1,180,mhc,A,mhc,
+3hae,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3hae,E,1,1,211,1595,1,211,binder,E,binder,
+3hae,D,1,1,220,1609,1,220,binder,D,binder,
+3hg1,A,1,1,180,1478,1,180,mhc,A,mhc,
+3hg1,C,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3hg1,D,1,1,194,1498,2,195,binder,D,binder,
+3hg1,E,1,1,244,1926,1,244,binder,E,binder,
+3huj,A,1,1,173,1396,1,173,mhc,A,mhc,
+3huj,C,1,2,132,1014,1,135,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3huj,C,2,2,70,538,137,206,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3huj,D,1,1,245,1956,1,247,binder,D,binder,
+3huj,F,1,1,1,60,277,277,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3it8,B,1,1,152,1190,6,157,binder,B,binder,
+3it8,C,1,1,152,1190,6,157,binder,C,binder,
+3it8,A,1,1,176,1431,2,177,mhc,A,mhc,
+3kpr,A,1,1,180,1474,1,180,mhc,A,mhc,
+3kpr,C,1,1,9,85,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3kpr,D,1,1,201,1567,2,206,binder,D,binder,
+3kpr,E,1,1,241,1919,3,247,binder,E,binder,
+3kps,A,1,1,180,1474,1,180,mhc,A,mhc,
+3kps,C,1,1,9,83,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3kps,D,1,1,201,1567,2,206,binder,D,binder,
+3kps,E,1,1,241,1919,3,247,binder,E,binder,
+3kxf,A,1,1,180,1465,1,180,mhc,A,mhc,
+3kxf,C,1,1,204,1637,1,204,binder,C,binder,
+3kxf,D,1,1,241,1915,3,243,binder,D,binder,
+3kxf,E,1,1,13,101,1,13,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3mv7,A,1,1,180,1472,1,180,mhc,A,mhc,
+3mv7,C,1,1,11,95,1,11,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3mv7,D,1,2,66,525,3,0,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3mv7,D,2,2,134,1032,85,218,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3mv7,E,1,1,241,1919,1,254,binder,E,binder,
+3mv8,A,1,1,180,1472,1,180,mhc,A,mhc,
+3mv8,C,1,1,11,95,1,11,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3mv8,D,1,2,66,525,3,0,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3mv8,D,2,2,134,1033,85,218,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3mv8,E,1,1,242,1928,0,254,binder,E,binder,
+3mv9,A,1,1,180,1472,1,180,mhc,A,mhc,
+3mv9,C,1,1,11,95,1,11,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3mv9,D,1,2,66,525,3,0,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3mv9,D,2,2,134,1033,85,218,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3mv9,E,1,1,241,1915,1,254,binder,E,binder,
+3o4l,A,1,1,180,1478,1,180,mhc,A,mhc,
+3o4l,C,1,1,9,62,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3o4l,D,1,1,195,1538,7,201,binder,D,binder,
+3o4l,E,1,1,245,1930,2,246,binder,E,binder,
+3pwp,A,1,1,180,1478,1,180,mhc,A,mhc,
+3pwp,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3pwp,D,1,1,200,1552,1,206,binder,D,binder,
+3pwp,E,1,1,245,1927,1,246,binder,E,binder,
+3qdg,A,1,1,180,1478,1,180,mhc,A,mhc,
+3qdg,C,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3qdg,D,1,1,199,1546,1,199,binder,D,binder,
+3qdg,E,1,1,242,1897,4,245,binder,E,binder,
+3qdj,A,1,1,180,1478,1,180,mhc,A,mhc,
+3qdj,C,1,1,9,57,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3qdj,D,1,1,199,1546,1,199,binder,D,binder,
+3qdj,E,1,1,242,1897,4,245,binder,E,binder,
+3qdm,A,1,1,180,1478,1,180,mhc,A,mhc,
+3qdm,C,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3qdm,D,1,1,195,1508,2,196,binder,D,binder,
+3qdm,E,1,1,242,1930,2,243,binder,E,binder,
+3qeq,A,1,1,180,1478,1,180,mhc,A,mhc,
+3qeq,C,1,1,9,57,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3qeq,D,1,1,194,1497,2,195,binder,D,binder,
+3qeq,E,1,1,243,1938,1,243,binder,E,binder,
+3qfj,A,1,1,180,1478,1,180,mhc,A,mhc,
+3qfj,C,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3qfj,D,1,1,200,1552,1,206,binder,D,binder,
+3qfj,E,1,1,245,1927,1,246,binder,E,binder,
+3sdx,A,1,1,176,1425,1,176,mhc,A,mhc,
+3sdx,C,1,3,128,986,1,128,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3sdx,C,2,3,17,126,134,150,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3sdx,C,3,3,51,373,153,203,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3sdx,D,1,2,96,756,2,97,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3sdx,D,2,2,146,1159,102,247,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3sdx,E,1,1,1,45,276,276,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3sjv,A,1,1,179,1460,1,179,mhc,A,mhc,
+3sjv,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3sjv,D,1,1,197,1541,2,214,binder,D,binder,
+3sjv,E,1,1,241,1908,2,255,binder,E,binder,
+3tzv,A,1,1,174,1380,2,175,mhc,A,mhc,
+3tzv,D,1,3,149,1124,1,149,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3tzv,D,2,3,31,234,151,181,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3tzv,D,3,3,21,158,183,203,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3tzv,E,1,2,57,455,2,58,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3tzv,E,2,2,187,1410,60,246,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3tzv,F,1,1,1,35,264,264,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3uts,A,1,1,180,1478,1,180,mhc,A,mhc,
+3uts,C,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3uts,D,1,1,200,1579,2,201,binder,D,binder,
+3uts,E,1,1,246,1974,1,246,binder,E,binder,
+3utt,A,1,1,180,1478,1,180,mhc,A,mhc,
+3utt,C,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3utt,D,1,1,199,1570,3,201,binder,D,binder,
+3utt,E,1,1,244,1960,3,246,binder,E,binder,
+3vh8,A,1,1,180,1454,1,180,mhc,A,mhc,
+3vh8,C,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3vh8,D,1,2,255,1997,7,261,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vh8,D,2,2,26,210,267,292,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwj,A,1,1,173,1400,1,173,mhc,A,mhc,
+3vwj,C,1,5,115,896,174,288,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwj,C,2,5,12,97,289,300,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwj,C,3,5,18,140,301,318,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwj,C,4,5,27,213,319,345,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwj,C,5,5,21,164,346,366,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwj,D,1,2,161,1293,367,527,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwj,D,2,2,80,650,528,607,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwj,E,1,1,1,54,608,608,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3vwk,A,1,1,175,1420,1,175,mhc,A,mhc,
+3vwk,C,1,3,127,993,176,302,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwk,C,2,3,17,131,303,319,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwk,C,3,3,50,394,320,369,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3vwk,D,1,1,242,1946,370,611,binder,D,binder,
+3vwk,E,1,1,1,58,612,612,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3vxm,A,1,1,180,1459,1,180,mhc,A,mhc,
+3vxm,C,1,1,10,91,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3vxm,D,1,1,198,1533,1,198,binder,D,binder,
+3vxm,E,1,1,243,1948,1,243,binder,E,binder,
+3vxr,A,1,1,180,1459,1,180,mhc,A,mhc,
+3vxr,D,1,1,194,1493,1,194,binder,D,binder,
+3vxr,E,1,1,242,1954,2,243,binder,E,binder,
+3vxr,C,1,1,10,92,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3vxs,A,1,1,180,1459,1,180,mhc,A,mhc,
+3vxs,D,1,1,204,1575,1,204,binder,D,binder,
+3vxs,E,1,1,242,1954,2,243,binder,E,binder,
+3vxs,C,1,1,10,89,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3vxu,A,1,1,180,1459,1,180,mhc,A,mhc,
+3vxu,C,1,1,10,91,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3vxu,D,1,1,199,1553,2,200,binder,D,binder,
+3vxu,E,1,1,241,1933,1,241,binder,E,binder,
+3w0w,A,1,1,180,1459,1,180,mhc,A,mhc,
+3w0w,C,1,1,10,91,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3w0w,D,1,1,204,1591,1,204,binder,D,binder,
+3w0w,E,1,1,241,1933,1,241,binder,E,binder,
+3wuw,A,1,1,180,1453,1,180,mhc,A,mhc,
+3wuw,C,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+3wuw,D,1,2,255,1997,7,261,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+3wuw,D,2,2,26,210,267,292,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4e5x,A,1,1,180,1478,1,180,mhc,A,mhc,
+4e5x,C,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4e5x,D,1,1,99,832,2,100,binder,D,binder,
+4en3,A,1,1,175,1418,1,175,mhc,A,mhc,
+4en3,B,1,5,120,950,176,295,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4en3,B,2,5,18,140,296,313,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4en3,B,3,5,13,108,314,326,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4en3,B,4,5,16,125,327,342,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4en3,B,5,5,18,139,343,360,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4en3,C,1,2,59,479,361,419,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4en3,C,2,2,181,1448,420,600,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4en3,E,1,1,1,60,601,601,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4eup,A,1,1,180,1478,1,180,mhc,A,mhc,
+4eup,C,1,1,9,60,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4eup,D,1,1,201,1537,3,203,binder,D,binder,
+4eup,E,1,1,241,1938,3,243,binder,E,binder,
+4ftv,A,1,1,180,1478,1,180,mhc,A,mhc,
+4ftv,C,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4ftv,D,1,1,200,1552,1,206,binder,D,binder,
+4ftv,E,1,1,245,1932,1,246,binder,E,binder,
+4g8g,A,1,1,180,1469,1,180,mhc,A,mhc,
+4g8g,C,1,1,10,88,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4g8g,D,1,1,204,1620,3,206,binder,D,binder,
+4g8g,E,1,1,248,1945,3,263,binder,E,binder,
+4g9f,A,1,1,180,1469,1,180,mhc,A,mhc,
+4g9f,C,1,1,10,88,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4g9f,D,1,1,204,1620,3,218,binder,D,binder,
+4g9f,E,1,1,250,1959,1,263,binder,E,binder,
+4jfd,A,1,1,180,1478,1,180,mhc,A,mhc,
+4jfd,C,1,1,10,70,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4jfd,D,1,1,196,1525,1,196,binder,D,binder,
+4jfd,E,1,1,245,1944,0,244,binder,E,binder,
+4jfe,A,1,1,180,1478,1,180,mhc,A,mhc,
+4jfe,C,1,1,10,66,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4jfe,D,1,1,197,1536,1,197,binder,D,binder,
+4jfe,E,1,1,245,1944,0,244,binder,E,binder,
+4jff,A,1,1,180,1478,1,180,mhc,A,mhc,
+4jff,C,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4jff,D,1,1,197,1536,1,197,binder,D,binder,
+4jff,E,1,1,245,1944,0,244,binder,E,binder,
+4jrx,A,1,1,180,1475,1,180,mhc,A,mhc,
+4jrx,C,1,1,13,101,1,13,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4jrx,D,1,1,204,1638,2,221,binder,D,binder,
+4jrx,E,1,1,238,1889,3,253,binder,E,binder,
+4jry,A,1,1,180,1475,1,180,mhc,A,mhc,
+4jry,C,1,1,13,101,1,13,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4jry,D,1,1,201,1574,1,216,binder,D,binder,
+4jry,E,1,1,242,1934,2,256,binder,E,binder,
+4k71,B,1,1,583,4631,3,585,binder,B,binder,
+4k71,A,1,1,170,1361,2,171,mhc,A,mhc,
+4l3e,A,1,1,180,1478,1,180,mhc,A,mhc,
+4l3e,C,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4l3e,D,1,1,199,1549,1,199,binder,D,binder,
+4l3e,E,1,1,242,1902,4,245,binder,E,binder,
+4l4t,A,1,1,176,1478,3,178,mhc,A,mhc,
+4l4t,C,1,3,125,980,1,125,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4l4t,C,2,3,47,357,130,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4l4t,C,3,3,21,156,179,199,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4l4t,D,1,1,242,1907,3,244,binder,D,binder,
+4l4t,E,1,1,1,13,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4l4v,A,1,1,177,1490,1,177,mhc,A,mhc,
+4l4v,C,1,3,122,966,178,299,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4l4v,C,2,3,47,368,300,346,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4l4v,C,3,3,19,150,347,365,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4l4v,D,1,1,240,1903,366,605,binder,D,binder,
+4l4v,E,1,1,1,23,606,606,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4lcw,A,1,1,174,1452,3,176,mhc,A,mhc,
+4lcw,C,1,3,122,952,1,122,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4lcw,C,2,3,47,334,130,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4lcw,C,3,3,19,133,180,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4lcw,D,1,1,240,1822,3,242,binder,D,binder,
+4lcw,E,1,1,1,23,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4lhu,A,1,1,173,1399,4,176,mhc,A,mhc,
+4lhu,D,1,1,202,1592,5,206,binder,D,binder,
+4lhu,F,1,1,227,1847,10,236,binder,F,binder,
+4lhu,G,1,1,1,58,276,276,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4mji,A,1,1,180,1481,1,180,mhc,A,mhc,
+4mji,C,1,1,8,60,1,8,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4mji,D,1,1,192,1492,7,198,binder,D,binder,
+4mji,E,1,1,240,1884,5,244,binder,E,binder,
+4mng,A,1,1,177,1422,1,177,mhc,A,mhc,
+4mng,C,1,2,118,948,2,119,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4mng,C,2,2,110,848,147,256,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4mng,D,1,1,1,61,277,277,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4n0f,A,1,1,170,1360,2,171,mhc,A,mhc,
+4n0f,C,1,1,583,4638,3,585,binder,C,binder,
+4n0u,A,1,1,170,1360,2,171,mhc,A,mhc,
+4n0u,C,1,1,583,4638,3,585,binder,C,binder,
+4n0u,D,1,1,209,1675,236,444,binder,D,binder,
+4n8v,D,1,2,49,403,7,55,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4n8v,D,2,2,141,1070,60,200,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4n8v,A,1,1,180,1473,1,180,mhc,A,mhc,
+4n8v,C,1,1,9,78,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4nqe,A,1,1,176,1471,3,178,mhc,A,mhc,
+4nqe,C,1,3,122,951,1,122,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4nqe,C,2,3,47,354,130,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4nqe,C,3,3,20,144,179,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4nqe,D,1,2,201,1533,3,203,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4nqe,D,2,2,30,221,210,239,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4nqe,E,1,1,1,21,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pdc,B,1,1,123,1931,93,215,binder,B,binder,
+4pdc,C,1,1,122,1916,94,215,binder,C,binder,
+4pdc,A,1,1,148,2397,1,148,mhc,A,mhc,
+4pj5,A,1,1,175,1467,1,175,mhc,A,mhc,
+4pj5,C,1,3,123,960,1,123,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pj5,C,2,3,46,343,130,175,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pj5,C,3,3,21,156,179,199,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pj5,D,1,1,242,1875,3,244,binder,D,binder,
+4pj5,E,1,1,1,16,264,264,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pj7,A,1,1,174,1454,3,176,mhc,A,mhc,
+4pj7,C,1,1,199,1507,1,199,binder,C,binder,
+4pj7,D,1,1,238,1826,3,240,binder,D,binder,
+4pj7,E,1,1,1,22,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pj9,A,1,1,176,1478,3,178,mhc,A,mhc,
+4pj9,C,1,3,125,962,2,126,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pj9,C,2,3,47,343,129,175,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pj9,C,3,3,18,132,181,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pj9,D,1,2,215,1637,2,216,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pj9,D,2,2,15,110,225,239,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pj9,E,1,1,1,22,263,263,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pja,A,1,1,174,1450,3,176,mhc,A,mhc,
+4pja,C,1,3,122,926,2,123,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pja,C,2,3,47,344,130,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pja,C,3,3,19,127,180,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pja,D,1,1,235,1788,3,237,binder,D,binder,
+4pja,E,1,1,1,22,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pjb,A,1,1,176,1458,3,178,mhc,A,mhc,
+4pjb,C,1,3,121,941,2,122,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjb,C,2,3,47,330,130,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjb,C,3,3,20,135,179,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjb,D,1,2,200,1530,3,202,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjb,D,2,2,30,220,209,238,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjb,E,1,1,1,22,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pjc,A,1,1,174,1449,3,176,mhc,A,mhc,
+4pjc,C,1,3,122,946,2,123,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjc,C,2,3,47,340,130,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjc,C,3,3,19,129,180,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjc,D,1,1,239,1812,3,241,binder,D,binder,
+4pjc,E,1,1,1,22,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pjd,A,1,1,176,1466,3,178,mhc,A,mhc,
+4pjd,C,1,3,121,923,2,122,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjd,C,2,3,47,330,130,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjd,C,3,3,20,131,179,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjd,D,1,2,201,1526,3,203,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjd,D,2,2,32,248,206,237,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjd,E,1,1,1,22,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pje,A,1,1,174,1466,1,174,mhc,A,mhc,
+4pje,C,1,2,121,958,175,295,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pje,C,2,2,68,534,296,363,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pje,D,1,1,240,1906,364,603,binder,D,binder,
+4pje,E,1,1,1,16,604,604,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pjf,A,1,1,175,1465,1,175,mhc,A,mhc,
+4pjf,C,1,3,123,943,1,123,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjf,C,2,3,47,337,129,175,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjf,C,3,3,20,127,179,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjf,D,1,1,240,1831,3,242,binder,D,binder,
+4pjf,E,1,1,1,16,264,264,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pjg,A,1,1,175,1471,1,175,mhc,A,mhc,
+4pjg,C,1,3,124,943,2,125,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjg,C,2,3,46,324,130,175,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjg,C,3,3,18,122,182,199,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjg,D,1,1,240,1843,3,242,binder,D,binder,
+4pjg,E,1,1,1,16,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pjh,A,1,1,175,1473,1,175,mhc,A,mhc,
+4pjh,C,1,3,123,973,176,298,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjh,C,2,3,49,386,299,347,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjh,C,3,3,20,156,348,367,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjh,D,1,1,239,1890,368,606,binder,D,binder,
+4pjh,E,1,1,1,16,607,607,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pji,A,1,1,175,1473,1,175,mhc,A,mhc,
+4pji,C,1,3,122,968,176,297,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pji,C,2,3,46,360,298,343,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pji,C,3,3,21,164,344,364,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pji,D,1,1,238,1885,365,602,binder,D,binder,
+4pji,E,1,1,1,16,603,603,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pjx,A,1,1,174,1462,1,174,mhc,A,mhc,
+4pjx,C,1,3,122,972,175,296,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjx,C,2,3,32,250,297,328,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjx,C,3,3,33,258,329,361,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjx,D,1,2,202,1581,362,563,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjx,D,2,2,35,290,564,598,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4pjx,E,1,1,1,16,599,599,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4prh,A,1,1,179,1471,1,179,mhc,A,mhc,
+4prh,C,1,1,11,94,1,11,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4prh,D,1,1,202,1574,1,218,binder,D,binder,
+4prh,E,1,1,240,1911,2,254,binder,E,binder,
+4pri,A,1,1,180,1475,1,180,mhc,A,mhc,
+4pri,C,1,1,11,95,1,11,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4pri,D,1,1,202,1575,1,218,binder,D,binder,
+4pri,E,1,1,240,1911,2,254,binder,E,binder,
+4prp,A,1,1,180,1472,1,180,mhc,A,mhc,
+4prp,C,1,1,11,95,1,11,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4prp,D,1,2,66,525,3,0,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4prp,D,2,2,134,1032,85,218,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4prp,E,1,1,241,1919,1,254,binder,E,binder,
+4qok,A,1,1,180,1478,1,180,mhc,A,mhc,
+4qok,C,1,1,10,66,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4qok,D,1,1,194,1498,2,195,binder,D,binder,
+4qok,E,1,1,244,1926,1,244,binder,E,binder,
+4qrp,A,1,1,179,1460,1,179,mhc,A,mhc,
+4qrp,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4qrp,D,1,1,203,1573,0,216,binder,D,binder,
+4qrp,E,1,1,243,1937,3,257,binder,E,binder,
+4qrr,A,1,1,180,1472,1,180,mhc,A,mhc,
+4qrr,C,1,2,132,1034,3,147,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4qrr,C,2,2,71,557,148,218,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4qrr,D,1,1,241,1922,3,256,binder,D,binder,
+4qrr,E,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4s0u,B,1,1,124,1004,92,215,binder,B,binder,
+4s0u,C,1,1,126,1019,90,215,binder,C,binder,
+4s0u,A,1,1,174,1399,1,174,mhc,A,mhc,
+4v3d,B,1,5,26,207,503,528,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4v3d,B,2,5,22,198,536,557,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4v3d,B,3,5,33,292,565,597,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4v3d,B,4,5,80,687,605,684,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4v3d,B,5,5,25,194,692,716,binder,B,binder,"WARNING: letter 'B' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4v3d,A,1,1,167,1366,1,167,mhc,A,mhc,
+4v3d,F,1,1,1,50,169,169,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4v3e,A,1,1,168,1376,1,168,mhc,A,mhc,
+4v3e,B,1,4,56,452,169,224,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4v3e,B,2,4,33,295,225,257,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4v3e,B,3,4,80,692,258,337,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4v3e,B,4,4,23,180,338,360,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+4v3e,E,1,1,1,50,361,361,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4wo4,A,1,1,170,1361,3,172,mhc,A,mhc,
+4wo4,C,1,1,200,1565,2,214,binder,C,binder,
+4wo4,D,1,1,242,1876,1,252,binder,D,binder,
+4wo4,H,1,1,1,58,274,274,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4wuu,A,1,1,180,2853,1,180,mhc,A,mhc,
+4wuu,C,1,1,9,156,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4wuu,D,1,1,212,3082,2,213,binder,D,binder,
+4wuu,E,1,1,223,3332,1,223,binder,E,binder,
+4ww2,B,1,1,203,1498,0,216,binder,B,binder,
+4ww2,C,1,1,243,1917,0,254,binder,C,binder,
+4ww2,A,1,1,172,1365,6,177,mhc,A,mhc,
+4ww2,E,1,1,1,58,278,278,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4wwk,B,1,1,188,1265,5,207,binder,B,binder,
+4wwk,C,1,1,240,1658,3,255,binder,C,binder,
+4wwk,A,1,1,170,1342,2,171,mhc,A,mhc,
+4wwk,E,1,1,1,58,273,273,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4x6c,A,1,1,173,1428,1,173,mhc,A,mhc,
+4x6c,C,1,1,201,1570,174,374,binder,C,binder,
+4x6c,D,1,1,243,1928,375,617,binder,D,binder,
+4x6c,E,1,1,1,35,618,618,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+4x6d,A,1,1,175,1445,1,175,mhc,A,mhc,
+4x6d,C,1,1,200,1561,176,375,binder,C,binder,
+4x6d,D,1,1,242,1923,376,617,binder,D,binder,
+4x6d,F,1,1,1,20,618,618,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5b38,A,1,1,180,1454,1,180,mhc,A,mhc,
+5b38,C,1,1,9,67,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5b38,D,1,3,202,1568,7,208,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5b38,D,2,3,44,352,218,261,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5b38,D,3,3,27,210,267,293,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5b39,A,1,1,180,1454,1,180,mhc,A,mhc,
+5b39,C,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5b39,D,1,3,232,1807,7,238,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5b39,D,2,3,19,161,243,261,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5b39,D,3,3,26,210,267,292,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5brz,A,1,1,180,1465,1,180,mhc,A,mhc,
+5brz,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5brz,D,1,1,197,1506,2,198,binder,D,binder,
+5brz,E,1,1,241,1914,3,243,binder,E,binder,
+5bs0,A,1,1,180,1465,1,180,mhc,A,mhc,
+5bs0,C,1,1,9,72,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5bs0,D,1,1,197,1506,2,198,binder,D,binder,
+5bs0,E,1,1,241,1914,3,243,binder,E,binder,
+5c07,A,1,1,180,1478,1,180,mhc,A,mhc,
+5c07,C,1,1,10,83,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5c07,D,1,1,199,1573,2,200,binder,D,binder,
+5c07,E,1,1,246,1974,1,246,binder,E,binder,
+5c08,A,1,1,180,1478,1,180,mhc,A,mhc,
+5c08,C,1,1,10,78,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5c08,D,1,1,189,1488,3,191,binder,D,binder,
+5c08,E,1,1,244,1961,3,246,binder,E,binder,
+5c09,A,1,1,180,1478,1,180,mhc,A,mhc,
+5c09,C,1,1,10,77,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5c09,D,1,1,197,1557,3,199,binder,D,binder,
+5c09,E,1,1,244,1961,3,246,binder,E,binder,
+5c0a,A,1,1,180,1478,1,180,mhc,A,mhc,
+5c0a,C,1,1,10,83,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5c0a,D,1,1,197,1557,3,199,binder,D,binder,
+5c0a,E,1,1,246,1974,1,246,binder,E,binder,
+5c0b,A,1,1,180,1478,1,180,mhc,A,mhc,
+5c0b,C,1,1,10,84,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5c0b,D,1,1,197,1557,3,199,binder,D,binder,
+5c0b,E,1,1,247,1981,0,246,binder,E,binder,
+5c0c,A,1,1,180,1478,1,180,mhc,A,mhc,
+5c0c,C,1,1,10,85,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5c0c,D,1,1,199,1570,3,201,binder,D,binder,
+5c0c,E,1,1,247,1982,0,246,binder,E,binder,
+5d2l,A,1,1,179,1474,1,179,mhc,A,mhc,
+5d2l,C,1,5,125,970,1,125,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,C,2,5,19,141,129,147,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,C,3,5,12,90,150,161,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,C,4,5,23,159,166,188,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,C,5,5,6,44,192,197,binder,C,binder,"WARNING: letter 'C' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,D,1,6,68,530,3,70,binder,D,binder,"WARNING: letter 'D' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,D,2,6,44,348,73,116,binder,D,binder,"WARNING: letter 'D' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,D,3,6,63,479,119,181,binder,D,binder,"WARNING: letter 'D' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,D,4,6,19,153,184,202,binder,D,binder,"WARNING: letter 'D' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,D,5,6,19,151,205,223,binder,D,binder,"WARNING: letter 'D' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,D,6,6,13,98,228,240,binder,D,binder,"WARNING: letter 'D' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5d2l,E,1,1,9,64,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5d2n,B,1,1,198,1554,1,198,binder,B,binder,
+5d2n,C,1,1,246,1950,1,246,binder,C,binder,
+5d2n,A,1,1,178,1468,2,179,mhc,A,mhc,
+5d2n,D,1,1,9,65,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5d7i,A,1,1,175,1472,1,175,mhc,A,mhc,
+5d7i,C,1,1,198,1518,1,198,binder,C,binder,
+5d7i,D,1,1,241,1865,3,243,binder,D,binder,
+5d7i,E,1,1,1,16,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5d7j,B,1,1,200,1539,1,200,binder,B,binder,
+5d7j,C,1,1,240,1846,3,242,binder,C,binder,
+5d7j,A,1,1,174,1460,1,174,mhc,A,mhc,
+5d7j,E,1,1,1,22,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5e6i,B,1,1,201,1535,3,203,binder,B,binder,
+5e6i,C,1,1,239,1878,3,241,binder,C,binder,
+5e6i,A,1,1,180,1448,1,180,mhc,A,mhc,
+5e6i,E,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5e9d,A,1,1,180,1478,1,180,mhc,A,mhc,
+5e9d,C,1,1,10,68,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5e9d,D,1,1,110,849,2,111,binder,D,binder,
+5e9d,E,1,1,115,885,2,116,binder,E,binder,
+5eu6,A,1,1,180,1478,1,180,mhc,A,mhc,
+5eu6,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5eu6,D,1,1,204,1559,1,204,binder,D,binder,
+5eu6,E,1,1,244,1917,2,245,binder,E,binder,
+5euo,A,1,1,180,1478,1,180,mhc,A,mhc,
+5euo,C,1,1,190,1454,4,193,binder,C,binder,
+5euo,D,1,1,239,1922,1,239,binder,D,binder,
+5euo,E,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5hhm,A,1,1,180,1478,1,180,mhc,A,mhc,
+5hhm,C,1,1,9,66,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5hhm,D,1,2,123,940,3,125,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5hhm,D,2,2,71,555,131,201,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5hhm,E,1,1,240,1928,4,243,binder,E,binder,
+5hho,A,1,1,180,1478,1,180,mhc,A,mhc,
+5hho,D,1,1,195,1494,3,197,binder,D,binder,
+5hho,E,1,1,240,1929,4,243,binder,E,binder,
+5hho,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5hyj,A,1,1,180,1478,1,180,mhc,A,mhc,
+5hyj,C,1,1,10,70,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5hyj,D,1,1,193,1520,2,194,binder,D,binder,
+5hyj,E,1,1,246,1974,1,246,binder,E,binder,
+5iro,A,1,1,180,1478,1,180,mhc,A,mhc,
+5iro,B,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5iro,D,1,1,102,823,7,108,binder,D,binder,
+5isz,A,1,1,180,2854,1,180,mhc,A,mhc,
+5isz,C,1,1,9,144,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5isz,D,1,1,200,3011,2,201,binder,D,binder,
+5isz,E,1,1,241,3739,3,243,binder,E,binder,
+5jhd,A,1,1,180,2856,1,180,mhc,A,mhc,
+5jhd,C,1,1,9,144,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5jhd,D,1,2,130,2013,3,132,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5jhd,D,2,2,71,1065,138,208,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5jhd,E,1,1,239,3691,4,242,binder,E,binder,
+5jzi,A,1,1,180,2856,1,180,mhc,A,mhc,
+5jzi,C,1,1,10,155,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5jzi,D,1,2,64,1024,1,64,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5jzi,D,2,2,143,2183,66,208,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5jzi,E,1,1,240,3762,1,240,binder,E,binder,
+5l2k,A,1,1,174,1350,6,179,mhc,A,mhc,
+5l2k,C,1,1,185,1442,1,202,binder,C,binder,
+5l2k,D,1,1,242,1916,2,256,binder,D,binder,
+5l2k,E,1,1,1,26,287,287,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5l2k,F,1,1,1,50,303,303,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5men,A,1,1,180,1478,1,180,mhc,A,mhc,
+5men,C,1,1,9,82,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5men,D,1,1,200,1562,2,201,binder,D,binder,
+5men,E,1,1,240,1894,2,241,binder,E,binder,
+5nht,A,1,1,180,1478,1,180,mhc,A,mhc,
+5nht,E,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5nht,B,1,1,197,1521,3,199,binder,B,binder,
+5nht,C,1,1,243,1931,3,245,binder,C,binder,
+5nme,A,1,1,180,1478,1,180,mhc,A,mhc,
+5nme,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5nme,D,1,1,201,1567,2,202,binder,D,binder,
+5nme,E,1,1,242,1939,1,242,binder,E,binder,
+5nmf,A,1,1,180,1478,1,180,mhc,A,mhc,
+5nmf,C,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5nmf,D,1,1,200,1560,2,201,binder,D,binder,
+5nmf,E,1,1,239,1917,2,240,binder,E,binder,
+5nmg,A,1,1,180,1478,1,180,mhc,A,mhc,
+5nmg,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5nmg,D,1,1,200,1560,2,201,binder,D,binder,
+5nmg,E,1,1,242,1939,1,242,binder,E,binder,
+5nqk,A,1,1,180,1478,1,180,mhc,A,mhc,
+5nqk,E,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5nqk,B,1,1,197,1518,3,199,binder,B,binder,
+5nqk,C,1,1,243,1931,3,245,binder,C,binder,
+5t6z,A,1,1,180,1454,1,180,mhc,A,mhc,
+5t6z,C,1,1,10,82,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5t6z,D,1,2,255,1997,7,261,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5t6z,D,2,2,28,223,267,294,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5t70,A,1,1,180,1454,1,180,mhc,A,mhc,
+5t70,D,1,2,37,310,6,42,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5t70,D,2,2,251,1930,44,294,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5t70,C,1,1,10,83,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5tez,C,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5tez,A,1,1,180,1478,1,180,mhc,A,mhc,
+5tez,D,1,1,202,1586,4,205,binder,D,binder,
+5tez,E,1,1,240,1927,3,242,binder,E,binder,
+5u16,A,1,1,173,1454,3,175,mhc,A,mhc,
+5u16,C,1,1,200,1565,1,200,binder,C,binder,
+5u16,D,1,1,243,1926,1,243,binder,D,binder,
+5u16,E,1,1,1,12,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5u17,A,1,1,177,1484,1,177,mhc,A,mhc,
+5u17,B,1,2,125,977,1,125,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5u17,B,2,2,70,524,130,199,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5u17,C,1,1,241,1882,3,243,binder,C,binder,
+5u17,E,1,1,1,13,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5u1r,A,1,1,173,1445,3,175,mhc,A,mhc,
+5u1r,B,1,1,199,1555,1,199,binder,B,binder,
+5u1r,C,1,1,243,1905,2,244,binder,C,binder,
+5u1r,E,1,1,1,19,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5u2v,A,1,1,176,1478,3,178,mhc,A,mhc,
+5u2v,C,1,3,125,980,1,125,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5u2v,C,2,3,47,357,130,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5u2v,C,3,3,21,156,179,199,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5u2v,D,1,1,242,1907,3,244,binder,D,binder,
+5u2v,E,1,1,1,10,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5u6q,A,1,1,173,1454,3,175,mhc,A,mhc,
+5u6q,B,1,1,200,1559,1,200,binder,B,binder,
+5u6q,C,1,1,244,1927,1,244,binder,C,binder,
+5u6q,E,1,1,1,11,262,262,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5u72,A,1,1,173,1455,1,173,mhc,A,mhc,
+5u72,B,1,1,200,1570,174,373,binder,B,binder,
+5u72,C,1,1,243,1924,374,616,binder,C,binder,
+5w1v,A,1,1,178,1462,1,178,mhc,A,mhc,
+5w1v,C,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5w1v,D,1,1,201,1551,3,220,binder,D,binder,
+5w1v,E,1,1,243,1926,3,258,binder,E,binder,
+5w1w,A,1,1,178,1462,1,178,mhc,A,mhc,
+5w1w,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5w1w,D,1,1,201,1551,3,218,binder,D,binder,
+5w1w,E,1,1,243,1926,3,257,binder,E,binder,
+5whk,A,1,1,162,1298,1,162,mhc,A,mhc,
+5whk,C,1,2,130,964,163,292,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5whk,C,2,2,81,600,293,373,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+5whk,D,1,1,212,1564,374,585,binder,D,binder,
+5wkf,A,1,1,180,1473,1,180,mhc,A,mhc,
+5wkf,C,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5wkf,D,1,1,198,1536,3,200,binder,D,binder,
+5wkf,E,1,1,244,1935,2,260,binder,E,binder,
+5wkh,A,1,1,180,1473,1,180,mhc,A,mhc,
+5wkh,C,1,1,10,70,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5wkh,D,1,1,198,1535,3,212,binder,D,binder,
+5wkh,E,1,1,244,1935,2,260,binder,E,binder,
+5wki,A,1,1,177,1372,1,177,mhc,A,mhc,
+5wki,D,1,1,198,1560,178,375,binder,D,binder,
+5wki,E,1,1,248,1958,376,623,binder,E,binder,
+5wki,F,1,1,1,23,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5wki,G,1,1,1,49,308,308,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5xot,A,1,1,180,1473,1,180,mhc,A,mhc,
+5xot,C,1,1,9,71,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5xot,D,1,1,203,1598,2,204,binder,D,binder,
+5xot,E,1,1,242,1924,3,244,binder,E,binder,
+5xov,A,1,1,180,1459,1,180,mhc,A,mhc,
+5xov,C,1,1,10,91,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5xov,D,1,1,207,1631,2,208,binder,D,binder,
+5xov,E,1,1,245,1929,1,245,binder,E,binder,
+5yxn,B,1,1,192,1523,2,193,binder,B,binder,
+5yxn,C,1,1,241,1934,2,242,binder,C,binder,
+5yxn,A,1,1,180,1473,1,180,mhc,A,mhc,
+5yxn,E,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5yxu,A,1,1,180,1478,1,180,mhc,A,mhc,
+5yxu,E,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+5yxu,B,1,1,190,1506,3,192,binder,B,binder,
+5yxu,C,1,1,239,1902,3,241,binder,C,binder,
+6am5,A,1,1,180,1478,1,180,mhc,A,mhc,
+6am5,C,1,1,10,68,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6am5,D,1,1,189,1455,1,190,binder,D,binder,
+6am5,E,1,1,242,1877,1,242,binder,E,binder,
+6amu,A,1,1,179,1474,1,179,mhc,A,mhc,
+6amu,C,1,1,10,82,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6amu,D,1,2,124,962,2,125,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6amu,D,2,2,71,556,128,198,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6amu,E,1,1,241,1888,4,244,binder,E,binder,
+6avf,B,1,1,202,1592,3,204,binder,B,binder,
+6avf,C,1,1,242,1956,2,243,binder,C,binder,
+6avf,E,1,1,13,81,1,13,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6avf,A,1,1,180,1469,1,180,mhc,A,mhc,
+6avg,B,1,1,196,1515,5,200,binder,B,binder,
+6avg,C,1,1,245,1933,3,247,binder,C,binder,
+6avg,A,1,1,179,1471,1,179,mhc,A,mhc,
+6avg,E,1,1,13,81,1,13,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6bj2,D,1,3,186,1437,1,184,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6bj2,D,2,3,11,78,186,196,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6bj2,D,3,3,6,46,198,203,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6bj2,E,1,1,241,1868,2,242,binder,E,binder,
+6bj2,A,1,1,180,1417,1,180,mhc,A,mhc,
+6bj2,C,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6bj3,A,1,1,179,1458,1,179,mhc,A,mhc,
+6bj3,D,1,1,202,1573,2,203,binder,D,binder,
+6bj3,E,1,1,241,1900,3,243,binder,E,binder,
+6bj3,C,1,1,9,71,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6bj8,A,1,1,178,1459,1,178,mhc,A,mhc,
+6bj8,D,1,1,201,1573,2,202,binder,D,binder,
+6bj8,E,1,1,242,1915,3,244,binder,E,binder,
+6bj8,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6c09,A,1,1,172,1329,2,173,mhc,A,mhc,
+6c09,C,1,2,175,1315,2,193,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6c09,C,2,2,17,112,199,215,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6c09,D,1,1,244,1840,2,257,binder,D,binder,
+6c09,E,1,1,1,23,271,271,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6cug,A,1,1,177,1371,4,180,mhc,A,mhc,
+6cug,C,1,2,181,1381,1,181,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6cug,C,2,2,5,32,183,187,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6cug,D,1,1,244,1924,2,245,binder,D,binder,
+6cug,E,1,1,1,36,278,278,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6cug,F,1,1,1,52,301,301,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6d78,A,1,1,180,1478,1,180,mhc,A,mhc,
+6d78,C,1,1,9,57,2,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6d78,D,1,3,142,1106,1,142,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d78,D,2,3,34,264,151,184,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d78,D,3,3,9,74,191,199,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d78,E,1,1,240,1890,6,245,binder,E,binder,
+6d7g,B,1,2,152,1178,1,152,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d7g,B,2,2,46,311,156,201,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d7g,C,1,6,21,135,6,26,binder,C,binder,"WARNING: letter 'C' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d7g,C,2,6,95,734,28,122,binder,C,binder,"WARNING: letter 'C' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d7g,C,3,6,43,285,124,166,binder,C,binder,"WARNING: letter 'C' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d7g,C,4,6,22,170,174,195,binder,C,binder,"WARNING: letter 'C' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d7g,C,5,6,16,103,198,213,binder,C,binder,"WARNING: letter 'C' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d7g,C,6,6,11,66,216,226,binder,C,binder,"WARNING: letter 'C' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6d7g,A,1,1,180,1445,111,290,mhc,A,mhc,
+6d7g,D,1,1,10,68,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6dkp,A,1,1,180,1478,1,180,mhc,A,mhc,
+6dkp,C,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6dkp,D,1,4,124,959,1,124,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6dkp,D,2,4,21,164,128,148,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6dkp,D,3,4,34,264,151,184,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6dkp,D,4,4,13,105,187,199,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6dkp,E,1,1,242,1903,4,245,binder,E,binder,
+6eqa,A,1,1,180,1478,1,180,mhc,A,mhc,
+6eqa,C,1,1,9,57,2,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6eqa,D,1,1,194,1498,2,195,binder,D,binder,
+6eqa,E,1,1,244,1926,1,244,binder,E,binder,
+6eqb,A,1,1,180,1478,1,180,mhc,A,mhc,
+6eqb,C,1,1,9,57,2,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6eqb,D,1,1,196,1525,1,196,binder,D,binder,
+6eqb,E,1,1,244,1936,1,244,binder,E,binder,
+6fgb,A,1,1,171,1347,1,171,mhc,A,mhc,
+6fgb,D,1,1,219,1672,1,219,binder,D,binder,
+6ilm,B,1,1,290,2345,1,301,binder,B,binder,
+6ilm,D,1,1,252,1968,10,261,binder,D,binder,
+6ilm,A,1,1,170,1361,2,171,mhc,A,mhc,
+6ilm,C,1,1,290,2345,1,301,binder,C,binder,
+6ilm,F,1,1,238,1851,1,238,binder,F,binder,
+6la6,B,1,1,285,2269,3,287,binder,B,binder,
+6la6,A,1,1,171,1369,1,171,mhc,A,mhc,
+6la6,F,1,1,238,1829,1,238,binder,F,binder,
+6la7,B,1,1,285,2269,3,287,binder,B,binder,
+6la7,D,1,1,251,1959,11,261,binder,D,binder,
+6la7,A,1,1,169,1352,2,170,mhc,A,mhc,
+6mtm,A,1,1,178,1453,1,178,mhc,A,mhc,
+6mtm,C,1,1,9,80,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6mtm,D,1,1,193,1505,3,195,binder,D,binder,
+6mtm,E,1,1,237,1895,3,239,binder,E,binder,
+6p64,A,1,1,180,1479,1,180,mhc,A,mhc,
+6p64,C,1,1,9,89,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6p64,D,1,4,53,439,4,56,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6p64,D,2,4,68,539,63,130,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6p64,D,3,4,49,385,134,182,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6p64,D,4,4,19,149,185,203,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6p64,E,1,1,245,1954,1,245,binder,E,binder,
+6pa1,A,1,1,179,1452,1,179,mhc,A,mhc,
+6pa1,C,1,1,9,73,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pa1,D,1,4,51,427,6,56,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6pa1,D,2,4,26,193,59,84,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6pa1,D,3,4,56,421,87,142,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6pa1,D,4,4,55,424,146,200,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6pag,A,1,1,179,1451,1,179,mhc,A,mhc,
+6pag,C,1,1,9,73,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pag,D,1,5,77,618,5,81,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6pag,D,2,5,32,235,86,117,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6pag,D,3,5,18,146,125,142,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6pag,D,4,5,20,158,147,166,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6pag,D,5,5,20,165,176,195,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6puc,A,1,1,175,1461,3,177,mhc,A,mhc,
+6puc,C,1,1,199,1542,2,200,binder,C,binder,
+6puc,D,1,1,244,1895,1,244,binder,D,binder,
+6puc,E,1,1,1,22,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pud,A,1,1,175,1459,3,177,mhc,A,mhc,
+6pud,C,1,1,201,1562,1,201,binder,C,binder,
+6pud,D,1,1,244,1909,1,244,binder,D,binder,
+6pud,E,1,1,1,19,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pue,A,1,1,175,1461,3,177,mhc,A,mhc,
+6pue,C,1,1,199,1555,2,200,binder,C,binder,
+6pue,D,1,1,243,1908,2,244,binder,D,binder,
+6pue,E,1,1,1,21,267,267,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6puf,A,1,1,173,1438,3,175,mhc,A,mhc,
+6puf,C,1,1,200,1549,2,201,binder,C,binder,
+6puf,D,1,1,245,1908,1,245,binder,D,binder,
+6puf,E,1,1,1,21,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pug,A,1,1,175,1465,3,177,mhc,A,mhc,
+6pug,C,1,1,200,1559,1,200,binder,C,binder,
+6pug,D,1,1,244,1908,1,244,binder,D,binder,
+6pug,E,1,1,1,16,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6puh,A,1,1,175,1461,3,177,mhc,A,mhc,
+6puh,B,1,1,199,1553,2,200,binder,B,binder,
+6puh,C,1,1,244,1919,1,244,binder,C,binder,
+6puh,E,1,1,1,13,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pui,A,1,1,175,1461,3,177,mhc,A,mhc,
+6pui,B,1,1,200,1565,1,200,binder,B,binder,
+6pui,C,1,1,245,1923,1,245,binder,C,binder,
+6pui,E,1,1,1,18,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6puj,A,1,1,173,1440,3,175,mhc,A,mhc,
+6puj,B,1,1,200,1563,1,200,binder,B,binder,
+6puj,C,1,1,244,1910,1,244,binder,C,binder,
+6puj,E,1,1,1,17,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6puk,A,1,1,173,1446,3,175,mhc,A,mhc,
+6puk,B,1,1,201,1576,1,201,binder,B,binder,
+6puk,C,1,1,244,1901,1,244,binder,C,binder,
+6puk,E,1,1,1,22,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pul,A,1,1,175,1462,3,177,mhc,A,mhc,
+6pul,B,1,1,200,1567,1,200,binder,B,binder,
+6pul,C,1,1,244,1923,1,244,binder,C,binder,
+6pul,E,1,1,1,21,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pum,A,1,1,173,1443,3,175,mhc,A,mhc,
+6pum,C,1,1,202,1569,1,202,binder,C,binder,
+6pum,D,1,1,244,1906,1,244,binder,D,binder,
+6pum,E,1,1,1,21,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pvc,A,1,1,175,1464,3,177,mhc,A,mhc,
+6pvc,C,1,1,201,1565,2,202,binder,C,binder,
+6pvc,D,1,1,242,1888,3,244,binder,D,binder,
+6pvc,E,1,1,1,16,267,267,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6pvd,A,1,1,173,1447,3,175,mhc,A,mhc,
+6pvd,C,1,1,200,1555,2,201,binder,C,binder,
+6pvd,D,1,1,244,1905,1,244,binder,D,binder,
+6pvd,E,1,1,1,17,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6qio,B,1,2,583,9186,3,585,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6qio,B,2,2,2,175,602,603,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6qio,A,1,1,172,2693,1,172,mhc,A,mhc,
+6qip,B,1,1,583,4703,4,602,binder,B,binder,
+6qip,A,1,1,172,1376,1,172,mhc,A,mhc,
+6r2l,A,1,1,180,1478,1,180,mhc,A,mhc,
+6r2l,C,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6r2l,D,1,1,194,1523,1,194,binder,D,binder,
+6r2l,E,1,1,247,1972,3,249,binder,E,binder,
+6rp9,A,1,1,180,1478,1,180,mhc,A,mhc,
+6rp9,C,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6rp9,D,1,1,197,1534,4,217,binder,D,binder,
+6rp9,E,1,1,244,1930,1,256,binder,E,binder,
+6rpa,A,1,1,180,1478,1,180,mhc,A,mhc,
+6rpa,C,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6rpa,D,1,4,133,1037,1,144,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6rpa,D,2,4,12,96,148,159,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6rpa,D,3,4,13,102,167,179,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6rpa,D,4,4,8,57,185,192,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6rpa,E,1,2,223,1743,1,235,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6rpa,E,2,2,12,84,241,252,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6rpb,A,1,1,180,1478,1,180,mhc,A,mhc,
+6rpb,C,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6rpb,D,1,2,121,943,3,140,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6rpb,D,2,2,73,569,147,219,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6rpb,E,1,1,239,1891,3,256,binder,E,binder,
+6rsy,A,1,1,180,1474,1,180,mhc,A,mhc,
+6rsy,C,1,1,9,78,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6rsy,D,1,1,192,1468,3,194,binder,D,binder,
+6rsy,E,1,1,242,1925,4,245,binder,E,binder,
+6sny,B,1,2,34,301,1,34,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6sny,B,2,2,73,645,47,119,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6sny,A,1,1,166,1357,2,167,mhc,A,mhc,
+6sny,F,1,1,1,50,170,170,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6tmo,A,1,1,180,1478,1,180,mhc,A,mhc,
+6tmo,C,1,1,10,66,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6tmo,D,1,1,197,1536,1,197,binder,D,binder,
+6tmo,E,1,1,244,1936,1,244,binder,E,binder,
+6tro,A,1,1,179,1474,1,179,mhc,A,mhc,
+6tro,C,1,1,10,80,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6tro,D,1,4,127,985,2,143,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6tro,D,2,4,17,130,149,165,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6tro,D,3,4,27,212,168,194,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6tro,D,4,4,18,138,200,217,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6tro,E,1,1,242,1957,4,256,binder,E,binder,
+6uj9,A,1,1,179,1471,2,180,mhc,A,mhc,
+6uj9,C,1,1,10,74,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6uj9,E,1,1,213,1642,1,213,binder,E,binder,
+6uj9,D,1,1,218,1640,1,218,binder,D,binder,
+6uln,A,1,1,179,1478,1,179,mhc,A,mhc,
+6uln,C,1,1,9,53,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6uln,D,1,1,189,1460,5,193,binder,D,binder,
+6uln,E,1,1,240,1916,3,242,binder,E,binder,
+6ulr,A,1,1,178,1466,1,178,mhc,A,mhc,
+6ulr,C,1,1,9,53,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6ulr,D,1,1,188,1455,6,193,binder,D,binder,
+6ulr,E,1,1,241,1919,3,243,binder,E,binder,
+6uon,D,1,1,199,1551,3,201,binder,D,binder,
+6uon,E,1,1,238,1904,3,240,binder,E,binder,
+6uon,A,1,1,179,1478,1,179,mhc,A,mhc,
+6uon,C,1,1,10,61,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6v3j,A,1,1,180,1460,1,180,mhc,A,mhc,
+6v3j,C,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6v3j,D,1,1,288,2253,7,294,binder,D,binder,
+6v7y,A,1,1,174,1380,6,179,mhc,A,mhc,
+6v7y,E,1,1,126,952,2,127,binder,E,binder,
+6v7y,F,1,1,1,60,273,273,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6v7z,A,1,1,177,1417,3,179,mhc,A,mhc,
+6v7z,C,1,1,117,855,1,117,binder,C,binder,
+6v7z,F,1,1,1,60,277,277,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6v80,A,1,1,177,1401,1,177,mhc,A,mhc,
+6v80,C,1,2,129,997,4,132,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6v80,C,2,2,69,517,137,205,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6v80,D,1,2,110,847,1,110,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6v80,D,2,2,130,1001,112,241,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6v80,E,1,2,42,284,1,42,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6v80,E,2,2,75,567,44,118,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6v80,G,1,1,1,60,275,275,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6vm7,A,1,1,180,1478,1,180,mhc,A,mhc,
+6vm7,C,1,1,9,71,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6vm7,D,1,2,192,1516,3,194,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vm7,D,2,2,5,44,199,203,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vm7,E,1,1,241,1937,2,242,binder,E,binder,
+6vm8,A,1,1,180,1478,1,180,mhc,A,mhc,
+6vm8,C,1,1,9,72,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6vm8,E,1,1,241,1937,2,242,binder,E,binder,
+6vm8,D,1,2,192,1516,3,194,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vm8,D,2,2,4,36,200,203,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vm9,A,1,1,180,1478,1,180,mhc,A,mhc,
+6vm9,C,1,1,9,72,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6vm9,D,1,1,201,1561,2,202,binder,D,binder,
+6vm9,E,1,1,240,1925,2,241,binder,E,binder,
+6vma,A,1,1,180,1478,1,180,mhc,A,mhc,
+6vma,C,1,1,9,71,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6vma,D,1,1,201,1561,2,202,binder,D,binder,
+6vma,E,1,1,239,1917,2,240,binder,E,binder,
+6vmc,A,1,1,180,1478,1,180,mhc,A,mhc,
+6vmc,C,1,1,9,72,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6vmc,D,1,1,201,1561,2,202,binder,D,binder,
+6vmc,E,1,1,240,1925,2,241,binder,E,binder,
+6vmx,A,1,1,179,1471,1,179,mhc,A,mhc,
+6vmx,C,1,1,9,83,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6vmx,D,1,1,203,1591,0,216,binder,D,binder,
+6vmx,E,1,1,243,1943,1,256,binder,E,binder,
+6vqo,A,1,1,179,1458,1,179,mhc,A,mhc,
+6vqo,C,1,3,127,991,2,128,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vqo,C,2,3,48,360,134,181,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vqo,C,3,3,18,142,185,202,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vqo,D,1,1,240,1882,3,242,binder,D,binder,
+6vqo,E,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6vrm,A,1,1,179,1447,1,179,mhc,A,mhc,
+6vrm,C,1,4,120,919,2,121,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vrm,C,2,4,2,13,123,124,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vrm,C,3,4,45,328,132,176,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vrm,C,4,4,16,128,185,200,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vrm,D,1,1,244,1865,2,245,binder,D,binder,
+6vrm,E,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6vrn,A,1,1,180,1478,1,180,mhc,A,mhc,
+6vrn,C,1,2,54,442,2,55,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vrn,C,2,2,134,1010,62,195,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6vrn,D,1,1,242,1907,2,243,binder,D,binder,
+6vrn,E,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6w9u,A,1,1,175,1461,3,177,mhc,A,mhc,
+6w9u,C,1,1,199,1550,2,200,binder,C,binder,
+6w9u,D,1,1,244,1912,1,244,binder,D,binder,
+6w9u,E,1,1,1,16,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6w9v,A,1,1,175,1458,3,177,mhc,A,mhc,
+6w9v,C,1,1,201,1560,2,202,binder,C,binder,
+6w9v,D,1,1,244,1901,1,244,binder,D,binder,
+6wna,A,1,1,170,1360,2,171,mhc,A,mhc,
+6wna,C,1,3,29,231,238,266,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6wna,C,2,3,55,460,271,325,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6wna,C,3,3,116,930,329,444,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6wol,C,1,1,209,1667,237,445,binder,C,binder,
+6wol,A,1,1,168,1344,2,169,mhc,A,mhc,
+6xqp,A,1,1,175,1460,1,175,mhc,A,mhc,
+6xqp,C,1,2,122,927,4,125,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6xqp,C,2,2,71,525,131,201,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6xqp,D,1,1,246,1922,2,247,binder,D,binder,
+6xqp,E,1,1,1,22,244,244,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6zkw,A,1,1,178,1462,1,178,mhc,A,mhc,
+6zkw,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6zkw,D,1,2,181,1368,1,197,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6zkw,D,2,2,7,48,200,206,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6zkw,E,1,1,243,1919,2,256,binder,E,binder,
+6zkx,A,1,1,178,1457,1,178,mhc,A,mhc,
+6zkx,C,1,1,12,83,179,190,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6zkx,D,1,1,190,1440,191,380,binder,D,binder,
+6zkx,E,1,1,245,1940,381,625,binder,E,binder,
+6zky,A,1,1,178,1462,1,178,mhc,A,mhc,
+6zky,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6zky,D,1,1,189,1430,2,206,binder,D,binder,
+6zky,E,1,1,244,1927,1,256,binder,E,binder,
+6zkz,A,1,1,178,1457,1,178,mhc,A,mhc,
+6zkz,C,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+6zkz,D,1,2,182,1376,1,198,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6zkz,D,2,2,7,48,200,206,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+6zkz,E,1,1,243,1919,2,256,binder,E,binder,
+7bbg,A,1,1,180,1478,1,180,mhc,A,mhc,
+7bbg,C,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7bbg,D,1,2,133,998,2,134,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7bbg,D,2,2,82,605,142,223,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7bbg,E,1,1,212,1633,1,212,binder,E,binder,
+7bh8,A,1,1,179,1466,1,179,mhc,A,mhc,
+7bh8,E,1,1,225,1696,1,215,binder,E,binder,
+7bh8,F,1,1,214,1663,1,214,binder,F,binder,
+7bh8,G,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7c9v,B,1,1,276,2211,9,284,binder,B,binder,
+7c9v,C,1,1,251,1949,11,261,binder,C,binder,
+7c9v,D,1,1,238,1836,1,238,binder,D,binder,
+7c9v,A,1,1,169,1352,2,170,mhc,A,mhc,
+7duu,A,1,1,179,1475,1,179,mhc,A,mhc,
+7duu,C,1,1,9,62,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7duu,D,1,2,141,1096,2,142,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7duu,D,2,2,55,429,146,200,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7dzm,A,1,1,178,1455,3,180,mhc,A,mhc,
+7dzm,C,1,1,9,71,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7dzm,D,1,1,241,1919,3,243,binder,D,binder,
+7dzm,E,1,1,201,1566,3,203,binder,E,binder,
+7dzn,A,1,1,179,1462,1,179,mhc,A,mhc,
+7dzn,C,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7dzn,D,1,1,241,1919,3,243,binder,D,binder,
+7dzn,E,1,1,202,1572,3,204,binder,E,binder,
+7fi5,A,1,1,175,1443,1,175,mhc,A,mhc,
+7fi5,B,1,1,124,1004,176,299,binder,B,binder,
+7fi5,C,1,1,133,1076,300,432,binder,C,binder,
+7fi6,A,1,1,176,1443,1,176,mhc,A,mhc,
+7fi6,B,1,1,123,997,177,299,binder,B,binder,
+7fi6,C,1,1,131,1061,300,430,binder,C,binder,
+7fi7,A,1,1,174,1430,1,174,mhc,A,mhc,
+7fi7,B,1,1,124,1004,175,298,binder,B,binder,
+7fi7,C,1,1,133,1076,299,431,binder,C,binder,
+7fi8,A,1,1,175,1441,1,175,mhc,A,mhc,
+7fi8,B,1,1,123,997,176,298,binder,B,binder,
+7fi8,C,1,1,125,1012,299,423,binder,C,binder,
+7fi9,A,1,1,174,1438,1,174,mhc,A,mhc,
+7fi9,B,1,1,124,1004,175,298,binder,B,binder,
+7fi9,C,1,1,136,1101,299,434,binder,C,binder,
+7k80,A,1,1,180,1459,1,180,mhc,A,mhc,
+7k80,C,1,1,8,75,1,8,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7k80,D,1,1,290,2268,6,295,binder,D,binder,
+7k81,D,1,2,203,1578,6,208,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7k81,D,2,2,77,602,218,294,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7k81,A,1,1,180,1453,1,180,mhc,A,mhc,
+7k81,C,1,1,8,75,1,8,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7l1d,D,1,2,121,927,8,128,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7l1d,D,2,2,66,510,133,198,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7l1d,E,1,1,247,1937,3,249,binder,E,binder,
+7l1d,A,1,1,180,1466,1,180,mhc,A,mhc,
+7l1d,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7lli,A,1,1,176,1478,3,178,mhc,A,mhc,
+7lli,C,1,1,237,1907,14,250,binder,C,binder,
+7lli,D,1,1,212,1685,3,214,binder,D,binder,
+7lli,E,1,1,1,22,264,264,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7llj,C,1,1,236,1899,14,249,binder,C,binder,
+7llj,D,1,2,137,1101,2,138,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7llj,D,2,2,74,578,140,213,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7llj,A,1,1,176,1478,3,178,mhc,A,mhc,
+7llj,E,1,1,1,16,264,264,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n1e,A,1,1,180,1470,1,180,mhc,A,mhc,
+7n1e,C,1,1,9,78,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n1e,D,1,1,200,1579,1,200,binder,D,binder,
+7n1e,E,1,1,243,1916,1,243,binder,E,binder,
+7n1f,D,1,2,125,983,2,126,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n1f,D,2,2,72,559,128,199,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n1f,E,1,1,240,1934,2,241,binder,E,binder,
+7n1f,A,1,1,180,1472,1,180,mhc,A,mhc,
+7n1f,C,1,1,9,82,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n2n,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n2n,A,1,1,180,1469,1,180,mhc,A,mhc,
+7n2n,D,1,3,131,992,2,132,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2n,D,2,3,47,370,139,185,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2n,D,3,3,18,138,189,206,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2n,E,1,1,241,1916,3,243,binder,E,binder,
+7n2o,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n2o,A,1,1,180,1469,1,180,mhc,A,mhc,
+7n2o,D,1,2,132,1001,2,133,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2o,D,2,2,70,545,138,207,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2o,E,1,1,241,1916,3,243,binder,E,binder,
+7n2p,A,1,1,180,1469,1,180,mhc,A,mhc,
+7n2p,C,1,1,9,66,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n2p,D,1,2,124,951,2,125,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2p,D,2,2,73,566,130,202,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2p,E,1,1,241,1910,3,243,binder,E,binder,
+7n2q,D,1,1,201,1551,2,202,binder,D,binder,
+7n2q,E,1,1,238,1893,4,241,binder,E,binder,
+7n2q,A,1,1,180,1469,1,180,mhc,A,mhc,
+7n2q,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n2r,D,1,2,125,961,2,126,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2r,D,2,2,70,539,132,201,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2r,E,1,2,241,1914,2,242,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2r,E,2,2,1,9,301,301,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2r,A,1,1,180,1469,1,180,mhc,A,mhc,
+7n2r,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n2s,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n2s,A,1,1,180,1469,1,180,mhc,A,mhc,
+7n2s,D,1,5,132,995,2,133,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2s,D,2,5,11,88,138,148,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2s,D,3,5,12,94,156,167,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2s,D,4,5,22,164,174,195,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2s,D,5,5,4,35,203,206,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7n2s,E,1,1,239,1905,3,241,binder,E,binder,
+7n6e,A,1,1,180,1442,1,180,mhc,A,mhc,
+7n6e,C,1,1,9,82,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7n6e,D,1,1,199,1552,1,219,binder,D,binder,
+7n6e,E,1,1,239,1888,3,256,binder,E,binder,
+7ndq,A,1,1,179,1466,1,179,mhc,A,mhc,
+7ndq,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7ndq,D,1,2,177,1383,3,195,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ndq,D,2,2,8,59,198,205,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ndq,E,1,1,241,1944,3,258,binder,E,binder,
+7ndt,A,1,1,177,1449,1,177,mhc,A,mhc,
+7ndt,C,1,1,9,71,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7ndt,D,1,1,190,1483,3,209,binder,D,binder,
+7ndt,E,1,1,240,1924,3,258,binder,E,binder,
+7ndu,A,1,1,178,1453,1,178,mhc,A,mhc,
+7ndu,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7ndu,D,1,2,177,1383,3,195,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ndu,D,2,2,7,48,198,204,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ndu,E,1,1,241,1944,3,258,binder,E,binder,
+7nme,A,1,1,180,1459,1,180,mhc,A,mhc,
+7nme,C,1,1,9,78,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7nme,D,1,1,191,1495,3,193,binder,D,binder,
+7nme,E,1,1,240,1943,3,242,binder,E,binder,
+7nmf,A,1,1,180,1459,1,180,mhc,A,mhc,
+7nmf,C,1,1,9,78,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7nmf,D,1,1,194,1515,2,195,binder,D,binder,
+7nmf,E,1,1,240,1943,3,242,binder,E,binder,
+7nmg,A,1,1,180,1459,1,180,mhc,A,mhc,
+7nmg,C,1,1,9,81,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7nmg,D,1,1,192,1499,2,193,binder,D,binder,
+7nmg,E,1,1,240,1943,3,242,binder,E,binder,
+7nui,A,1,1,180,1464,1,180,mhc,A,mhc,
+7nui,C,1,1,9,85,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7ow5,A,1,1,179,1469,1,179,mhc,A,mhc,
+7ow5,C,1,1,10,59,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7ow5,D,1,3,157,1253,1,157,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ow5,D,2,3,27,215,159,185,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ow5,D,3,3,7,48,189,195,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ow5,E,1,1,246,1942,0,245,binder,E,binder,
+7ow6,A,1,1,180,1473,1,180,mhc,A,mhc,
+7ow6,C,1,1,10,63,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7ow6,D,1,4,152,1215,1,152,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ow6,D,2,4,11,86,157,167,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ow6,D,3,4,11,83,175,185,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ow6,D,4,4,7,48,189,195,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ow6,E,1,1,245,1934,0,244,binder,E,binder,
+7pb2,A,1,1,179,1469,1,179,mhc,A,mhc,
+7pb2,C,1,1,10,63,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7pb2,D,1,2,144,1148,2,145,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7pb2,D,2,2,19,145,156,184,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7pb2,E,1,1,244,1928,1,244,binder,E,binder,
+7pbc,A,1,1,179,2801,1,179,mhc,A,mhc,
+7pbc,B,1,1,201,2960,3,203,binder,B,binder,
+7pbc,C,1,1,240,3634,1,240,binder,C,binder,
+7pbc,E,1,1,9,138,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7pbe,A,1,1,180,1478,1,180,mhc,A,mhc,
+7pbe,C,1,1,9,82,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7pbe,D,1,1,199,1564,3,201,binder,D,binder,
+7pbe,E,1,1,242,1945,2,243,binder,E,binder,
+7pdw,B,1,1,200,2963,3,202,binder,B,binder,
+7pdw,C,1,1,238,3626,3,240,binder,C,binder,
+7pdw,E,1,1,9,138,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7pdw,A,1,1,179,2808,1,179,mhc,A,mhc,
+7phr,B,1,1,243,1898,9,251,binder,B,binder,
+7phr,C,1,1,285,2252,2,286,binder,C,binder,
+7phr,A,1,1,180,1478,1,180,mhc,A,mhc,
+7phr,E,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7q99,A,1,1,180,1478,1,180,mhc,A,mhc,
+7q99,C,1,1,10,72,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7q99,D,1,1,198,1531,3,200,binder,D,binder,
+7q99,E,1,1,244,1926,1,244,binder,E,binder,
+7q9a,A,1,1,180,1478,1,180,mhc,A,mhc,
+7q9a,C,1,1,10,72,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7q9a,D,1,1,199,1540,2,200,binder,D,binder,
+7q9a,E,1,1,244,1926,1,244,binder,E,binder,
+7q9b,A,1,1,180,1478,1,180,mhc,A,mhc,
+7q9b,C,1,1,10,66,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7q9b,D,1,1,193,1501,1,193,binder,D,binder,
+7q9b,E,1,1,245,1942,1,245,binder,E,binder,
+7qpd,F,1,4,28,197,1,28,binder,F,binder,"WARNING: letter 'F' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7qpd,F,2,4,246,1840,33,278,binder,F,binder,"WARNING: letter 'F' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7qpd,F,3,4,52,386,291,348,binder,F,binder,"WARNING: letter 'F' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7qpd,F,4,4,22,146,358,379,binder,F,binder,"WARNING: letter 'F' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7qpd,A,1,1,178,1379,1,178,mhc,A,mhc,
+7qpj,A,1,1,180,2822,1,180,mhc,A,mhc,
+7qpj,E,1,1,9,138,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7qpj,B,1,1,200,2951,3,202,binder,B,binder,
+7qpj,C,1,1,238,3607,3,240,binder,C,binder,
+7r80,A,1,1,180,1427,1,180,mhc,A,mhc,
+7r80,E,1,1,9,73,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7r80,B,1,2,129,929,1,129,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7r80,B,2,2,71,530,133,203,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7r80,C,1,1,243,1801,1,243,binder,C,binder,
+7re7,A,1,1,180,1478,1,180,mhc,A,mhc,
+7re7,C,1,1,9,85,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7re7,D,1,1,218,1646,1,218,binder,D,binder,
+7re7,E,1,1,211,1569,2,212,binder,E,binder,
+7rk7,A,1,1,180,1478,1,180,mhc,A,mhc,
+7rk7,C,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7rk7,D,1,2,181,1412,8,188,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rk7,D,2,2,8,59,191,198,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rk7,E,1,1,247,1974,7,253,binder,E,binder,
+7rm4,A,1,1,180,1472,1,180,mhc,A,mhc,
+7rm4,C,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7rm4,D,1,1,243,1915,2,244,binder,D,binder,
+7rm4,E,1,1,200,1569,3,202,binder,E,binder,
+7rrg,A,1,1,180,1462,1,180,mhc,A,mhc,
+7rrg,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7rrg,D,1,3,146,1110,3,148,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rrg,D,2,3,26,206,153,178,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rrg,D,3,3,13,89,182,194,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rrg,E,1,4,124,980,3,126,binder,E,binder,"WARNING: letter 'E' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rrg,E,2,4,36,289,128,163,binder,E,binder,"WARNING: letter 'E' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rrg,E,3,4,52,428,165,216,binder,E,binder,"WARNING: letter 'E' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rrg,E,4,4,25,193,218,242,binder,E,binder,"WARNING: letter 'E' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rtr,A,1,1,180,1478,1,180,mhc,A,mhc,
+7rtr,C,1,1,9,82,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7rtr,D,1,1,197,1513,3,214,binder,D,binder,
+7rtr,E,1,1,239,1897,3,253,binder,E,binder,
+7rym,A,1,1,174,1437,1,174,mhc,A,mhc,
+7rym,C,1,3,130,1027,175,304,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rym,C,2,3,56,441,305,360,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7rym,C,3,3,49,407,361,409,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ryo,A,1,1,175,1411,2,176,mhc,A,mhc,
+7ryo,C,1,1,238,1817,11,248,binder,C,binder,
+7ryo,E,1,1,1,60,280,280,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7stf,D,1,1,216,1599,2,221,binder,D,binder,
+7stf,C,1,1,10,62,7,16,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7stf,E,1,1,214,1663,1,214,binder,E,binder,
+7stf,A,1,1,179,1462,1,179,mhc,A,mhc,
+7tr4,A,1,1,180,1478,1,180,mhc,A,mhc,
+7tr4,C,1,1,211,1578,1,211,binder,C,binder,
+7tr4,D,1,2,133,977,1,133,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7tr4,D,2,2,81,582,140,220,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7tr4,E,1,1,10,69,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7tue,A,1,1,180,1456,1,180,mhc,A,mhc,
+7tue,C,1,4,11,87,1,11,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7tue,C,2,4,8,60,20,27,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7tue,C,3,4,298,2250,34,331,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7tue,C,4,4,44,319,338,381,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ufj,A,1,1,174,1449,3,176,mhc,A,mhc,
+7ufj,C,1,3,125,967,1,125,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ufj,C,2,3,48,333,129,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ufj,C,3,3,21,137,179,199,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7ufj,D,1,1,242,1852,3,244,binder,D,binder,
+7ufj,E,1,1,1,11,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7xxa,A,1,1,165,1322,1,165,mhc,A,mhc,
+7xxa,B,1,1,276,2196,166,441,binder,B,binder,
+7xxa,D,1,1,250,1951,442,691,binder,D,binder,
+7xxa,C,1,1,276,2196,692,967,binder,C,binder,
+7xxa,F,1,1,238,1819,968,1205,binder,F,binder,
+7zt2,A,1,1,177,1489,1,177,mhc,A,mhc,
+7zt2,C,1,2,126,999,4,129,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt2,C,2,2,59,458,131,189,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt2,D,1,1,241,1916,2,242,binder,D,binder,
+7zt2,E,1,1,1,22,263,263,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7zt3,A,1,1,177,1485,2,178,mhc,A,mhc,
+7zt3,C,1,3,125,991,1,125,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt3,C,2,3,48,371,129,176,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt3,C,3,3,9,63,179,187,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt3,D,1,1,240,1908,2,241,binder,D,binder,
+7zt4,A,1,1,174,1455,3,176,mhc,A,mhc,
+7zt4,C,1,2,125,991,3,127,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt4,C,2,2,58,444,132,189,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt4,D,1,1,242,1924,1,242,binder,D,binder,
+7zt4,E,1,1,1,13,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7zt5,A,1,1,174,1461,3,176,mhc,A,mhc,
+7zt5,C,1,2,124,987,4,127,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt5,C,2,2,60,466,130,189,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt5,D,1,1,242,1924,1,242,binder,D,binder,
+7zt5,E,1,1,1,11,269,269,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7zt7,A,1,1,174,1461,3,176,mhc,A,mhc,
+7zt7,C,1,2,125,991,3,127,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt7,C,2,2,59,458,131,189,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt7,D,1,1,242,1924,1,242,binder,D,binder,
+7zt7,E,1,1,1,11,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7zt8,A,1,1,176,1478,3,178,mhc,A,mhc,
+7zt8,C,1,1,187,1469,1,187,binder,C,binder,
+7zt8,D,1,1,241,1916,2,242,binder,D,binder,
+7zt8,E,1,1,1,10,258,258,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+7zt9,A,1,1,176,1479,1,176,mhc,A,mhc,
+7zt9,C,1,2,126,998,177,302,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt9,C,2,2,59,459,303,361,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+7zt9,D,1,1,241,1917,362,602,binder,D,binder,
+7zt9,E,1,1,1,10,603,603,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8c44,A,1,1,166,1358,1,166,mhc,A,mhc,
+8c44,B,1,18,5,41,167,171,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,2,18,11,108,172,182,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,3,18,7,57,183,189,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,4,18,33,293,190,222,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,5,18,32,273,223,254,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,6,18,45,389,255,299,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,7,18,25,195,300,324,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,8,18,37,291,325,361,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,9,18,13,108,362,374,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,10,18,12,105,375,386,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,11,18,25,196,387,411,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,12,18,48,384,412,459,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,13,18,1,9,460,460,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,14,18,70,601,461,530,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,15,18,36,307,531,566,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,16,18,17,139,567,583,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,17,18,29,229,584,612,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,B,18,18,12,114,613,624,binder,B,binder,"WARNING: letter 'B' occurs in 18 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8c44,C,1,1,1,50,625,625,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8cx4,A,1,1,180,1469,1,180,mhc,A,mhc,
+8cx4,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8cx4,D,1,1,206,1553,2,207,binder,D,binder,
+8cx4,E,1,1,242,1922,2,243,binder,E,binder,
+8dnt,B,1,1,199,1548,3,201,binder,B,binder,
+8dnt,C,1,1,242,1894,3,244,binder,C,binder,
+8dnt,D,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8dnt,A,1,1,180,1478,1,180,mhc,A,mhc,
+8dv3,A,1,1,174,1346,6,179,mhc,A,mhc,
+8dv3,E,1,1,1,32,286,286,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8dv3,F,1,1,1,57,293,293,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8eb2,A,1,1,180,1478,1,180,mhc,A,mhc,
+8eb2,C,1,1,9,75,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8eb2,D,1,2,133,1027,1,133,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8eb2,D,2,2,82,601,138,219,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8eb2,E,1,1,217,1671,1,217,binder,E,binder,
+8ek5,A,1,1,180,1459,1,180,mhc,A,mhc,
+8ek5,C,1,1,9,81,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8ek5,D,1,2,108,800,113,220,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ek5,D,2,2,119,911,241,359,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8en8,A,1,1,180,1472,1,180,mhc,A,mhc,
+8en8,C,1,1,9,73,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8en8,D,1,1,205,1594,0,218,binder,D,binder,
+8en8,E,1,1,245,1937,3,257,binder,E,binder,
+8enh,A,1,1,179,1468,1,179,mhc,A,mhc,
+8enh,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8enh,D,1,1,205,1591,0,218,binder,D,binder,
+8enh,E,1,1,245,1937,3,257,binder,E,binder,
+8eo8,A,1,1,179,1468,1,179,mhc,A,mhc,
+8eo8,C,1,1,9,72,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8eo8,D,1,1,206,1597,-1,218,binder,D,binder,
+8eo8,E,1,1,246,1942,2,257,binder,E,binder,
+8es8,B,1,1,257,2008,2,258,binder,B,binder,
+8es8,C,1,1,287,2292,3,289,binder,C,binder,
+8es8,A,1,1,180,1478,1,180,mhc,A,mhc,
+8es8,E,1,1,10,80,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8es9,B,1,1,251,1972,2,252,binder,B,binder,
+8es9,C,1,1,287,2261,3,289,binder,C,binder,
+8es9,A,1,1,180,1478,1,180,mhc,A,mhc,
+8es9,E,1,1,10,80,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8f5a,A,1,1,180,1454,1,180,mhc,A,mhc,
+8f5a,C,1,1,203,1509,1,203,binder,C,binder,
+8f5a,D,1,1,238,1866,3,241,binder,D,binder,
+8f5a,E,1,1,10,82,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8fja,D,1,1,214,1645,1,214,binder,D,binder,
+8fja,E,1,2,135,1036,1,135,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8fja,E,2,2,79,584,143,221,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8fja,A,1,1,180,1478,1,180,mhc,A,mhc,
+8fja,C,1,1,10,80,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8fjb,A,1,1,180,1478,1,180,mhc,A,mhc,
+8fjb,C,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8fjb,E,1,2,131,993,1,131,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8fjb,E,2,2,76,562,141,216,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8fjb,D,1,1,214,1640,1,214,binder,D,binder,
+8gom,A,1,1,180,1474,1,180,mhc,A,mhc,
+8gom,C,1,1,9,78,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8gom,D,1,2,180,1400,1,180,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gom,D,2,2,11,81,183,193,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gom,E,1,1,244,1941,2,245,binder,E,binder,
+8gon,A,1,1,180,1470,1,180,mhc,A,mhc,
+8gon,C,1,1,9,79,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8gon,D,1,2,180,1402,1,180,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gon,D,2,2,10,73,183,192,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gon,E,1,1,245,1943,1,245,binder,E,binder,
+8gvb,B,1,4,148,1156,3,150,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvb,B,2,4,2,14,154,155,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvb,B,3,4,22,171,158,179,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvb,B,4,4,11,86,190,200,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvb,C,1,3,180,1450,4,183,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvb,C,2,3,30,263,188,217,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvb,C,3,3,25,201,221,245,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvb,A,1,1,179,1455,1,179,mhc,A,mhc,
+8gvb,E,1,1,8,75,1,8,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8gvg,B,1,1,203,1586,3,205,binder,B,binder,
+8gvg,C,1,2,182,1463,4,185,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvg,C,2,2,58,482,188,245,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvg,A,1,1,180,1459,1,180,mhc,A,mhc,
+8gvg,E,1,1,8,74,1,8,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8gvi,B,1,1,203,1589,3,205,binder,B,binder,
+8gvi,C,1,2,183,1470,3,185,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvi,C,2,2,58,482,188,245,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8gvi,A,1,1,180,1459,1,180,mhc,A,mhc,
+8gvi,E,1,1,8,75,1,8,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8qfy,A,1,1,179,1466,1,179,mhc,A,mhc,
+8qfy,C,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8qfy,D,1,1,187,1471,3,189,binder,D,binder,
+8qfy,E,1,1,241,1936,3,243,binder,E,binder,
+8rj5,A,1,1,180,1459,1,180,mhc,A,mhc,
+8rj5,C,1,1,9,91,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8rj5,D,1,1,204,1600,0,203,binder,D,binder,
+8rj5,E,1,1,245,1938,1,245,binder,E,binder,
+8rlt,A,1,1,179,1466,1,179,mhc,A,mhc,
+8rlt,C,1,1,9,72,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8rlt,D,1,3,129,995,2,130,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rlt,D,2,3,16,124,133,148,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rlt,D,3,3,39,302,152,190,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rlt,E,1,1,240,1910,3,242,binder,E,binder,
+8rlu,A,1,1,179,2831,1,179,mhc,A,mhc,
+8rlu,C,1,1,9,160,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8rlu,D,1,1,189,2857,2,190,binder,D,binder,
+8rlu,E,1,1,240,3728,3,242,binder,E,binder,
+8rlv,A,1,1,179,2831,1,179,mhc,A,mhc,
+8rlv,C,1,1,9,157,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8rlv,D,1,3,129,1963,2,130,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rlv,D,2,3,16,234,133,148,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rlv,D,3,3,39,581,152,190,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rlv,E,1,1,240,3728,3,242,binder,E,binder,
+8rro,B,1,1,202,1593,3,204,binder,B,binder,
+8rro,C,1,1,242,1958,4,245,binder,C,binder,
+8rro,A,1,1,180,1466,1,180,mhc,A,mhc,
+8rro,E,1,1,10,62,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8rwb,A,1,1,171,1378,1,171,mhc,A,mhc,
+8rwb,C,1,1,217,1612,21,237,binder,C,binder,
+8rwb,D,1,1,212,1623,20,231,binder,D,binder,
+8rym,A,1,1,180,1466,1,180,mhc,A,mhc,
+8rym,C,1,1,9,81,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8rym,D,1,4,146,1103,2,147,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rym,D,2,4,15,121,151,165,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rym,D,3,4,11,85,169,179,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rym,D,4,4,6,40,183,188,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rym,E,1,2,217,1714,3,219,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8rym,E,2,2,21,161,225,245,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryn,A,1,1,180,1473,1,180,mhc,A,mhc,
+8ryn,C,1,1,9,81,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8ryn,D,1,3,159,1206,2,160,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryn,D,2,3,4,35,162,165,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryn,D,3,3,23,170,170,192,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryn,E,1,1,242,1918,4,245,binder,E,binder,
+8ryo,A,1,1,180,1466,1,180,mhc,A,mhc,
+8ryo,C,1,1,9,81,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8ryo,D,1,3,146,1121,3,148,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryo,D,2,3,29,228,151,179,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryo,D,3,3,8,59,182,189,binder,D,binder,"WARNING: letter 'D' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryo,E,1,1,243,1923,3,245,binder,E,binder,
+8ryp,A,1,1,180,1466,1,180,mhc,A,mhc,
+8ryp,C,1,1,9,81,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8ryp,D,1,2,130,992,1,130,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryp,D,2,2,60,466,133,192,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryp,E,1,3,214,1700,4,217,binder,E,binder,"WARNING: letter 'E' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryp,E,2,3,4,39,220,223,binder,E,binder,"WARNING: letter 'E' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryp,E,3,3,19,139,226,244,binder,E,binder,"WARNING: letter 'E' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryq,A,1,1,180,1473,1,180,mhc,A,mhc,
+8ryq,C,1,1,9,81,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8ryq,D,1,2,140,1068,2,141,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryq,D,2,2,46,353,143,188,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ryq,E,1,1,241,1916,4,244,binder,E,binder,
+8sgb,A,1,1,175,1400,3,177,mhc,A,mhc,
+8sgb,C,1,1,205,1550,2,206,binder,C,binder,
+8sgb,D,1,1,241,1833,4,244,binder,D,binder,
+8sgb,F,1,1,1,56,275,275,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8sgm,A,1,1,175,1420,1,175,mhc,A,mhc,
+8sgm,C,1,1,203,1598,176,378,binder,C,binder,
+8sgm,D,1,2,77,632,379,455,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8sgm,D,2,2,159,1274,456,614,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8sgm,G,1,1,1,55,274,274,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8shi,A,1,1,179,1459,1,179,mhc,A,mhc,
+8shi,C,1,1,9,80,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8shi,D,1,1,184,1403,18,201,binder,D,binder,
+8shi,E,1,1,240,1896,3,242,binder,E,binder,
+8sos,A,1,1,177,1424,3,179,mhc,A,mhc,
+8sos,D,1,1,127,974,1,127,binder,D,binder,
+8sos,B,1,1,1,56,269,269,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8t6m,B,1,1,106,818,26,131,binder,B,binder,
+8t6m,C,1,1,126,970,17,142,binder,C,binder,
+8t6m,D,1,1,107,817,25,131,binder,D,binder,
+8t6m,E,1,1,121,945,17,137,binder,E,binder,
+8t6m,A,1,1,180,1465,1,180,mhc,A,mhc,
+8t6m,G,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8t7r,H,1,1,205,1535,2,206,binder,H,binder,
+8t7r,I,1,2,140,1081,1,140,binder,I,binder,"WARNING: letter 'I' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8t7r,I,2,2,83,609,143,225,binder,I,binder,"WARNING: letter 'I' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8t7r,A,1,1,180,1465,1,180,mhc,A,mhc,
+8t7r,D,1,1,9,76,401,409,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8tm0,A,1,1,173,1427,1,173,mhc,A,mhc,
+8tm0,B,1,1,253,2046,174,426,binder,B,binder,
+8tm2,A,1,1,177,1457,1,177,mhc,A,mhc,
+8tm2,B,1,1,253,2046,178,430,binder,B,binder,
+8tmu,A,1,1,179,1437,1,179,mhc,A,mhc,
+8tmu,D,1,1,10,75,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8tmu,C,1,1,204,1554,1,204,binder,C,binder,
+8tnj,A,1,1,178,2724,110,287,mhc,A,mhc,
+8tnj,B,1,1,212,3173,2,213,binder,B,binder,
+8tnj,C,1,2,134,1997,4,137,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8tnj,C,2,2,79,1166,146,224,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8tnj,F,1,1,9,149,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8udr,A,1,1,180,2832,1,180,mhc,A,mhc,
+8udr,C,1,1,10,61,7,16,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8udr,D,1,2,217,3247,21,242,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8udr,D,2,2,1,41,301,301,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8udr,E,1,1,213,3112,23,238,binder,E,binder,
+8v4z,A,1,1,179,1468,1,179,mhc,A,mhc,
+8v4z,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8v4z,D,1,1,197,1533,2,214,binder,D,binder,
+8v4z,E,1,1,242,1921,3,256,binder,E,binder,
+8v50,A,1,1,179,1468,1,179,mhc,A,mhc,
+8v50,C,1,1,9,72,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8v50,D,1,1,197,1534,2,214,binder,D,binder,
+8v50,E,1,1,242,1921,3,256,binder,E,binder,
+8v51,A,1,1,180,1472,1,180,mhc,A,mhc,
+8v51,C,1,1,9,73,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8v51,D,1,1,198,1536,2,215,binder,D,binder,
+8v51,E,1,1,242,1921,3,256,binder,E,binder,
+8vr9,A,1,1,180,1466,1,180,mhc,A,mhc,
+8vr9,C,1,1,9,53,8,16,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8vr9,D,1,1,107,814,4,110,binder,D,binder,
+8vr9,E,1,2,117,876,1,117,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8vr9,E,2,2,1,41,301,301,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8vra,A,1,1,178,1449,1,178,mhc,A,mhc,
+8vra,C,1,1,10,60,7,16,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8vra,D,1,2,106,803,3,108,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8vra,D,2,2,1,41,301,301,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8vra,E,1,1,118,884,1,118,binder,E,binder,
+8vrb,A,1,1,180,1473,1,180,mhc,A,mhc,
+8vrb,C,1,1,10,60,7,16,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8vrb,D,1,1,106,803,4,109,binder,D,binder,
+8vrb,E,1,2,117,876,1,117,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8vrb,E,2,2,1,41,301,301,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8y6x,A,1,1,176,1486,3,178,mhc,A,mhc,
+8y6x,C,1,3,125,990,2,126,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8y6x,C,2,3,49,385,129,177,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8y6x,C,3,3,20,157,179,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8y6x,D,1,1,242,1918,3,244,binder,D,binder,
+8y6x,E,1,1,1,45,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8ye4,A,1,1,180,1440,1,180,mhc,A,mhc,
+8ye4,C,1,1,9,90,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8ye4,D,1,2,138,1054,2,139,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ye4,D,2,2,45,322,143,187,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+8ye4,E,1,1,238,1877,1,238,binder,E,binder,
+8yiv,A,1,1,180,1465,1,180,mhc,A,mhc,
+8yiv,C,1,1,10,80,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8yiv,D,1,1,202,1567,1,202,binder,D,binder,
+8yiv,E,1,1,247,1985,0,246,binder,E,binder,
+8yj2,A,1,1,180,1459,1,180,mhc,A,mhc,
+8yj2,C,1,1,10,82,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8yj2,E,1,1,245,1968,2,246,binder,E,binder,
+8yj2,D,1,1,202,1578,1,202,binder,D,binder,
+8zox,A,1,1,174,1352,3,176,mhc,A,mhc,
+8zox,C,1,1,202,1602,3,217,binder,C,binder,
+8zox,D,1,1,244,1943,3,254,binder,D,binder,
+8zox,E,1,1,1,26,272,272,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+8zox,F,1,1,1,46,302,302,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bl2,A,1,1,180,1452,1,180,mhc,A,mhc,
+9bl2,C,1,1,10,75,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bl2,D,1,1,289,2196,6,294,binder,D,binder,
+9bl3,A,1,1,180,1444,1,180,mhc,A,mhc,
+9bl3,C,1,1,10,75,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bl3,D,1,2,234,1791,6,239,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl3,D,2,2,55,429,241,295,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl4,A,1,1,180,1448,1,180,mhc,A,mhc,
+9bl4,C,1,1,10,75,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bl4,D,1,4,36,288,6,41,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl4,D,2,4,165,1239,44,208,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl4,D,3,4,45,345,216,260,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl4,D,4,4,32,240,263,294,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl5,A,1,1,180,1445,1,180,mhc,A,mhc,
+9bl5,C,1,1,9,92,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bl5,D,1,4,208,1570,7,214,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl5,D,2,4,23,160,216,238,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl5,D,3,4,22,145,242,263,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl5,D,4,4,28,211,267,294,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl6,A,1,1,180,1427,1,180,mhc,A,mhc,
+9bl6,C,1,1,9,91,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bl6,D,1,8,25,177,7,31,binder,D,binder,"WARNING: letter 'D' occurs in 8 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl6,D,2,8,7,62,36,42,binder,D,binder,"WARNING: letter 'D' occurs in 8 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl6,D,3,8,14,82,44,57,binder,D,binder,"WARNING: letter 'D' occurs in 8 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl6,D,4,8,23,155,59,81,binder,D,binder,"WARNING: letter 'D' occurs in 8 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl6,D,5,8,130,968,84,213,binder,D,binder,"WARNING: letter 'D' occurs in 8 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl6,D,6,8,19,134,219,237,binder,D,binder,"WARNING: letter 'D' occurs in 8 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl6,D,7,8,20,139,242,261,binder,D,binder,"WARNING: letter 'D' occurs in 8 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl6,D,8,8,28,213,266,293,binder,D,binder,"WARNING: letter 'D' occurs in 8 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl9,A,1,1,179,1424,1,179,mhc,A,mhc,
+9bl9,C,1,1,8,75,1,8,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bl9,D,1,4,203,1522,7,209,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl9,D,2,4,22,156,219,240,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl9,D,3,4,22,160,242,263,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bl9,D,4,4,28,221,266,293,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bla,A,1,1,180,1419,1,180,mhc,A,mhc,
+9bla,C,1,1,8,75,1,8,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bla,D,1,5,131,1018,7,137,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bla,D,2,5,73,509,140,212,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bla,D,3,5,22,146,219,240,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bla,D,4,5,15,81,244,258,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bla,D,5,5,23,182,269,291,binder,D,binder,"WARNING: letter 'D' occurs in 5 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9btx,A,1,1,173,1443,3,175,mhc,A,mhc,
+9btx,C,1,1,200,1549,1,200,binder,C,binder,
+9btx,D,1,1,245,1912,1,245,binder,D,binder,
+9btx,E,1,1,1,9,267,267,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bty,A,1,1,175,1459,3,177,mhc,A,mhc,
+9bty,C,1,1,201,1545,1,201,binder,C,binder,
+9bty,D,1,1,244,1882,1,244,binder,D,binder,
+9bty,E,1,1,1,11,265,265,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9btz,A,1,1,174,1439,3,176,mhc,A,mhc,
+9btz,C,1,1,200,1528,2,201,binder,C,binder,
+9btz,D,1,1,245,1885,1,245,binder,D,binder,
+9btz,E,1,1,1,7,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bu0,A,1,1,173,1444,3,175,mhc,A,mhc,
+9bu0,C,1,1,200,1543,1,200,binder,C,binder,
+9bu0,D,1,1,244,1907,2,245,binder,D,binder,
+9bu0,E,1,1,1,8,263,263,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9bys,A,1,1,176,1465,3,178,mhc,A,mhc,
+9bys,B,1,6,110,856,3,112,binder,B,binder,"WARNING: letter 'B' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bys,B,2,6,13,94,117,129,binder,B,binder,"WARNING: letter 'B' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bys,B,3,6,19,134,138,156,binder,B,binder,"WARNING: letter 'B' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bys,B,4,6,12,86,165,176,binder,B,binder,"WARNING: letter 'B' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bys,B,5,6,12,82,181,192,binder,B,binder,"WARNING: letter 'B' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bys,B,6,6,30,201,209,238,binder,B,binder,"WARNING: letter 'B' occurs in 6 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bys,C,1,3,119,934,1,119,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bys,C,2,3,46,328,130,175,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bys,C,3,3,8,56,187,194,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9bys,E,1,1,1,22,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9c3e,A,1,1,178,1469,1,178,mhc,A,mhc,
+9c3e,B,1,1,252,1959,179,430,binder,B,binder,
+9c3e,C,1,1,281,2199,431,711,binder,C,binder,
+9c3e,D,1,1,9,76,712,720,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9c42,A,1,1,175,1445,3,177,mhc,A,mhc,
+9c42,C,1,1,201,1515,1,201,binder,C,binder,
+9c42,D,1,1,244,1858,1,244,binder,D,binder,
+9c42,E,1,1,1,28,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9c96,A,1,1,177,1461,1,177,mhc,A,mhc,
+9c96,C,1,9,14,110,178,191,binder,C,binder,"WARNING: letter 'C' occurs in 9 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9c96,C,2,9,16,123,192,207,binder,C,binder,"WARNING: letter 'C' occurs in 9 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9c96,C,3,9,52,387,208,259,binder,C,binder,"WARNING: letter 'C' occurs in 9 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9c96,C,4,9,22,186,260,281,binder,C,binder,"WARNING: letter 'C' occurs in 9 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9c96,C,5,9,10,70,282,291,binder,C,binder,"WARNING: letter 'C' occurs in 9 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9c96,C,6,9,48,370,292,339,binder,C,binder,"WARNING: letter 'C' occurs in 9 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9c96,C,7,9,22,178,340,361,binder,C,binder,"WARNING: letter 'C' occurs in 9 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9c96,C,8,9,31,216,362,392,binder,C,binder,"WARNING: letter 'C' occurs in 9 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9c96,C,9,9,20,148,393,412,binder,C,binder,"WARNING: letter 'C' occurs in 9 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9c96,D,1,1,6,48,413,418,unmatched,,unknown_ligand,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9c9d,A,1,1,176,1474,3,178,mhc,A,mhc,
+9c9d,C,1,1,200,1550,1,200,binder,C,binder,
+9c9d,D,1,1,244,1906,1,244,binder,D,binder,
+9c9d,F,1,1,1,16,269,269,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9cgr,A,1,1,176,1465,3,178,mhc,A,mhc,
+9cgr,C,1,1,200,1559,2,201,binder,C,binder,
+9cgr,D,1,1,244,1882,1,244,binder,D,binder,
+9cgr,E,1,1,1,11,267,267,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9d73,A,1,1,180,1470,1,180,mhc,A,mhc,
+9d73,E,1,1,9,78,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9d73,C,1,1,214,1588,1,214,binder,C,binder,
+9d73,D,1,1,212,1622,1,212,binder,D,binder,
+9d74,A,1,1,180,1448,1,180,mhc,A,mhc,
+9d74,C,1,2,126,954,1,126,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9d74,C,2,2,80,508,135,214,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9d74,D,1,1,211,1557,1,211,binder,D,binder,
+9d74,E,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9d95,A,1,1,180,1477,1,180,mhc,A,mhc,
+9d95,C,1,1,10,83,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9d95,D,1,4,125,950,3,142,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9d95,D,2,4,50,361,146,195,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9d95,D,3,4,18,131,198,215,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9d95,D,4,4,1,19,304,304,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9d95,E,1,2,182,1346,2,193,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9d95,E,2,2,59,457,198,256,binder,E,binder,"WARNING: letter 'E' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9d96,A,1,1,180,1465,1,180,mhc,A,mhc,
+9d96,C,1,1,10,80,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9d96,D,1,1,289,2209,6,294,binder,D,binder,
+9d97,D,1,1,289,2223,6,294,binder,D,binder,
+9d97,A,1,1,178,1436,1,178,mhc,A,mhc,
+9d97,C,1,1,9,85,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9dbt,A,1,1,171,1369,2,172,mhc,A,mhc,
+9dbt,C,1,1,215,1687,430,644,binder,C,binder,
+9dl1,B,1,2,85,720,1,85,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9dl1,B,2,2,33,291,94,126,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9dl1,D,1,1,124,1059,1,124,binder,D,binder,
+9dl1,A,1,1,180,1478,1,180,mhc,A,mhc,
+9dl1,F,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9ek6,A,1,1,173,1446,3,175,mhc,A,mhc,
+9ek6,C,1,1,201,1565,1,201,binder,C,binder,
+9ek6,D,1,1,244,1905,1,244,binder,D,binder,
+9ek6,E,1,1,1,9,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9ek7,A,1,1,173,1452,3,175,mhc,A,mhc,
+9ek7,B,1,1,200,1543,1,200,binder,B,binder,
+9ek7,C,1,1,244,1911,1,244,binder,C,binder,
+9ek7,E,1,1,1,17,267,267,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9f13,A,1,1,179,1469,1,179,mhc,A,mhc,
+9f13,E,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9fe1,A,1,1,180,2854,1,180,mhc,A,mhc,
+9fe1,C,1,1,9,159,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9fe1,D,1,1,157,2352,13,169,binder,D,binder,
+9gv6,A,1,1,180,1478,1,180,mhc,A,mhc,
+9gv6,C,1,1,9,79,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9gv6,D,1,1,185,1452,4,188,binder,D,binder,
+9gv6,E,1,1,245,1955,3,247,binder,E,binder,
+9gv7,A,1,1,180,1478,1,180,mhc,A,mhc,
+9gv7,C,1,1,11,74,1,11,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9gv7,D,1,2,179,1393,1,179,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9gv7,D,2,2,8,59,184,191,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9gv7,E,1,1,241,1921,3,243,binder,E,binder,
+9hi7,A,1,1,174,1460,3,176,mhc,A,mhc,
+9hi7,C,1,1,193,1527,7,199,binder,C,binder,
+9hi7,D,1,1,245,1961,3,247,binder,D,binder,
+9hkq,A,1,1,180,1479,1,180,mhc,A,mhc,
+9hkq,B,1,1,9,75,181,189,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9hkq,D,1,1,112,859,190,301,binder,D,binder,
+9hlj,D,1,1,179,1402,6,184,binder,D,binder,
+9hlj,E,1,1,244,1921,1,244,binder,E,binder,
+9hlj,A,1,1,179,1469,1,179,mhc,A,mhc,
+9hlj,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9j4t,A,1,1,178,1470,2,179,mhc,A,mhc,
+9j4t,C,1,1,9,94,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9j4t,D,1,2,32,257,8,39,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9j4t,D,2,2,160,1224,42,201,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9j4t,E,1,1,243,1940,0,242,binder,E,binder,
+9j4u,A,1,1,180,1478,1,180,mhc,A,mhc,
+9j4u,D,1,2,124,942,3,126,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9j4u,D,2,2,71,550,129,199,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9j4u,E,1,1,240,1912,2,241,binder,E,binder,
+9j4u,C,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9k2i,A,1,1,180,1478,1,180,mhc,A,mhc,
+9k2i,C,1,1,9,72,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9k2i,D,1,1,200,1561,3,202,binder,D,binder,
+9k2i,E,1,1,245,1962,1,245,binder,E,binder,
+9k2r,A,1,1,177,1458,1,177,mhc,A,mhc,
+9k2r,C,1,1,11,94,178,188,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9k2r,D,1,2,190,1505,189,378,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9k2r,D,2,2,9,77,379,387,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9k2r,E,1,1,241,1929,388,628,binder,E,binder,
+9k2s,A,1,1,177,1459,1,177,mhc,A,mhc,
+9k2s,D,1,1,10,82,178,187,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9k2s,C,1,4,78,622,188,265,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9k2s,C,2,4,52,385,266,317,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9k2s,C,3,4,23,178,318,340,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9k2s,C,4,4,30,238,341,370,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9l4h,A,1,1,179,1469,1,179,mhc,A,mhc,
+9l4h,C,1,1,8,63,1,8,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9l4h,D,1,4,78,628,5,82,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9l4h,D,2,4,53,390,89,141,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9l4h,D,3,4,7,52,147,153,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9l4h,D,4,4,42,327,159,200,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9l4i,A,1,1,179,1471,1,179,mhc,A,mhc,
+9l4i,C,1,1,8,63,180,187,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9l4i,D,1,4,80,643,188,267,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9l4i,D,2,4,54,403,268,321,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9l4i,D,3,4,6,49,322,327,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9l4i,D,4,4,42,328,328,369,binder,D,binder,"WARNING: letter 'D' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9mi6,A,1,1,170,1352,3,172,mhc,A,mhc,
+9mi6,C,1,2,132,979,1,132,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9mi6,C,2,2,84,615,137,220,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9mi6,D,1,1,211,1550,3,213,binder,D,binder,
+9min,A,1,1,180,1478,1,180,mhc,A,mhc,
+9min,C,1,1,9,76,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9min,D,1,1,128,1028,1,128,binder,D,binder,
+9ms0,A,1,1,175,1457,3,177,mhc,A,mhc,
+9ms0,C,1,3,124,964,2,125,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9ms0,C,2,3,49,372,129,177,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9ms0,C,3,3,20,151,179,198,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9ms0,D,1,1,240,1881,1,240,binder,D,binder,
+9ms0,E,1,1,1,22,260,260,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nav,A,1,1,171,1369,5,175,mhc,A,mhc,
+9nav,B,1,4,234,1747,59,292,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nav,B,2,4,42,336,316,357,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nav,B,3,4,25,193,364,388,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nav,B,4,4,248,1921,397,644,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nds,A,1,1,176,1451,58,233,mhc,A,mhc,
+9nds,B,1,1,9,77,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nds,C,1,1,199,1521,2,206,binder,C,binder,
+9nds,D,1,1,245,1920,1,246,binder,D,binder,
+9nfb,A,1,1,180,1478,1,180,mhc,A,mhc,
+9nfb,C,1,2,10,64,5,14,unmatched,,peptide,"Chain not referenced in any annotation -- candidate peptide/ligand/beta2m. WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nfb,C,2,2,1,43,301,301,unmatched,,peptide,"Chain not referenced in any annotation -- candidate peptide/ligand/beta2m. WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nfb,D,1,1,107,803,1,107,binder,D,binder,
+9nfb,E,1,1,118,913,1,118,binder,E,binder,
+9nfc,A,1,1,180,1466,1,180,mhc,A,mhc,
+9nfc,C,1,2,10,60,7,16,unmatched,,peptide,"Chain not referenced in any annotation -- candidate peptide/ligand/beta2m. WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nfc,C,2,2,1,43,301,301,unmatched,,peptide,"Chain not referenced in any annotation -- candidate peptide/ligand/beta2m. WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nfc,D,1,1,107,803,1,107,binder,D,binder,
+9nfc,E,1,1,118,913,1,118,binder,E,binder,
+9nmu,A,1,1,180,1478,1,180,mhc,A,mhc,
+9nmu,C,1,1,9,66,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nmu,D,1,1,197,1537,2,198,binder,D,binder,
+9nmu,E,1,1,240,1904,3,242,binder,E,binder,
+9nmv,A,1,1,180,1478,1,180,mhc,A,mhc,
+9nmv,C,1,1,9,66,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nmv,D,1,1,197,1538,2,198,binder,D,binder,
+9nmv,E,1,1,240,1904,3,242,binder,E,binder,
+9nmw,A,1,1,180,1478,1,180,mhc,A,mhc,
+9nmw,C,1,1,9,66,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nmw,D,1,1,197,1543,2,198,binder,D,binder,
+9nmw,E,1,1,240,1904,3,242,binder,E,binder,
+9nmx,A,1,1,180,1478,1,180,mhc,A,mhc,
+9nmx,C,1,1,9,66,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nmx,D,1,1,197,1539,2,198,binder,D,binder,
+9nmx,E,1,1,240,1904,3,242,binder,E,binder,
+9nmy,A,1,1,180,1478,1,180,mhc,A,mhc,
+9nmy,C,1,1,9,66,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nmy,D,1,1,197,1540,2,198,binder,D,binder,
+9nmy,E,1,1,240,1904,3,242,binder,E,binder,
+9nnf,B,1,2,52,370,3,54,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nnf,B,2,2,89,651,57,145,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9nnf,A,1,1,180,1478,1,180,mhc,A,mhc,
+9nnf,D,1,1,9,75,522,530,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nw6,A,1,1,177,1456,2,178,mhc,A,mhc,
+9nw6,C,1,1,224,1677,1,215,binder,C,binder,
+9nw6,D,1,1,214,1631,1,214,binder,D,binder,
+9nw6,E,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nw7,A,1,1,178,1462,1,178,mhc,A,mhc,
+9nw7,C,1,1,223,1661,1,215,binder,C,binder,
+9nw7,D,1,1,217,1626,1,212,binder,D,binder,
+9nw7,E,1,1,9,69,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nw8,A,1,1,177,1456,2,178,mhc,A,mhc,
+9nw8,C,1,1,223,1661,1,215,binder,C,binder,
+9nw8,D,1,1,217,1626,1,212,binder,D,binder,
+9nw8,E,1,1,9,68,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9nw9,A,1,1,179,1470,1,179,mhc,A,mhc,
+9nw9,C,1,1,223,1661,1,215,binder,C,binder,
+9nw9,D,1,1,217,1626,1,212,binder,D,binder,
+9nw9,E,1,1,9,73,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9o05,A,1,1,175,1465,3,177,mhc,A,mhc,
+9o05,C,1,1,200,1559,1,200,binder,C,binder,
+9o05,D,1,1,245,1916,1,245,binder,D,binder,
+9o05,E,1,1,1,27,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9o06,A,1,1,174,1448,3,176,mhc,A,mhc,
+9o06,B,1,3,122,956,2,123,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9o06,B,2,3,48,343,130,177,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9o06,B,3,3,20,143,179,198,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9o06,C,1,1,241,1854,3,243,binder,C,binder,
+9o06,G,1,1,1,21,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9o07,A,1,1,177,1484,1,177,mhc,A,mhc,
+9o07,B,1,3,123,960,1,123,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9o07,B,2,3,49,357,130,178,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9o07,B,3,3,20,148,180,199,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9o07,C,1,1,242,1867,3,244,binder,C,binder,
+9o07,E,1,1,1,19,267,267,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9o08,A,1,1,175,1455,3,177,mhc,A,mhc,
+9o08,C,1,1,199,1534,2,200,binder,C,binder,
+9o08,D,1,1,244,1888,1,244,binder,D,binder,
+9o08,E,1,1,1,18,267,267,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9o55,A,1,1,180,1473,1,180,mhc,A,mhc,
+9o55,B,1,1,10,60,7,16,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9o55,C,1,1,116,874,1,116,binder,C,binder,
+9o55,D,1,1,109,838,1,109,binder,D,binder,
+9o5s,A,1,1,180,1478,1,180,mhc,A,mhc,
+9o5s,D,1,1,10,68,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9o5s,E,1,1,102,852,1,102,binder,E,binder,
+9oc7,B,1,1,218,1760,429,646,binder,B,binder,
+9oc7,A,1,1,171,1311,2,172,mhc,A,mhc,
+9pbh,A,1,1,180,1469,1,180,mhc,A,mhc,
+9pbh,C,1,1,9,70,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9pbh,D,1,1,205,1559,2,206,binder,D,binder,
+9pbh,E,1,1,243,1935,1,243,binder,E,binder,
+9qqe,A,1,1,180,1478,1,180,mhc,A,mhc,
+9qqe,E,1,1,9,72,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9qqe,C,1,2,130,994,3,132,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qqe,C,2,2,79,586,145,223,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qqe,D,1,2,152,1127,2,153,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qqe,D,2,2,43,334,161,203,binder,D,binder,"WARNING: letter 'D' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qqf,C,1,4,132,1002,2,133,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qqf,C,2,4,22,166,141,162,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qqf,C,3,4,25,178,169,193,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qqf,C,4,4,11,88,200,210,binder,C,binder,"WARNING: letter 'C' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qqf,E,1,1,9,45,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9qqf,A,1,1,180,1473,1,180,mhc,A,mhc,
+9qwj,A,1,1,174,1394,106,279,mhc,A,mhc,
+9qwj,C,1,2,127,987,3,129,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qwj,C,2,2,59,458,132,190,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9qwj,D,1,1,244,1961,2,245,binder,D,binder,
+9qwk,A,1,1,175,1405,1,175,mhc,A,mhc,
+9qwk,D,1,1,191,1486,2,192,binder,D,binder,
+9qwk,E,1,1,245,1972,1,245,binder,E,binder,
+9rcv,C,1,3,124,929,1,124,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rcv,C,2,3,187,1431,127,313,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rcv,C,3,3,91,680,320,410,binder,C,binder,"WARNING: letter 'C' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rcv,A,1,1,179,1471,1,179,mhc,A,mhc,
+9ru5,A,1,1,173,1414,1,173,mhc,A,mhc,
+9ru5,B,1,4,129,1016,174,302,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9ru5,B,2,4,41,326,303,343,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9ru5,B,3,4,4,38,344,347,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9ru5,B,4,4,21,164,348,368,binder,B,binder,"WARNING: letter 'B' occurs in 4 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9ru5,C,1,2,195,1523,369,563,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9ru5,C,2,2,36,298,564,599,binder,C,binder,"WARNING: letter 'C' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9ru5,D,1,1,9,86,600,608,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9rup,B,1,3,135,1057,3,137,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rup,B,2,3,44,345,142,185,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rup,B,3,3,19,149,191,209,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rup,C,1,1,242,1916,1,242,binder,C,binder,
+9rup,A,1,1,177,1445,2,178,mhc,A,mhc,
+9rup,D,1,1,9,86,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9rxm,B,1,7,112,885,2,113,binder,B,binder,"WARNING: letter 'B' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,B,2,7,6,46,116,121,binder,B,binder,"WARNING: letter 'B' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,B,3,7,14,111,131,144,binder,B,binder,"WARNING: letter 'B' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,B,4,7,12,96,152,163,binder,B,binder,"WARNING: letter 'B' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,B,5,7,11,85,168,178,binder,B,binder,"WARNING: letter 'B' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,B,6,7,6,45,185,190,binder,B,binder,"WARNING: letter 'B' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,B,7,7,4,36,197,200,binder,B,binder,"WARNING: letter 'B' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,C,1,7,128,1005,1,128,binder,C,binder,"WARNING: letter 'C' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,C,2,7,2,14,131,132,binder,C,binder,"WARNING: letter 'C' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,C,3,7,34,262,139,172,binder,C,binder,"WARNING: letter 'C' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,C,4,7,6,49,174,179,binder,C,binder,"WARNING: letter 'C' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,C,5,7,12,97,184,195,binder,C,binder,"WARNING: letter 'C' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,C,6,7,17,147,207,223,binder,C,binder,"WARNING: letter 'C' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,C,7,7,11,79,227,237,binder,C,binder,"WARNING: letter 'C' occurs in 7 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9rxm,D,1,1,9,86,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9rxm,A,1,1,177,1445,2,178,mhc,A,mhc,
+9tjx,A,1,1,169,1386,1,169,mhc,A,mhc,
+9tjx,B,1,1,32,287,1,32,binder,B,binder,
+9tjx,D,1,1,1,50,202,202,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9wbd,A,1,1,177,1462,1,177,mhc,A,mhc,
+9wbd,B,1,3,127,1013,178,304,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9wbd,B,2,3,46,360,305,350,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9wbd,B,3,3,18,139,351,368,binder,B,binder,"WARNING: letter 'B' occurs in 3 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9wbd,C,1,1,242,1912,369,610,binder,C,binder,
+9wbd,E,1,1,9,94,611,619,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9wc2,B,1,1,199,1571,2,200,binder,B,binder,
+9wc2,C,1,1,238,1915,4,241,binder,C,binder,
+9wc2,A,1,1,178,1468,2,179,mhc,A,mhc,
+9wc2,E,1,1,9,78,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9wc3,B,1,2,176,1393,2,177,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9wc3,B,2,2,20,155,181,200,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9wc3,C,1,1,240,1923,2,241,binder,C,binder,
+9wc3,A,1,1,178,1468,2,179,mhc,A,mhc,
+9wc3,E,1,1,9,79,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9wj6,E,1,1,10,61,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9wj6,B,1,1,215,1670,1,215,binder,B,binder,
+9wj6,A,1,1,179,1478,1,179,mhc,A,mhc,
+9wj6,C,1,1,223,1657,1,223,binder,C,binder,
+9wyd,A,1,1,171,1370,1,171,mhc,A,mhc,
+9wyd,C,1,1,214,1716,172,385,binder,C,binder,
+9y0u,A,1,1,174,1444,3,176,mhc,A,mhc,
+9y0u,B,1,2,125,961,1,125,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9y0u,B,2,2,73,519,127,199,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9y0u,C,1,1,242,1865,3,244,binder,C,binder,
+9y0u,G,1,1,1,22,268,268,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9y0v,A,1,1,174,1435,3,176,mhc,A,mhc,
+9y0v,C,1,1,198,1502,2,199,binder,C,binder,
+9y0v,D,1,1,243,1857,3,245,binder,D,binder,
+9y0w,A,1,1,176,1462,3,178,mhc,A,mhc,
+9y0w,B,1,2,126,969,2,127,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9y0w,B,2,2,69,517,130,198,binder,B,binder,"WARNING: letter 'B' occurs in 2 distinct physical segments of the PDB -- matching by letter is ambiguous, check which segment is which entity."
+9y0w,C,1,1,242,1857,3,244,binder,C,binder,
+9y0w,G,1,1,1,22,272,272,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9ytd,A,1,1,180,1478,1,180,mhc,A,mhc,
+9ytd,C,1,1,9,66,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9ytd,D,1,1,218,1628,1,214,binder,D,binder,
+9ytd,E,1,1,216,1656,1,213,binder,E,binder,
+9ytf,A,1,1,180,1465,1,180,mhc,A,mhc,
+9ytf,C,1,1,9,74,1,9,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9ytf,E,1,1,218,1600,1,218,binder,E,binder,
+9ytf,F,1,1,215,1651,1,215,binder,F,binder,
+9yw4,B,1,1,194,1504,8,201,binder,B,binder,
+9yw4,C,1,1,241,1903,3,243,binder,C,binder,
+9yw4,E,1,1,10,80,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9yw4,A,1,1,180,1442,1,180,mhc,A,mhc,
+9z4r,A,1,1,173,1446,3,175,mhc,A,mhc,
+9z4r,C,1,1,201,1571,2,202,binder,C,binder,
+9z4r,D,1,1,244,1908,1,244,binder,D,binder,
+9z4r,E,1,1,1,23,266,266,unmatched,,lipid_or_glycolipid,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9zcl,E,1,1,10,80,1,10,unmatched,,peptide,Chain not referenced in any annotation -- candidate peptide/ligand/beta2m.
+9zcl,A,1,1,180,1429,1,180,mhc,A,mhc,
+9zcl,B,1,1,204,1506,2,205,binder,B,binder,
+9zcl,C,1,1,236,1813,4,239,binder,C,binder,
+7q15,A,1,1,172,1378,1,172,mhc,A,mhc,
+7q15,C,1,1,209,1678,173,381,binder,C,binder,

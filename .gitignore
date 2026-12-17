@@ -61,3 +61,10 @@ analysis/redundancy/outputs/rcsb_resolution_cache.csv
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# =========================
+# analysis/run.py: local structures, results and caches
+# =========================
+analysis/data/structures
+analysis/results/
+analysis/cache/
