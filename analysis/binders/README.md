@@ -65,22 +65,27 @@ reads: `data/binders/interface_analysis_curated.csv` and
 `analysis/redundancy/top1_representatives_tm_score.csv` -- it can run at
 any point, before or after everything else here.
 
-## How each analysis filters interface_analysis_curated.csv
+## interface_analysis_curated.csv is not ready to use as-is
 
-Step 3 does NOT write one row per `pdb_id`: Rosetta's InterfaceAnalyzerMover
-produces one row per `interface_type` for each complex (e.g. one for the
-groove alone, one for the full assembly, etc.), and `dG_total` is left
-as-is, unfiltered. Every analysis that reads this file (`population.py`,
-`contact_bfactor/supergroup.py`, `fig_ss_metrics.py` -- each with its own
-copy of the same filter, not a shared import) narrows it down to one row
-per `pdb_id` before using it:
+Don't read this file directly and assume one row = one structure: step 3
+writes one row per `interface_type` per complex (groove alone, full
+assembly, etc.), with `dG_total` left unfiltered. If you query it without
+applying the same three filters every existing analysis applies, you will
+get different numbers than every figure in this project -- silently, with
+no error.
 
-- keep only `interface_type == "full"`;
-- keep only interface energy −200 ≤ `dG_total` ≤ 0 REU (this check is
-  skipped for rows from `rosetta_missing_supplement.csv`, which have no
-  Rosetta energy to begin with);
-- normalize `binder_class`: sort its tokens and write TCR chains with
-  Greek letters (`TCRα|TCRβ`).
+Those three filters are duplicated independently in three places
+(`population.py`, `contact_bfactor/supergroup.py`, `fig_ss_metrics.py` --
+each its own copy, not a shared import), so if you change one of them,
+change it in the other two as well, or the analyses will quietly diverge
+from each other. The filters:
+
+1. keep only `interface_type == "full"`;
+2. keep only interface energy −200 ≤ `dG_total` ≤ 0 REU (skipped for rows
+   from `rosetta_missing_supplement.csv`, which have no Rosetta energy to
+   begin with);
+3. normalize `binder_class`: sort its tokens and write TCR chains with
+   Greek letters (`TCRα|TCRβ`).
 
 The companion file `rosetta_missing_supplement.csv` (also written in step
 3) holds complexes with a binder but no Rosetta metrics; their contacts
