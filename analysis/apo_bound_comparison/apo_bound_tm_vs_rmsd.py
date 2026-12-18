@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-plot_apo_bound_tm_vs_rmsd.py — apo-vs-bound alignment quality
+apo_bound_tm_vs_rmsd.py — apo-vs-bound alignment quality
 
 Scatter of tm_score_avg (y) vs rmsd (x), 1 point per apo structure (no
 binder/ligand), using the pairs already computed in
 apo_bound_cavity_comparison_summary.csv (TMalign apo_groove vs bound_groove,
 same gene, candidate chosen by lowest RMSD with no gap/fragmentation in
 the ligand). Colored by mapped_class, same visual convention as the project
--- literal copy of plot_sc_vs_class_lowest_rmsd.py
-(analysis/representatives/), only the data source changes.
+-- literal copy of analysis/afdb_similarity/sc_vs_base_class.py, only the
+data source changes.
 
 Usage:
-    python3 plot_apo_bound_tm_vs_rmsd.py \\
+    python3 apo_bound_tm_vs_rmsd.py \\
         --summary apo_bound_cavity_comparison_summary.csv \\
         --output-prefix output/apo_bound_tm_vs_rmsd
 """
