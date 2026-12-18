@@ -19,11 +19,10 @@ This repository contains the MHC data-processing pipeline and related analyses.
 - `analysis/glycosylation/`: Identification and characterization of N-linked glycosylation sites across the MHC-fold dataset.
 - `analysis/helices/`: Alignment-based detection of the MHC α1/α2 groove helices and their amino-acid composition.
 - `analysis/hla_alleles/`: Classification of classical HLA-I structures into allele groups (first-field resolution) via title mining and sequence comparison against IPD-IMGT/HLA.
-- `analysis/plots/`: Shared/generic plotting and rendering scripts reused across multiple analyses and figures, named by the article figure they produce where applicable.
 - `analysis/pmhcxgraph_mhc_only/`: Structural-conservation analysis across MHC homologs using MHCXGraph (screening + pairwise comparison).
 - `analysis/redundancy/`: Identification and removal of redundant PDB complexes for analyses sensitive to overrepresentation.
 - `analysis/resolution/`: Experimental resolution (PDB) and mean pLDDT (AFDB) distributions across the dataset.
 - `analysis/secondary_structure/`: Per-residue-position secondary-structure composition (helix/strand/loop) across MHC homolog families.
 - `analysis/umap/`: UMAP projection of the structural landscape of MHC-fold proteins and their binding partners.
 
-Several of these analyses share `analysis/common/` and `analysis/data/` and run through `python analysis/run.py <analysis>`; see [analysis/README.md](analysis/README.md).
+Several of these analyses share `analysis/common/` and run through `python analysis/run.py <analysis>`; see [analysis/README.md](analysis/README.md). The small input tables these analyses expect under `analysis/data/` are not versioned here -- reproduce them from the Zenodo deposit by running the analyses.

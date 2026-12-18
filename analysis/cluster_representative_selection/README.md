@@ -16,7 +16,7 @@ AFDB structures participate in the UMAP and in the mean calculations, but cannot
 For each metric:
 
 1. `python separate_in_mapped_class.py`
-2. `python <classes>/mean_rmsd_by_class.py`
+2. `python <classes>/mean_rmsd_by_class.py` (RMSD) or `python tm-score_classes/mean_tmscore_by_class.py` (TM-score — named for the metric it actually ranks by, not `mean_rmsd_by_class.py`)
 3. `python <classes>/correlation_pca_rmsd.py`
 4. `python <classes>/heatmap_w_clustering.py`
 5. `python <classes>/plot_pca_w_representatives.py`

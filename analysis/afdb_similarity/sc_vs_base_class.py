@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-plot_sc_vs_class_lowest_rmsd.py — SC constructs vs their respective MHC class
+sc_vs_base_class.py — SC constructs vs their respective MHC class
 
 For each PDB structure whose mapped_class is a "single-chain" (SC) variant —
 HLA Class Ia SC, MR1 SC, CD SC — finds, within the TMalign pairwise CSV
@@ -17,7 +17,7 @@ The TMalign CSV is upper-triangular (each pair appears only once, as either
 file1 OR file2, never both) — the script searches in both directions.
 
 Usage:
-    python plot_sc_vs_class_lowest_rmsd.py \\
+    python sc_vs_base_class.py \\
         --tmalign "tmalign_result_db_mhc_only_afdb_reviewed_new 1.csv" \\
         --annotations-pdb  /path/step9_annotations.csv \\
         [--annotations-afdb /path/afdb_mhc_annotations_reviewed.csv] \\

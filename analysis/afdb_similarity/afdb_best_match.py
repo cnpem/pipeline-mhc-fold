@@ -57,7 +57,7 @@ def _uniprot_from_af_filename(filename):
 def best_match(pairwise=PAIRWISE_CSV, afdb_annot=AFDB_ANNOT_CSV, pdb_annot=paths.STEP9_CSV, out=None):
     import matplotlib.pyplot as plt
 
-    apply_nature_style(9)
+    apply_nature_style(14)
     out = Path(out) if out else paths.results("afdb_similarity")
     pairs = pd.read_csv(pairwise)
     afdb_map = {}

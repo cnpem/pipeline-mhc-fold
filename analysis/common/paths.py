@@ -40,7 +40,7 @@ REMOVAL_INDEX_CSV = ROOT / "redundancy" / "outputs" / "removal_index.csv"
 REPRESENTATIVES_CSV = ROOT / "redundancy" / "top1_representatives_tm_score.csv"
 TM_SCORE = ROOT / "cluster_representative_selection" / "tm-score"
 TMALIGN_CSV = TM_SCORE / "tmalign_result_db_mhc_only_afdb_reviewed_new.csv"
-TM_RANKING_DIR = TM_SCORE / "tm-score_classes" / "results"   # written by mean_rmsd_by_class.py
+TM_RANKING_DIR = TM_SCORE / "tm-score_classes" / "results"   # written by mean_tmscore_by_class.py
 MANUAL_CHECK_CSV = (REPO / "pipeline" / "pdb_pipeline" / "supplementary_scripts"
                     / "check_pdb_assemblies" / "needs_manual_check.csv")
 

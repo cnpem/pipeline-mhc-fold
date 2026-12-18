@@ -11,7 +11,7 @@ For each analysis_group of the representatives table:
 Inputs:  analysis/redundancy/top1_representatives_tm_score.csv
          analysis/cluster_representative_selection/tm-score/tm-score_classes/results/
          (per-group rankings; run separate_in_mapped_class.py and then
-         tm-score_classes/mean_rmsd_by_class.py to create them)
+         tm-score_classes/mean_tmscore_by_class.py to create them)
 Output:  results/representative_binders/
 """
 import re
