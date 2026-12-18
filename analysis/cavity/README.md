@@ -58,7 +58,6 @@ combined as a volume-weighted average. Writes one row per structure to
 --cavities     groove_cavities_summary.csv (step 2)
 --annotations  step9_annotations.csv
 --helices      pdb_helix_info.csv (optional; from analysis/helices/, enables the volume-vs-helix panel)
---exclude_ids       9C96,9LLU
 --exclude_class     "HLA Class Ia SC,MR1 SC,CD SC,CD chimera"
 ```
 Produces the volume/depth scatter plots (by class, by binding status, by
@@ -72,13 +71,13 @@ cavity measurements table used downstream.
 - `python3 filter_cavities.py` -- same parameters as step 2, run on that
   output, producing a second `groove_cavities_summary.csv` for the
   ligand-bound structures.
-- `python3 ligands/mhc_groove_fill_ratio.py --cavities-only <step 2 output> --cavities-all <ligand-bound output above> --annotations step9_annotations.csv --exclude_ids 9C96,9LLU --exclude_class "HLA Class Ia SC,MR1 SC,CD SC,CD chimera"`
+- `python3 ligands/mhc_groove_fill_ratio.py --cavities-only <step 2 output> --cavities-all <ligand-bound output above> --annotations step9_annotations.csv --exclude_class "HLA Class Ia SC,MR1 SC,CD SC,CD chimera"`
   computes, per structure, `fill_ratio = volume_ligand-bound /
   volume_ligand-free`; structures with no detectable cavity once the
   ligand is present are recorded as an undefined ratio, not zero.
 
 ## Exclusions
 
-`--exclude_ids 9C96,9LLU` and `--exclude_class "HLA Class Ia SC,MR1 SC,CD
-SC,CD chimera"` are applied uniformly across steps 3 and 4, matching the
-project-wide outlier and single-chain/chimera exclusion rule.
+`--exclude_class "HLA Class Ia SC,MR1 SC,CD SC,CD chimera"` is applied
+uniformly across steps 3 and 4, matching the project-wide single-chain/
+chimera exclusion rule.

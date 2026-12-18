@@ -69,10 +69,8 @@ independently of the figure.
 
 ## Exclusions
 
-Only `9C96` and `9LLU` are excluded from analyses in this folder
-(`--exclude_ids` in step 2), per the project-wide outlier rule
-established 2026-09-02. The earlier 8-PDB exclusion list from the
-superseded DSSP-based method (`6ILM,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH`, plus
-`9C96`) must not be reintroduced: 7 of those 8 were artifacts of the
-per-structure DSSP method, not genuine structural outliers, and are
-retained in the dataset under the alignment-based method used here.
+The 8-PDB exclusion list from the superseded DSSP-based method
+(`6ILM,8VRB,9RUP,9C3E,9RWI,6ZKX,9NKH,9C96`) must not be reintroduced: 7
+of those 8 were artifacts of the per-structure DSSP method, not genuine
+structural outliers, and are retained in the dataset under the
+alignment-based method used here.
