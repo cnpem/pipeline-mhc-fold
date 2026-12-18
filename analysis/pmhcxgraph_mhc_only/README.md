@@ -4,5 +4,6 @@ Pairwise structural-conservation analysis of representative MHC-fold proteins on
 
 - `run_screening.py` runs the screening stage. It requires the input pools `HLA_Class_Ia/`, `HLA_Class_Ib/`, and `representatives-pairwise/` (PDB files), not included here as they are a gene-filtered subset of the structures already published in the dataset deposit.
 - `manifest_pairwise_representative.json` documents the exact MHCXGraph parameters used.
-- The heatmap/dendrogram renderer (`render_heatmap_fixed.py`) lives in `analysis/plots/`, shared with other analyses.
-- `chimerax_pair_visualization/` contains ChimeraX scripts that visualize conserved-contact residues for specific structure pairs. `ARTICLE_PAIRS.md` documents 5 such pairs (HLA-A/CD1d, HLA-B/UL18, MR1/HLA-B, ZAG/HLA-B, HLA-E/HLA-A), with the corresponding graph JSON included under `output-pairwise-representatives/PAIRWISE/`. `view_article_pairs.py`'s `PAIRS` list currently reproduces only 4 of the 5 — the HLA-E/HLA-A pair still needs to be added to the script.
+- The heatmap/dendrogram renderer and the ChimeraX pair-visualization scripts
+  (previously `analysis/plots/` and `chimerax_pair_visualization/`) were
+  removed -- visualization, not analysis, out of scope for this repo.

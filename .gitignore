@@ -63,8 +63,9 @@ Thumbs.db
 Desktop.ini
 
 # =========================
-# analysis/run.py: local structures, results and caches
+# analysis/run.py: local tables, structures, results and caches
+# (reproduce from the Zenodo deposit by running the analyses)
 # =========================
-analysis/data/structures
+analysis/data/
 analysis/results/
 analysis/cache/

@@ -137,7 +137,7 @@ BINDER_GROUP_GAP = 0.35
 MHC_SUBCLASS_GAP = 0.9
 
 # ---- Style (as in binders/fig_ss_metrics.py) ---------------------------------------------------------------------
-BASE_FONT_SIZE = 12
+BASE_FONT_SIZE = 14  # NOVO: increased from 9 -> 12 -> 14 to match project convention
 DPI_PNG = 300
 COLOR_CLASS = {
     "HLA Class Ia": "#2878C8", "HLA Class Ib": "#6BAEE0", "HLA Class Ia SC": "#AAD0F0",

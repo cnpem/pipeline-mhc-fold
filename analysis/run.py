@@ -25,10 +25,6 @@ logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 
 # subcommand -> module
 REGISTRY = {
-    "umap-mhc": "analysis.umap.plot_mhc_umap",
-    "umap-binders": "analysis.umap.plot_binder_umap",
-    "helices": "analysis.helices.plots",
-    "cavities": "analysis.cavity.plots.cavity_scatter",
     "afdb-similarity": "analysis.afdb_similarity.afdb_best_match",
     "electrostatics": "analysis.electrostatics.electrostatics",
     "chain-inventory": "analysis.binders.chain_inventory",
@@ -37,13 +33,11 @@ REGISTRY = {
     "contact-bfactor": "analysis.binders.contact_bfactor",
     "interface-composition": "analysis.binders.interface_composition",
     "fig-ss-metrics": "analysis.binders.fig_ss_metrics",
-    "ss-metric-violins": "analysis.binders.ss_metric_violins",
     "ligand-violins": "analysis.binders.ligand_violins",
     "peptide-tcr": "analysis.binders.peptide_tcr",
     "chord-classes": "analysis.binders.chord_classes",
     "chord-atoms": "analysis.binders.chord_atoms",
     "representative-binders": "analysis.binders.representative_binders",
-    "diffusion-prep": "analysis.binders.diffusion_video.prep_traj",
 }
 
 

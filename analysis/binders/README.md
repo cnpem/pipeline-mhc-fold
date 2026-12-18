@@ -17,20 +17,14 @@ The complexes contain the α1–α2 platform of the MHC. Contacts with α3 or β
 | Command | Output |
 |---|---|
 | `interface-composition` | Amino-acid and secondary-structure composition of the interface, per binder and MHC class |
-| `fig-ss-metrics` | Combined figure: secondary structure, interface area, shape complementarity and H-bonds |
-| `ss-metric-violins` | Shape complementarity and area by predominant secondary structure |
+| `fig-ss-metrics` | Secondary structure, interface area, shape complementarity and H-bonds, per structure |
 | `ligand-violins` | Binder contacts with the groove ligand, ligand exposure, and most/least buried ligands |
 | `contact-bfactor` | Contact frequency written as B-factor on chain A, per MHC gene or per supergroup × binder class |
 | `peptide-tcr` | TCR contact frequency per peptide position |
 | `chord-classes` | Chord diagram of binder class × MHC class |
 | `chord-atoms` | Chord diagrams of atom types in contact |
 | `representative-binders` | One complex with a binder per MHC group |
-| `diffusion-prep` | RFdiffusion trajectory ready for ChimeraX |
 
 ## Contact frequency
 
 A residue is in contact when at least 2 of its atoms are within the cutoff of the partner: 5 Å in `contact-bfactor --grouping gene` and `fig-ss-metrics`, 4 Å in `contact-bfactor --grouping supergroup`, `peptide-tcr`, `interface-composition` and `chord-atoms`. Each member of a group is aligned to the reference structure with TM-align, and the B-factor of a reference residue is the percentage of aligned members in which the equivalent residue touches the binder. The constants are at the top of each module.
-
-## ChimeraX scripts
-
-`chimerax/` opens the results of these analyses: `gene_binder_panel.py` and `contact_panel.py` (contact frequency), `binder_photos.py` (representative complexes). Run them with `open <script>` inside ChimeraX.

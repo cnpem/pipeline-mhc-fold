@@ -1,7 +1,8 @@
 """Paths shared by the analyses run through analysis/run.py.
 
-Tables live in analysis/data/ (versioned). Structures, results and caches are
-local; their folders can be moved with environment variables:
+Tables live in analysis/data/, not versioned -- reproduce them from the
+Zenodo deposit by running the analyses. Structures, results and caches are
+also local; all these folders can be moved with environment variables:
 
   MHC_ANALYSIS_STRUCTURES   default: analysis/data/structures
   MHC_ANALYSIS_RESULTS      default: analysis/results

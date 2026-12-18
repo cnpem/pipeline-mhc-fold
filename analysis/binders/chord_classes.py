@@ -201,7 +201,6 @@ def chord_binder_mhc():
         #   ligand of FcRn (the receptor also bound by the echoviruses).
         # - US2 (1im3): human cytomegalovirus glycoprotein that targets HLA class I
         #   for degradation.
-        # Keep in sync with BINDER_COLORS in binders/chimerax/binder_photos.py.
         "VP90": "#7B1FA2",
         "US2": "#512DA8",
         # Antibody formats, in the orange family (AbH|AbL, scFv):
