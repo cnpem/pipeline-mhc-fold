@@ -1,60 +1,75 @@
 # MHC–binder interfaces
 
-## Execution order
+## How to run this
 
-Most of the analyses below are independent of each other once the canonical
-population exists, but that population itself is built by a fixed chain of
-steps. None of its inputs are versioned here (not even `data/binders/`) --
-reproduce `data/structures/mhc_binder/` and `data/annotations/` from the
-Zenodo deposit by running the pipeline, and
+Steps 1-3 build the shared input files every other analysis in this
+folder reads. Run them in this exact order, once. After that, run step 4
+in any order you like, then step 5 (it needs one of step 4's outputs).
+
+None of the inputs below are versioned in this repo (not even
+`data/binders/`): reproduce `data/structures/mhc_binder/` and
+`data/annotations/` from the Zenodo deposit by running the pipeline, and
 `analysis/redundancy/top1_representatives_tm_score.csv` +
 `analysis/cluster_representative_selection/tm-score/tmalign_result_db_mhc_only_afdb_reviewed_new.csv`
-by running those analyses first.
+by running those two analyses first.
 
-1. `python analysis/run.py chain-inventory` -- writes `chain_inventory.csv`
-   and `interface_groups.csv` (the input of step 2).
-2. `python analysis/run.py rosetta run` (one shard by default; `--shards N
-   --shard-id i` on a cluster), then `python analysis/run.py rosetta merge`
-   -- runs FastRelax + InterfaceAnalyzerMover per complex
-   (`interface_analysis.py` -> `process_one_pdb.py` -> `relax_one_pdb.py` /
-   `process_one_interface.py`, each a separate subprocess so a Rosetta
-   segfault only loses one structure), then merges the shards into
-   `interface_analysis.csv`.
-3. `python analysis/run.py curation` -- syncs `interface_analysis.csv` with
-   the hand-curated `curation/curated_classes.csv`, drops redundant PDB IDs
-   (`removal_index.csv`), applies `curation/manual_class_overrides.csv`, and
-   adds structures with a binder that Rosetta did not process
-   (`rosetta_missing_supplement.csv`). Writes the two files everything below
-   actually reads: `data/binders/interface_analysis_curated.csv` and
-   `rosetta_missing_supplement.csv`.
-4. Once step 3 exists, these are independent of each other (each reads the
-   canonical population directly, or through `population.py`):
-   `interface-composition`, `fig-ss-metrics`, `ligand-violins`,
-   `chord-classes`, `contact-bfactor --grouping gene`,
-   `contact-bfactor --grouping supergroup`.
-5. `peptide-tcr` and `chord-atoms` need the `--grouping supergroup` groups
-   from step 4 (`contact_bfactor/supergroup.py`), so run that first.
+**1. `python analysis/run.py chain-inventory`**
+Writes `chain_inventory.csv` and `interface_groups.csv`. Step 2 needs
+`interface_groups.csv`.
 
-`representative-binders` is the one analysis outside this chain -- it only
-needs `analysis/redundancy/top1_representatives_tm_score.csv` and can run at
-any point.
+**2. `python analysis/run.py rosetta run`, then `python analysis/run.py rosetta merge`**
+Runs FastRelax + InterfaceAnalyzerMover (PyRosetta) on each complex. One
+shard by default; on a cluster use `--shards N --shard-id i`. Internally:
+`interface_analysis.py` (orchestrator) calls `process_one_pdb.py` as a
+separate subprocess for each structure, which calls `relax_one_pdb.py`
+and `process_one_interface.py` -- each a separate subprocess, so a
+Rosetta segfault only loses that one structure. `merge` then combines
+the shards into `interface_analysis.csv`.
 
-## Population
+**3. `python analysis/run.py curation`**
+Takes `interface_analysis.csv` from step 2 and:
+- merges it with the hand-curated `curation/curated_classes.csv`;
+- drops the redundant PDB IDs listed in `removal_index.csv`;
+- applies manual fixes from `curation/manual_class_overrides.csv`;
+- adds structures that have a binder but were never processed by Rosetta,
+  as a separate table.
 
-The canonical population (`data/binders/interface_analysis_curated.csv`,
-produced by step 3 above) has one record per `pdb_id`:
+This is the step that writes the two files everything below actually
+reads: `data/binders/interface_analysis_curated.csv` and
+`data/binders/rosetta_missing_supplement.csv`.
+
+**4. Any order, once step 3 is done:**
+- `interface-composition`
+- `fig-ss-metrics`
+- `ligand-violins`
+- `chord-classes`
+- `contact-bfactor --grouping gene`
+- `contact-bfactor --grouping supergroup` -- run this one before step 5
+
+**5. Needs step 4's `contact-bfactor --grouping supergroup` output:**
+- `peptide-tcr`
+- `chord-atoms`
+
+**Independent of all of the above:** `representative-binders` only needs
+`analysis/redundancy/top1_representatives_tm_score.csv` -- it can run at
+any point, before or after everything else here.
+
+## What's in interface_analysis_curated.csv
+
+One record per `pdb_id`:
 
 - `interface_type == "full"`;
 - interface energy −200 ≤ `dG_total` ≤ 0 REU (Rosetta rows only);
 - `binder_class` tokens sorted and TCR chains written with Greek letters (`TCRα|TCRβ`).
 
-Contact-based analyses also include `rosetta_missing_supplement.csv` (step 3):
-complexes without Rosetta metrics, whose contacts are counted directly from
-the coordinates. Chain types (MHC, binder, peptide, lipid) come from
-`chain_inventory.csv` (step 1) and `data/annotations/binders_annotations_filtered.csv`.
+The companion file `rosetta_missing_supplement.csv` holds complexes with a
+binder but no Rosetta metrics; their contacts are counted directly from
+the atomic coordinates instead. Chain types (MHC, binder, peptide, lipid)
+come from `chain_inventory.csv` (step 1) and
+`data/annotations/binders_annotations_filtered.csv`.
 
-The complexes contain the α1–α2 platform of the MHC. Contacts with α3 or
-β2-microglobulin are not counted.
+The complexes contain the α1–α2 platform of the MHC only. Contacts with
+α3 or β2-microglobulin are not counted.
 
 ## Analyses
 
