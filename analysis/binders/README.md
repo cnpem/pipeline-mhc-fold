@@ -1,17 +1,5 @@
 # MHC–binder interfaces
 
-## Population
-
-All interface analyses start from `data/binders/interface_analysis_curated.csv` (Rosetta metrics and curated classes):
-
-- one record per `pdb_id`, with `interface_type == "full"`;
-- interface energy −200 ≤ `dG_total` ≤ 0 REU (Rosetta rows only);
-- `binder_class` tokens sorted and TCR chains written with Greek letters (`TCRα|TCRβ`).
-
-Contact-based analyses also include `data/binders/rosetta_missing_supplement.csv`: complexes without Rosetta metrics, whose contacts are counted directly from the coordinates. Chain types (MHC, binder, peptide, lipid) come from `data/binders/chain_inventory.csv` and `data/annotations/binders_annotations_filtered.csv`.
-
-The complexes contain the α1–α2 platform of the MHC. Contacts with α3 or β2-microglobulin are not counted.
-
 ## Execution order
 
 Most of the analyses below are independent of each other once the canonical
@@ -50,6 +38,23 @@ by running those analyses first.
 `representative-binders` is the one analysis outside this chain -- it only
 needs `analysis/redundancy/top1_representatives_tm_score.csv` and can run at
 any point.
+
+## Population
+
+The canonical population (`data/binders/interface_analysis_curated.csv`,
+produced by step 3 above) has one record per `pdb_id`:
+
+- `interface_type == "full"`;
+- interface energy −200 ≤ `dG_total` ≤ 0 REU (Rosetta rows only);
+- `binder_class` tokens sorted and TCR chains written with Greek letters (`TCRα|TCRβ`).
+
+Contact-based analyses also include `rosetta_missing_supplement.csv` (step 3):
+complexes without Rosetta metrics, whose contacts are counted directly from
+the coordinates. Chain types (MHC, binder, peptide, lipid) come from
+`chain_inventory.csv` (step 1) and `data/annotations/binders_annotations_filtered.csv`.
+
+The complexes contain the α1–α2 platform of the MHC. Contacts with α3 or
+β2-microglobulin are not counted.
 
 ## Analyses
 
