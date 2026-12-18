@@ -21,7 +21,7 @@ This repository contains the MHC data-processing pipeline and related analyses.
 - `analysis/hla_alleles/`: Classification of classical HLA-I structures into allele groups (first-field resolution) via title mining and sequence comparison against IPD-IMGT/HLA.
 - `analysis/pmhcxgraph_mhc_only/`: Structural-conservation analysis across MHC homologs using MHCXGraph (screening + pairwise comparison).
 - `analysis/redundancy/`: Identification and removal of redundant PDB complexes for analyses sensitive to overrepresentation.
-- `analysis/resolution/`: Experimental resolution (PDB) and mean pLDDT (AFDB) distributions across the dataset.
+- `analysis/structure_quality/`: Experimental resolution (PDB) and mean pLDDT (AFDB) distributions across the dataset.
 - `analysis/secondary_structure/`: Per-residue-position secondary-structure composition (helix/strand/loop) across MHC homolog families.
 - `analysis/umap/`: UMAP projection of the structural landscape of MHC-fold proteins and their binding partners.
 
